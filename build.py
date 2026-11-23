@@ -188,7 +188,7 @@ astro = card("Astrogation chart", table([
     ["Infrequently travelled", 21], ["Last travelled > 3 yrs ago", 30], ["Never travelled", "30+"],
     "Modifiers",
     ["Gas cloud", "+1-14 dager"], ["Star cluster / asteroid field", "+1-14 dager"],
-    ["Hyperdrive multiplier", "× mult."],
+    ["Hyperdrive ×½ / ×2", "time ×½ / ×2"],
     "Difficulty",
     ["Standard journey", 15], ["No nav computer", 30], ["Hasty entry", "× 2"],
     ["Light damage", "+5"], ["Heavy damage", "+10"],
@@ -243,7 +243,7 @@ minos_d = [
 minos = card("Minos Cluster – distance (hours at ×1)", table(
     [[minos_names[i]] + minos_d[i] for i in range(10)],
     head=[""] + [n[:5] + "." if len(n) > 6 else n for n in minos_names]),
-    note="Timer ved hyperdrive ×1. Falcon (×½) dobler tiden; ×2 halverer.", cls="wide small")
+    note="Hours at hyperdrive ×1. Multiply the time by the multiplier: ×½ (Falcon) halves it, ×2 doubles it.", cls="wide small")
 
 # ------------------------------------------------------------------ HANDEL
 barg_cols = ["1-4", "5-8", "9-12", "13-16", "17-20", "21-24", "25-28", "29-32", "33-36", "37-40", "41-44", "45-49", "50+"]
