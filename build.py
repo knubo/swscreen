@@ -454,14 +454,19 @@ add("handel", "Bargain", [(3, [bargain]), (2, [bs, lux])])
 add("handel", "Supply & Demand", [(3, [supdem]), (2, [base])])
 add("handel", "Black Market", [(1, [bm]), (1, [bmp])])
 add("priser", "Costs", [(1, [cost]), (1, [cost2, veh]), (1, [pas])])
-add("heroes", "Luke · Leia · Han", [(1, [H.luke]), (1, [H.leia]), (1.15, [H.han])])
-add("heroes", "Chewie · Lando · Mon M.", [(1, [H.chewie]), (1, [H.lando]), (1, [H.mon])])
-add("heroes", "Jedi & Sith", [(1, [H.obi]), (1, [H.yoda]), (1, [H.vader])])
-add("heroes", "Boba Fett", [(1, [H.boba]), (1, [H.boba_armor])])
 add("npc", "Troopers", [(1, [H.trooper]), (1, [H.snow]), (1, [H.space]), (1, [H.scout])])
 add("npc", "Droids", [(1, [H.astro]), (1, [H.proto, H.medic]), (1, [H.probe, H.assassin])])
 add("npc", "Other NPCs", [(1, [H.human]), (1, [H.specialist]), (1, [H.officer])])
 add("skip", "Ships", [(1, [ships[0], ships[1]]), (1, [ships[2], ships[3]]), (1, [ships[4], ships[5]])])
+chars = [
+    ("Luke Skywalker", [(1, [H.luke])]), ("Leia Organa", [(1, [H.leia])]), ("Han Solo", [(1, [H.han])]),
+    ("Chewbacca", [(1, [H.chewie])]), ("Lando Calrissian", [(1, [H.lando])]), ("Mon Mothma", [(1, [H.mon])]),
+    ("Obi-Wan Kenobi", [(1, [H.obi])]), ("Yoda", [(1, [H.yoda])]), ("Darth Vader", [(1, [H.vader])]),
+    ("Boba Fett", [(1, [H.boba]), (1.5, [H.boba_armor])]),
+    ("Standard Human", [(1, [H.human])]), ("Standard Specialist", [(1, [H.specialist])]), ("Imperial Officer", [(1, [H.officer])]),
+]
+clist = ''.join('<a href="#" data-c="%d">%s</a>' % (i, E(n)) for i, (n, _) in enumerate(chars))
+cview = ''.join('<div class="cd" data-c="%d">%s</div>' % (i, '<div class="cols">' + ''.join('<div class="col" style="-webkit-flex:%s 1 0px;flex:%s 1 0px">%s</div>' % (f, f, ''.join(cs)) for f, cs in cols) + '</div>') for i, (n, cols) in enumerate(chars))
 nav = ''
 prev = None
 for n, (g, l) in enumerate(labels):
@@ -488,16 +493,26 @@ doc = u'''<!DOCTYPE html>
 </style>
 </head>
 <body>
+<div id="root">
+<div class="screen" id="s1">
 <nav id="nav">%s</nav>
 <div id="deck">
 %s
+</div>
+<a id="godown" href="#chars">&#9662; Characters</a>
+</div>
+<div class="screen" id="s2">
+<a id="goup" href="#tables">&#9652; Tables</a>
+<div id="clist">%s</div>
+<div id="cview">%s</div>
+</div>
 </div>
 <script>
 %s
 </script>
 </body>
 </html>
-''' % (css, nav_css, nav, body, js)
+''' % (css, nav_css, nav, body, clist, cview, js)
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
 open(out, 'w', encoding='utf-8').write(doc)
