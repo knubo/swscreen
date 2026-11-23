@@ -4,6 +4,10 @@
 import html
 E = html.escape
 
+class Sheet(str):
+    args = None
+
+
 def sheet(name, sub, attrs, tail=None, notes=None, cls=""):
     """attrs: [(KORT, 'ATTR-kode', 'skills')]  tail: [(label, tekst)]  notes: [str]"""
     rows = ''.join('<tr><th>%s<b>%s</b></th><td>%s</td></tr>' % (E(a), E(c), E(s)) for a, c, s in attrs)
@@ -12,7 +16,9 @@ def sheet(name, sub, attrs, tail=None, notes=None, cls=""):
     s = '<div class="card hero %s"><h3>%s <span>%s</span></h3><table class="stat"><tbody>%s</tbody></table>' % (cls, E(name), E(sub), rows)
     for n in (notes or []):
         s += '<p class="note">%s</p>' % n
-    return s + '</div>'
+    r = Sheet(s + '</div>')
+    r.args = (name, sub, attrs, tail, notes, cls)
+    return r
 
 A = lambda k, c, s: (k, c, s)
 
@@ -226,3 +232,133 @@ officer = sheet("Imperial Officer", "Suggestion, not from the books", [
     A("SKL", " 4D", "Command 4D, blaster 4D, bureaucracy 4D"),
 ], [("Gear", "Blaster pistol 4D, comlink")],
     notes=["<span style='color:#ffcf99'>Built on the Standard Specialist rule. Adjust freely.</span>"])
+
+
+# ------------------------------------------------------------ skjema-visning
+import re as _re
+FULL = {"DEX": "Dexterity", "KNO": "Knowledge", "MEC": "Mechanical", "PER": "Perception",
+        "STR": "Strength", "TEC": "Technical", "ALL": "Attributes", "SKL": "Skills"}
+DICE = _re.compile(r'^(.*?)\s+(\d+D(?:\+\d)?)\s*(?:\((.*)\))?$')
+
+
+def _split(t):
+    out, d, cur = [], 0, ''
+    for ch in t:
+        if ch == '(':
+            d += 1
+        elif ch == ')':
+            d -= 1
+        if ch == ',' and d == 0:
+            out.append(cur.strip()); cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def _cap(x):
+    return x[:1].upper() + x[1:]
+
+
+def _line(n, v, cls=''):
+    return '<div class="sk %s"><span>%s</span><i></i><b>%s</b></div>' % (cls, E(_cap(n)), E(v))
+
+
+def _block(abbr, code, skills):
+    code = code.strip()
+    h = '<div class="ab"><div class="ah"><span>%s</span><i></i><b>%s</b></div>' % (FULL.get(abbr, abbr), E(code))
+    n = 1
+    for it in _split(skills):
+        m = DICE.match(it)
+        if not m:
+            h += '<div class="tx">%s</div>' % E(it); n += 1
+            continue
+        h += _line(m.group(1), m.group(2)); n += 1
+        if m.group(3):
+            for sub in _split(m.group(3)):
+                m2 = DICE.match(sub)
+                if m2:
+                    h += _line(m2.group(1), m2.group(2), 'sub'); n += 1
+                else:
+                    h += '<div class="tx sub">%s</div>' % E(sub); n += 1
+    return h + '</div>', n
+
+
+def _sec(title, body, w):
+    return '<div class="ab"><div class="ah"><span>%s</span><i></i></div><div class="tx">%s</div></div>' % (title, body), w
+
+
+def form(sh):
+    name, sub, attrs, tail, notes, cls = sh.args
+    ncols = getattr(sh, 'ncols', 3)
+    blocks = [_block(a, c, s) for a, c, s in attrs]
+    tail = tail or []
+    circ = ''
+    extra = []   # (html, weight)
+    force = None
+    for lab, txt in tail:
+        if lab == 'Points':
+            rest = []
+            for tok in txt.split(' \u00b7 '):
+                m = _re.match(r'^(Force|Dark Side|Character|Move)\s+(\S+)$', tok)
+                if m:
+                    L = {'Force': 'Force Points', 'Dark Side': 'Dark Side Points', 'Character': 'Character Points', 'Move': 'Move'}[m.group(1)]
+                    circ += '<div class="ci"><div>%s</div><span>%s</span></div>' % (E(m.group(2)), L)
+                else:
+                    rest.append(tok)
+            if rest:
+                extra.append(_sec('Details', E(' \u00b7 '.join(rest)), 2))
+        elif lab == 'Gear':
+            extra.append(_sec('Equipment', E(txt), 2 + len(txt) // 30))
+        elif lab == 'Force':
+            m = _re.match(r'^Control (\S+) \u00b7 Sense (\S+) \u00b7 Alter (\S+)$', txt)
+            if m:
+                h = '<div class="ab"><div class="ah"><span>Force</span><i></i></div>'
+                h += _line('Control', m.group(1)) + _line('Sense', m.group(2)) + _line('Alter', m.group(3)) + '</div>'
+                extra.insert(0, (h, 4))
+            else:
+                extra.append(_sec('Force', E(txt), 2 + len(txt) // 30))
+        else:
+            extra.append(_sec(E(lab), E(txt), 2 + len(txt) // 30))
+    for n in (notes or []):
+        extra.append(('<div class="ab"><div class="tx nt">%s</div></div>' % n, 2 + len(_re.sub('<[^>]+>', '', n)) // 30))
+    big = sum(b[1] for b in blocks) > 40 or ncols == 2
+    items = blocks if big else blocks
+    # contiguous balanced split
+    def split(items, k):
+        best = None
+        import itertools
+        n = len(items)
+        for cuts in itertools.combinations(range(1, n), k - 1):
+            idx = (0,) + cuts + (n,)
+            w = [sum(i[1] for i in items[idx[j]:idx[j + 1]]) for j in range(k)]
+            if best is None or max(w) < best[0]:
+                best = (max(w), idx)
+        return best[1] if best else (0,) + (n,) * k
+    cols = []
+    if big:
+        k = 2 if ncols == 2 else 3
+        idx = split(blocks, k)
+        for j in range(k):
+            cols.append(''.join(b[0] for b in blocks[idx[j]:idx[j + 1]]))
+        foot = ''.join(e[0] for e in extra)
+        foot_cls = 'ft'
+    else:
+        idx = split(blocks, 2)
+        cols.append(''.join(b[0] for b in blocks[idx[0]:idx[1]]))
+        cols.append(''.join(b[0] for b in blocks[idx[1]:]))
+        cols.append(''.join(e[0] for e in extra))
+        foot = ''
+    out = '<div class="card sw %s"><div class="sh"><div class="sl">Character Type <b>%s</b></div><div class="sl">Character Name <b>%s</b></div></div>' % (cls, E(sub), E(name))
+    out += '<div class="sb">' + ''.join('<div class="sc">%s</div>' % c for c in cols) + '</div>'
+    if foot:
+        out += '<div class="sx">%s</div>' % foot
+    if circ:
+        out += '<div class="cr">%s</div>' % circ
+    return out + '</div>'
+
+
+def wide(sh, ncols=2):
+    sh.ncols = ncols
+    return sh
