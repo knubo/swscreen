@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 # Genererer index.html for Star Wars D6 GM-screen.
 import html, os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import heroes as H
 
 E = html.escape
 
@@ -380,27 +383,7 @@ def npc(name, sub, attrs, extra=None, flag=None):
         s += '<p class="flag">%s</p>' % E(flag)
     return s + '</div>'
 
-leia = npc("Princess Leia Organa", "Young Senatorial · as of Battle of Yavin · Sourcebook s. 126", [
-    ("Dexterity 3D", "Blaster 5D · Brawling parry 4D · Dodge 6D · Grenade 4D · Melee 5D · Melee parry 4D · Vehicle blasters 4D"),
-    ("Knowledge 4D", "Alien species 7D · Bureaucracy 8D · Cultures 8D · Languages 5D · Planetary systems 5D · Survival 5D · Value 5D · Willpower 6D+1"),
-    ("Mechanical 2D+2", "Astrogation 3D+2 · Beast riding 3D+2 · Repulsorlift op. 4D+2 · Starfighter piloting 5D · Starship gunnery 4D · Starship shields 5D"),
-    ("Perception 3D+1", "Bargain 6D · Command 8D · Con 5D+1 · Gambling 4D · Hide 4D · Persuasion 5D (debate 7D+2) · Search 4D+1 · Sneak 5D+1"),
-    ("Strength 3D", "Brawling 4D · Climbing/jumping 4D · Stamina 6D · Swimming 5D"),
-    ("Technical 2D", "Comp. prog./repair 3D · Droid prog. 4D · Droid repair 4D · First aid 4D · Security 3D"),
-    ("Force-sensitive", "Force Points 4 · Character Points 13 · Move 10"),
-    ("Utstyr", "Hold-out blaster (3D), comlink, technical readouts of the Death Star"),
-])
 npcs = [
-    npc("Stormtrooper", "Standard (regelbok s. 84)", [
-        ("Strength", "2D (3D med armor) · Brawling 3D"),
-        ("Dexterity", "2D → 1D (armor)"),
-        ("Blaster", "4D → 3D"),
-        ("Brawling Parry", "4D → 3D"),
-        ("Dodge", "4D → 3D"),
-        ("Alt annet", "2D"),
-        ("Armor", "+1D STR (kun skade) · −1D DEX og DEX-skills"),
-        ("Våpen", "Blaster 4D (rifle 5D av og til)"),
-    ], extra="Helt lojale; kan ikke bestikkes, men kan lures/kommanderes. Overgir seg ved overmakt."),
     npc("Standard Human", "Bystander (s. 85)", [
         ("Alle attributter", "2D"), ("Alle skills", "2D"),
     ]),
@@ -455,27 +438,38 @@ groups = [("vanskelighet", "Vanskelighet"), ("kamp", "Kamp"), ("helse", "Helse &
           ("romfart", "Romfart"), ("handel", "Handel"), ("priser", "Priser"),
           ("npc", "NPC"), ("skip", "Skip")]
 
-labels = [('vanskelighet', 'Difficulty'), ('kamp', 'Weapons'), ('kamp', 'Grenades & Falls'), ('helse', 'Health & Force'), ('romfart', 'Astrogation'), ('romfart', 'Distances'), ('handel', 'Bargain'), ('handel', 'Supply & Demand'), ('handel', 'Black Market'), ('priser', 'Costs'), ('npc', 'NPCs'), ('skip', 'Ships')]
-slides = [
-    slide("vanskelighet", "Difficulty", [(1, [diff, mods]), (1, [know]), (1, [firemod]), (1, [move])]),
-    slide("kamp", "Weapons", [(2, [weap]), (1, [melee, armor, dmg])]),
-    slide("kamp", "Grenades & Falls", [(1, [gren, scatter]), (1, [gmod]), (1, [fall])]),
-    slide("helse", "Health & Force", [(1, [heal, nat]), (1, [fprox]), (1, [frel])]),
-    slide("romfart", "Astrogation", [(1, [astro]), (1, [mish, sysdmg, fuel])]),
-    slide("romfart", "Distances", [(1, [gaz, minos])]),
-    slide("handel", "Bargain", [(3, [bargain]), (2, [bs, lux])]),
-    slide("handel", "Supply & Demand", [(3, [supdem]), (2, [base])]),
-    slide("handel", "Black Market", [(1, [bm]), (1, [bmp])]),
-    slide("priser", "Costs", [(1, [cost]), (1, [cost2, veh]), (1, [pas])]),
-    slide("npc", "NPCs", [(1, [npcs[0], npcs[1], npcs[2]]), (2, [leia]), (1, [npcs[3]])]),
-    slide("skip", "Ships", [(1, [ships[0], ships[1]]), (1, [ships[2], ships[3]]), (1, [ships[4], ships[5]])]),
-]
+labels = []
+slides = []
+def add(group, label, cols):
+    labels.append((group, label))
+    slides.append(slide(group, label, cols))
+
+add("vanskelighet", "Difficulty", [(1, [diff, mods]), (1, [know]), (1, [firemod]), (1, [move])])
+add("kamp", "Weapons", [(2, [weap]), (1, [melee, armor, dmg])])
+add("kamp", "Grenades & Falls", [(1, [gren, scatter]), (1, [gmod]), (1, [fall])])
+add("helse", "Health & Force", [(1, [heal, nat]), (1, [fprox]), (1, [frel])])
+add("romfart", "Astrogation", [(1, [astro]), (1, [mish, sysdmg, fuel])])
+add("romfart", "Distances", [(1, [gaz, minos])])
+add("handel", "Bargain", [(3, [bargain]), (2, [bs, lux])])
+add("handel", "Supply & Demand", [(3, [supdem]), (2, [base])])
+add("handel", "Black Market", [(1, [bm]), (1, [bmp])])
+add("priser", "Costs", [(1, [cost]), (1, [cost2, veh]), (1, [pas])])
+add("heroes", "Luke · Leia · Han", [(1, [H.luke]), (1, [H.leia]), (1.15, [H.han])])
+add("heroes", "Chewie · Lando · Mon M.", [(1, [H.chewie]), (1, [H.lando]), (1, [H.mon])])
+add("heroes", "Jedi & Sith", [(1, [H.obi]), (1, [H.yoda]), (1, [H.vader])])
+add("heroes", "Boba Fett", [(1, [H.boba]), (1, [H.boba_armor])])
+add("npc", "Troopers", [(1, [H.trooper]), (1, [H.snow]), (1, [H.space]), (1, [H.scout])])
+add("npc", "Droids", [(1, [H.astro]), (1, [H.proto, H.medic]), (1, [H.probe, H.assassin])])
+add("npc", "Other NPCs", [(1, [H.human]), (1, [H.specialist]), (1, [H.officer])])
+add("skip", "Ships", [(1, [ships[0], ships[1]]), (1, [ships[2], ships[3]]), (1, [ships[4], ships[5]])])
 nav = ''
 prev = None
 for n, (g, l) in enumerate(labels):
     nav += '<a href="#%s" data-i="%d" class="%s">%s</a>' % (g, n, 'gs' if g != prev else '', E(l))
     prev = g
 body = '\n'.join(slides)
+per_row = (len(labels) + 1) // 2
+nav_css = '#nav a{-webkit-flex:1 0 %.2f%%;flex:1 0 %.2f%%}' % (100.0 / per_row - 0.05, 100.0 / per_row - 0.05)
 css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css'), encoding='utf-8').read()
 js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'app.js'), encoding='utf-8').read()
 
@@ -490,6 +484,7 @@ doc = u'''<!DOCTYPE html>
 <meta name="apple-mobile-web-app-title" content="SW Screen">
 <style>
 %s
+%s
 </style>
 </head>
 <body>
@@ -502,7 +497,7 @@ doc = u'''<!DOCTYPE html>
 </script>
 </body>
 </html>
-''' % (css, nav, body, js)
+''' % (css, nav_css, nav, body, js)
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
 open(out, 'w', encoding='utf-8').write(doc)
