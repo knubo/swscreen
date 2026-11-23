@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Star Wars D6 – GM Screen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SW Screen">
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0d12}
+html{-webkit-text-size-adjust:100%}
+body{color:#e8e6df;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.25;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#nav{position:absolute;top:0;left:0;right:0;height:52px;display:-webkit-flex;display:flex;background:#000;border-bottom:3px solid #ffd54a}
+#nav a{-webkit-flex:1 1 0;flex:1 1 0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;color:#c9c6b8;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:uppercase;border-right:1px solid #222}
+#nav a:last-child{border-right:0}
+#nav a.on{background:#ffd54a;color:#000}
+#deck{position:absolute;top:55px;bottom:26px;left:0;right:0;display:-webkit-flex;display:flex;overflow-x:scroll;overflow-y:hidden;-webkit-overflow-scrolling:touch;-webkit-scroll-snap-type:x mandatory;scroll-snap-type:x mandatory;touch-action:pan-x}
+#deck::-webkit-scrollbar{display:none}
+.slide{-webkit-flex:0 0 100%;flex:0 0 100%;width:100%;height:100%;overflow:hidden;padding:8px 6px 0;scroll-snap-align:start;font-size:18px}
+.cols{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
+.col{min-width:0;margin:0 4px}
+#dots{position:absolute;left:0;right:0;bottom:0;height:26px;text-align:center;line-height:26px;background:#000}
+#dots i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#3a4155;margin:0 6px}
+#dots i.on{background:#ffd54a}
+.card{margin:0 0 8px;background:#151923;border:1px solid #2b3244;border-radius:.5em;overflow:hidden}
+.card h3{margin:0;padding:.45em .7em;background:#ffd54a;color:#000;font-size:.95em;text-transform:uppercase;letter-spacing:.05em}
+.card h3 span{font-weight:400;text-transform:none;letter-spacing:0;font-size:.85em;margin-left:.5em;opacity:.75}
+table{width:100%;border-collapse:collapse}
+td,th{padding:.3em .6em;border-bottom:1px solid #232a3a;vertical-align:top}
+thead th{background:#242c40;color:#ffd54a;text-align:center;font-size:.9em;padding:.4em .2em}
+thead th:first-child{text-align:left;padding-left:.6em}
+tbody tr:nth-child(even){background:#1b2130}
+tr.grp td{background:#2a3350!important;color:#ffd54a;font-weight:700;text-transform:uppercase;font-size:.85em;letter-spacing:.06em;padding:.25em .6em}
+td.num{text-align:center;font-weight:700;color:#fff;white-space:nowrap}
+.left td.num{text-align:left;white-space:normal;font-weight:600}
+.small td,.small th{padding:.3em .2em}
+.small td:first-child{padding-left:.5em}
+.small td.num{font-size:.95em}
+.note{margin:0;padding:.4em .7em;font-size:.85em;color:#aab1c4;border-top:1px solid #232a3a}
+.flag{margin:0;padding:.4em .7em;background:#4a2a12;color:#ffcf99;font-size:.85em}
+.sub{margin:0;padding:.3em .7em;color:#9aa3b8;font-size:.85em;border-bottom:1px solid #232a3a}
+table.stat th{text-align:left;width:34%;color:#ffd54a;font-weight:600;font-size:.95em}
+.npc table.stat th{white-space:normal}
+table.stat td{font-weight:600;color:#fff}
+table.stat th.w{color:#ff8a65;width:auto}
+table.sh td{text-align:center}
+table.sh tr.lbl td{color:#9aa3b8;font-size:.8em;text-transform:uppercase;border-bottom:0;padding-bottom:0;background:#151923}
+table.sh tr.val td{font-size:1.5em;font-weight:800;color:#fff;padding-top:0;background:#151923}
+table.sh tr:nth-child(n+3){background:transparent}
+table.sh tr:nth-child(n+3) td,table.sh tr:nth-child(n+3) th{text-align:left}
+table.scatter{width:auto;margin:.6em auto}
+table.scatter td{width:3.6em;height:2.6em;text-align:center;font-size:1.3em;font-weight:700;border:1px solid #2b3244;background:#1b2130;vertical-align:middle}
+table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
+.bargain td.num{padding:.35em .1em;font-size:.9em}
+
+</style>
+</head>
+<body>
+<nav id="nav"><a href="#vanskelighet" data-t="vanskelighet">Vanskelighet</a><a href="#kamp" data-t="kamp">Kamp</a><a href="#helse" data-t="helse">Helse &amp; Force</a><a href="#romfart" data-t="romfart">Romfart</a><a href="#handel" data-t="handel">Handel</a><a href="#priser" data-t="priser">Priser</a><a href="#npc" data-t="npc">NPC</a><a href="#skip" data-t="skip">Skip</a></nav>
+<div id="deck">
+<section class="slide" data-g="vanskelighet"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Difficulty Number</h3><table class="">
+<tbody>
+<tr><td>Very Easy</td><td class="num">5</td></tr>
+<tr><td>Easy</td><td class="num">10</td></tr>
+<tr><td>Moderate</td><td class="num">15</td></tr>
+<tr><td>Difficult</td><td class="num">20</td></tr>
+<tr><td>Very Difficult</td><td class="num">30</td></tr>
+<tr class="grp"><td colspan="2">Combat (range)</td></tr>
+<tr><td>Point-Blank</td><td class="num">5</td></tr>
+<tr><td>Short</td><td class="num">10</td></tr>
+<tr><td>Medium</td><td class="num">15</td></tr>
+<tr><td>Long</td><td class="num">20</td></tr>
+</tbody></table></div><div class="card "><h3>Skill &amp; Attribute modifiers</h3><table class="">
+<tbody>
+<tr><td>Running</td><td class="num">-1D</td></tr>
+<tr><td>Crawling</td><td class="num">-1D</td></tr>
+<tr><td>Wounded</td><td class="num">-1D</td></tr>
+<tr><td>Multiple declared actions</td><td class="num">-1D *</td></tr>
+<tr><td>Using a Reaction skill</td><td class="num">-1D **</td></tr>
+<tr><td>Setting blaster on Stun</td><td class="num">-1D</td></tr>
+<tr><td>Drawing a weapon</td><td class="num">-1D</td></tr>
+</tbody></table><p class="note">* per handling etter den første &nbsp; ** ekstra for hver gang. Påvirker ikke Strength-kast for skade.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Knowledge</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Specific knowledge</td></tr>
+<tr><td>Everyone Knows</td><td class="num">5</td></tr>
+<tr><td>Common Knowledge</td><td class="num">10</td></tr>
+<tr><td>No Secret, Not Widely Known</td><td class="num">15</td></tr>
+<tr><td>Specialized Knowledge</td><td class="num">20</td></tr>
+<tr><td>Expert Knowledge</td><td class="num">30</td></tr>
+<tr class="grp"><td colspan="2">General knowledge</td></tr>
+<tr><td>Pretty Ignorant</td><td class="num">5</td></tr>
+<tr><td>Knows a Little</td><td class="num">10</td></tr>
+<tr><td>Broad General Knowledge</td><td class="num">15</td></tr>
+<tr><td>Specific, Detailed Knowledge</td><td class="num">20</td></tr>
+<tr><td>Truly Comprehensive</td><td class="num">30</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card tall"><h3>Fire modifiers (valgfritt)</h3><table class="">
+<tbody>
+<tr><td>Target Prone</td><td class="num">+5</td></tr>
+<tr><td>Target Protected</td><td class="num">+5</td></tr>
+<tr class="grp"><td colspan="2">Terrain</td></tr>
+<tr><td>Light Cover</td><td class="num">+1</td></tr>
+<tr><td>Medium Cover</td><td class="num">+2</td></tr>
+<tr><td>Heavy Cover</td><td class="num">+5</td></tr>
+<tr><td>Aperture adjacent to firer</td><td class="num">+1</td></tr>
+<tr><td>Door (otherwise)</td><td class="num">+2</td></tr>
+<tr><td>Window (otherwise)</td><td class="num">+4</td></tr>
+<tr><td>Slit (otherwise)</td><td class="num">+6</td></tr>
+<tr class="grp"><td colspan="2">Target size</td></tr>
+<tr><td>&lt; 1 cm</td><td class="num">+20</td></tr>
+<tr><td>1 - 10 cm</td><td class="num">+10</td></tr>
+<tr><td>11 - 100 cm</td><td class="num">+5</td></tr>
+<tr><td>101 cm - 1 m</td><td class="num">+2</td></tr>
+<tr><td>1 - 3 m</td><td class="num">–</td></tr>
+<tr><td>3 - 10 m</td><td class="num">-5</td></tr>
+<tr><td>10 - 100 m</td><td class="num">-10</td></tr>
+<tr><td>100 m +</td><td class="num">-20</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Movement (valgfritt)</h3><table class="">
+<tbody>
+<tr><td>Turning 45°</td><td class="num">1</td></tr>
+<tr><td>Falling down</td><td class="num">0</td></tr>
+<tr><td>Standing up</td><td class="num">4</td></tr>
+<tr class="grp"><td colspan="2">Terrain (flytt-multiplikator)</td></tr>
+<tr><td>Light Cover</td><td class="num">x1½</td></tr>
+<tr><td>Medium Cover</td><td class="num">x2</td></tr>
+<tr><td>Heavy Cover</td><td class="num">x3</td></tr>
+<tr><td>Door</td><td class="num">+1</td></tr>
+<tr><td>Window</td><td class="num">+4</td></tr>
+<tr><td>Slit</td><td class="num">impassable</td></tr>
+<tr class="grp"><td colspan="2">Gravity</td></tr>
+<tr><td>Heavy</td><td class="num">x2</td></tr>
+<tr><td>Very Light</td><td class="num">x½</td></tr>
+<tr><td>Variable field</td><td class="num">x1½</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="kamp"><div class="cols"><div class="col" style="-webkit-flex:2 1 0px;flex:2 1 0px"><div class="card wide"><h3>Weapon chart</h3><table class="">
+<thead><tr><th>Våpen</th><th>Damage</th><th>Short</th><th>Medium</th><th>Long</th></tr></thead>
+<tbody>
+<tr><td>hold-out blaster</td><td class="num">3D+1</td><td class="num">3-4</td><td class="num">5-8</td><td class="num">9-12</td></tr>
+<tr><td>sporting blaster</td><td class="num">3D+1</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-120</td></tr>
+<tr><td>blaster pistol</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-120</td></tr>
+<tr><td>heavy blaster pistol</td><td class="num">5D</td><td class="num">3-7</td><td class="num">8-25</td><td class="num">26-50</td></tr>
+<tr><td>hunting blaster</td><td class="num">4D</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
+<tr><td>blaster rifle</td><td class="num">5D</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
+<tr><td>blaster carbine</td><td class="num">5D</td><td class="num">3-25</td><td class="num">26-60</td><td class="num">61-250</td></tr>
+<tr><td>repeating blaster</td><td class="num">6D</td><td class="num">3-50</td><td class="num">51-120</td><td class="num">121-300</td></tr>
+<tr><td>medium repeat blaster</td><td class="num">7D</td><td class="num">3-60</td><td class="num">61-150</td><td class="num">151-400</td></tr>
+<tr><td>heavy repeat blaster</td><td class="num">8D</td><td class="num">3-75</td><td class="num">76-200</td><td class="num">201-500</td></tr>
+<tr class="grp"><td colspan="5">Archaic</td></tr>
+<tr><td>crossbow</td><td class="num">2D+2</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-50</td></tr>
+<tr><td>longbow</td><td class="num">2D+2</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-100</td></tr>
+<tr><td>black-powder pistol</td><td class="num">2D+2</td><td class="num">3-4</td><td class="num">5-8</td><td class="num">9-12</td></tr>
+<tr><td>musket</td><td class="num">3D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-100</td></tr>
+<tr><td>rifle</td><td class="num">3D+1</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
+<tr><td>submachinegun</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-50</td><td class="num">51-100</td></tr>
+<tr><td>Wookiee bowcaster</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-50</td></tr>
+</tbody></table><p class="note">Range i meter. Under 3 m = point-blank.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Melee weapons</h3><table class="">
+<thead><tr><th>Våpen</th><th>Damage</th><th>Difficulty</th></tr></thead>
+<tbody>
+<tr><td>hands</td><td class="num">STR</td><td class="num">5</td></tr>
+<tr><td>club</td><td class="num">STR+1D</td><td class="num">5</td></tr>
+<tr><td>gaderffii</td><td class="num">STR+1D</td><td class="num">5</td></tr>
+<tr><td>spear</td><td class="num">STR+1D+1</td><td class="num">10</td></tr>
+<tr><td>vibroaxe</td><td class="num">STR+2D</td><td class="num">15</td></tr>
+<tr><td>vibroblade</td><td class="num">STR+1D+2</td><td class="num">15</td></tr>
+<tr><td>lightsaber</td><td class="num">5D *</td><td class="num">20</td></tr>
+</tbody></table><p class="note">* Characters med control-skill legger til skill code i skade.</p></div><div class="card "><h3>Armor</h3><table class="">
+<thead><tr><th>Type</th><th>Code</th></tr></thead>
+<tbody>
+<tr><td>Stormtrooper armor</td><td class="num">1D</td></tr>
+<tr><td>Protective helmet</td><td class="num">+1</td></tr>
+<tr><td>Protective vest</td><td class="num">+1</td></tr>
+<tr><td>Bounty Hunter armor</td><td class="num">1D</td></tr>
+</tbody></table><p class="note">Legges til STR for skade, trekkes fra DEX og alle DEX-skills.</p></div><div class="card left"><h3>Damage summary</h3><table class="">
+<thead><tr><th></th><th>Personal</th><th>Ship</th></tr></thead>
+<tbody>
+<tr><td>DR &lt; SR</td><td class="num">stun</td><td class="num">lightly damaged (-1D shields / ionized)</td></tr>
+<tr><td>DR ≥ SR</td><td class="num">wound</td><td class="num">heavily damaged</td></tr>
+<tr><td>DR ≥ 2×SR</td><td class="num">incapacitate</td><td class="num">severely damaged</td></tr>
+<tr><td>DR ≥ 3×SR</td><td class="num">mortal wound</td><td class="num">destroyed</td></tr>
+</tbody></table><p class="note">DR = damage roll, SR = target's strength (ship: hull) roll.</p></div></div></div></section>
+<section class="slide" data-g="kamp"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Grenades</h3><table class="">
+<thead><tr><th></th><th>Damage</th><th>Short</th><th>Medium</th><th>Long</th></tr></thead>
+<tbody>
+<tr><td>grenade</td><td class="num"></td><td class="num">3-7</td><td class="num">8-20</td><td class="num">21-40</td></tr>
+<tr><td>  hitting (diff.)</td><td class="num"></td><td class="num">3-4</td><td class="num">5-6</td><td class="num">7-10</td></tr>
+<tr><td>  damage</td><td class="num">5D *</td><td class="num">4D</td><td class="num">3D</td><td class="num">2D</td></tr>
+<tr><td>thermal detonator</td><td class="num"></td><td class="num">3-4</td><td class="num">5-7</td><td class="num">8-12</td></tr>
+<tr><td>  hitting (diff.)</td><td class="num"></td><td class="num">3-8</td><td class="num">9-12</td><td class="num">13-20</td></tr>
+<tr><td>  damage</td><td class="num">10D *</td><td class="num">8D</td><td class="num">5D</td><td class="num">2D</td></tr>
+</tbody></table><p class="note">* Damage ved point-blank.</p></div><div class="card "><h3>Grenade scatter</h3>
+<table class="scatter"><tbody>
+<tr><td>6 ↖</td><td>1 ↑</td><td>2 ↗</td></tr>
+<tr><td>5 ←</td><td class="tgt">MÅL</td><td>3 →</td></tr>
+<tr><td></td><td>4 ↓</td><td></td></tr>
+</tbody></table>
+<p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull 3D for avstand i meter.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card tall"><h3>Grenade modifiers (valgfritt)</h3><table class="">
+<thead><tr><th></th><th>Mod</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Apertures</td></tr>
+<tr><td>Through door, not adjacent</td><td class="num">+2</td></tr>
+<tr><td>Through window/slit, not adjacent</td><td class="num">+5</td></tr>
+<tr class="grp"><td colspan="2">Terrain</td></tr>
+<tr><td>Target adjacent to wall</td><td class="num">-2</td></tr>
+<tr><td>Target in heavy cover</td><td class="num">+2</td></tr>
+<tr><td>No line of sight</td><td class="num">+5</td></tr>
+<tr class="grp"><td colspan="2">Gravity</td></tr>
+<tr><td>Unfamiliar with local</td><td class="num">+2</td></tr>
+<tr><td>Variable gravity field</td><td class="num">+5</td></tr>
+<tr><td>From rotating object</td><td class="num">+10</td></tr>
+<tr class="grp"><td colspan="2">Damage</td></tr>
+<tr><td>Other side of door/window</td><td class="num">-1D</td></tr>
+<tr><td>Other side of slit</td><td class="num">-2D</td></tr>
+<tr><td>Area enclosed</td><td class="num">+1D</td></tr>
+<tr><td>Area in vacuum</td><td class="num">-1D</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card wide small"><h3>Falling &amp; collisions</h3><table class="">
+<tbody>
+<tr><td>Fall (m)</td><td class="num">3-6</td><td class="num">7-12</td><td class="num">13-18</td><td class="num">19-30</td><td class="num">31-50</td><td class="num">51+</td></tr>
+<tr><td>Collision (km/t)</td><td class="num">5-10</td><td class="num">11-20</td><td class="num">21-50</td><td class="num">51-100</td><td class="num">101-200</td><td class="num">201+</td></tr>
+<tr><td>Damage</td><td class="num">3D</td><td class="num">4D</td><td class="num">5D</td><td class="num">6D</td><td class="num">8D</td><td class="num">10D</td></tr>
+</tbody></table><p class="note">Rull også offerets Strength.</p></div></div></div></section>
+<section class="slide" data-g="helse"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Healing</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Medpac (difficulty)</td></tr>
+<tr><td>Wounded</td><td class="num">10</td></tr>
+<tr><td>Incapacitated</td><td class="num">15</td></tr>
+<tr><td>Mortally Wounded</td><td class="num">20</td></tr>
+<tr class="grp"><td colspan="2">Rejuve tank</td></tr>
+<tr><td>Wounded</td><td class="num">2D hours</td></tr>
+<tr><td>Incapacitated</td><td class="num">2D days</td></tr>
+<tr><td>Mortally Wounded</td><td class="num">2D weeks</td></tr>
+</tbody></table></div><div class="card "><h3>Natural healing (Strength-kast)</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Wounded</td></tr>
+<tr><td>2-6</td><td class="num">incapacitated</td></tr>
+<tr><td>7-11</td><td class="num">no change</td></tr>
+<tr><td>12+</td><td class="num">healed</td></tr>
+<tr class="grp"><td colspan="2">Incapacitated</td></tr>
+<tr><td>2-8</td><td class="num">dead</td></tr>
+<tr><td>9-13</td><td class="num">no change</td></tr>
+<tr><td>14+</td><td class="num">wounded</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Force: Proximity</h3><table class="">
+<tbody>
+<tr><td>Physical contact</td><td class="num">–</td></tr>
+<tr><td>Line of sight, not touching</td><td class="num">+2</td></tr>
+<tr><td>Not in sight, 1-100 m</td><td class="num">+5</td></tr>
+<tr><td>101 m - 10 km</td><td class="num">+7</td></tr>
+<tr><td>11 - 1000 km</td><td class="num">+10</td></tr>
+<tr><td>Same planet, &gt; 1000 km</td><td class="num">+15</td></tr>
+<tr><td>Same system, other planet</td><td class="num">+20 *</td></tr>
+<tr><td>Other star system</td><td class="num">+30 *</td></tr>
+</tbody></table><p class="note">* Gjelder kun Farseeing.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Force: Relationship</h3><table class="">
+<tbody>
+<tr><td>Close relatives</td><td class="num">–</td></tr>
+<tr><td>Close friends</td><td class="num">+2</td></tr>
+<tr><td>Friends</td><td class="num">+5</td></tr>
+<tr><td>Acquaintances</td><td class="num">+7</td></tr>
+<tr><td>Slight acquaintances</td><td class="num">+10</td></tr>
+<tr><td>Met once</td><td class="num">+12</td></tr>
+<tr><td>Know by reputation</td><td class="num">+15</td></tr>
+<tr><td>Complete strangers</td><td class="num">+20</td></tr>
+<tr><td>Strangers, different species</td><td class="num">+30</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="romfart"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card tall"><h3>Astrogation chart</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Duration (dager)</td></tr>
+<tr><td>Major trade route</td><td class="num">3</td></tr>
+<tr><td>Commonly travelled</td><td class="num">7</td></tr>
+<tr><td>Lightly travelled</td><td class="num">14</td></tr>
+<tr><td>Infrequently travelled</td><td class="num">21</td></tr>
+<tr><td>Last travelled &gt; 3 yrs ago</td><td class="num">30</td></tr>
+<tr><td>Never travelled</td><td class="num">30+</td></tr>
+<tr class="grp"><td colspan="2">Modifiers</td></tr>
+<tr><td>Gas cloud</td><td class="num">+1-14 dager</td></tr>
+<tr><td>Star cluster / asteroid field</td><td class="num">+1-14 dager</td></tr>
+<tr><td>Hyperdrive multiplier</td><td class="num">× mult.</td></tr>
+<tr class="grp"><td colspan="2">Difficulty</td></tr>
+<tr><td>Standard journey</td><td class="num">15</td></tr>
+<tr><td>No nav computer</td><td class="num">30</td></tr>
+<tr><td>Hasty entry</td><td class="num">× 2</td></tr>
+<tr><td>Light damage</td><td class="num">+5</td></tr>
+<tr><td>Heavy damage</td><td class="num">+10</td></tr>
+<tr><td>Each extra day taken</td><td class="num">-1</td></tr>
+<tr><td>Each day saved</td><td class="num">+1</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card left"><h3>Astrogation mishap (2D)</h3><table class="">
+<tbody>
+<tr><td>2-3</td><td class="num">Hyperdrive cut-out – damage sustained</td></tr>
+<tr><td>4</td><td class="num">Radiation fluctuations</td></tr>
+<tr><td>5-6</td><td class="num">Hyperdrive cut-out – no damage</td></tr>
+<tr><td>7</td><td class="num">Off course</td></tr>
+<tr><td>8</td><td class="num">Mynocks</td></tr>
+<tr><td>9-10</td><td class="num">Close call</td></tr>
+<tr><td>11-12</td><td class="num">Collision – heavy damage</td></tr>
+</tbody></table></div><div class="card left"><h3>Starship system damage (1D)</h3><table class="">
+<tbody>
+<tr><td>1</td><td class="num">Ion Drives – kan ikke bevege seg</td></tr>
+<tr><td>2</td><td class="num">Nav Computer – astrogation 30 (ikke 15)</td></tr>
+<tr><td>3</td><td class="num">Hyperdrives – ingen hyperspace</td></tr>
+<tr><td>4</td><td class="num">Weapon system – ett våpen (GM velger) ute</td></tr>
+<tr><td>5</td><td class="num">Shields – ingen shield-kast</td></tr>
+<tr><td>6</td><td class="num">Lateral Thrusters – maneuverability = 0</td></tr>
+</tbody></table><p class="note">Severely damaged ship som får heavy damage igjen: random system ute til reparert.</p></div><div class="card "><h3>Fuel consumption (1 Mark IV cell)</h3><table class="">
+<tbody>
+<tr><td>Entering hyperspace</td><td class="num">1 cell</td></tr>
+<tr><td>6 timer i hyperspace</td><td class="num">1 cell</td></tr>
+<tr><td>Måned realspace ops</td><td class="num">1 cell</td></tr>
+<tr><td>Time combat maneuvers</td><td class="num">1 cell</td></tr>
+<tr><td>Time atmospheric flight</td><td class="num">1 cell</td></tr>
+</tbody></table><p class="note">Stock light freighter har 50 celler.</p></div></div></div></section>
+<section class="slide" data-g="romfart"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card wide small"><h3>Astrogation gazetteer (dager, standard reise)</h3><table class="">
+<thead><tr><th></th><th>Yavin</th><th>Tatooine</th><th>Endor</th><th>Dantooine</th><th>Dagobah</th><th>Corellia</th><th>Bespin</th></tr></thead>
+<tbody>
+<tr><td>Alderaan</td><td class="num">12</td><td class="num">7</td><td class="num">18</td><td class="num">13</td><td class="num">30</td><td class="num">6</td><td class="num">8</td></tr>
+<tr><td>Bespin</td><td class="num">22</td><td class="num">16</td><td class="num">32</td><td class="num">22</td><td class="num">27</td><td class="num">6</td><td class="num"></td></tr>
+<tr><td>Corellian*</td><td class="num">14</td><td class="num">4</td><td class="num">17</td><td class="num">12</td><td class="num">31</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Dagobah</td><td class="num">30</td><td class="num">28</td><td class="num">25</td><td class="num">32</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Dantooine</td><td class="num">10</td><td class="num">20</td><td class="num">21</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Endor</td><td class="num">31</td><td class="num">24</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Tatooine</td><td class="num">22</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+</tbody></table><p class="note">*Corellian system.</p></div><div class="card wide small"><h3>Minos Cluster – avstand (timer ved ×1)</h3><table class="">
+<thead><tr><th></th><th>Adarl.</th><th>Karid.</th><th>Mestra</th><th>Yelsa.</th><th>Pergi.</th><th>Gesar.</th><th>Travn.</th><th>Quock.</th><th>Eliad</th><th>Shesh.</th></tr></thead>
+<tbody>
+<tr><td>Adarlon</td><td class="num">X</td><td class="num">65</td><td class="num">40</td><td class="num">20</td><td class="num">55</td><td class="num">45</td><td class="num">15</td><td class="num">30</td><td class="num">75</td><td class="num">55</td></tr>
+<tr><td>Karideph</td><td class="num">65</td><td class="num">X</td><td class="num">80</td><td class="num">105</td><td class="num">20</td><td class="num">10</td><td class="num">60</td><td class="num">40</td><td class="num">70</td><td class="num">35</td></tr>
+<tr><td>Mestra</td><td class="num">40</td><td class="num">80</td><td class="num">X</td><td class="num">40</td><td class="num">25</td><td class="num">60</td><td class="num">40</td><td class="num">55</td><td class="num">15</td><td class="num">10</td></tr>
+<tr><td>Yelsain</td><td class="num">20</td><td class="num">105</td><td class="num">40</td><td class="num">X</td><td class="num">75</td><td class="num">90</td><td class="num">15</td><td class="num">55</td><td class="num">35</td><td class="num">65</td></tr>
+<tr><td>Pergitor</td><td class="num">55</td><td class="num">20</td><td class="num">25</td><td class="num">75</td><td class="num">X</td><td class="num">40</td><td class="num">60</td><td class="num">85</td><td class="num">30</td><td class="num">40</td></tr>
+<tr><td>Gesaril</td><td class="num">45</td><td class="num">10</td><td class="num">60</td><td class="num">90</td><td class="num">40</td><td class="num">X</td><td class="num">70</td><td class="num">40</td><td class="num">80</td><td class="num">25</td></tr>
+<tr><td>Travnin</td><td class="num">15</td><td class="num">60</td><td class="num">40</td><td class="num">15</td><td class="num">60</td><td class="num">70</td><td class="num">X</td><td class="num">15</td><td class="num">60</td><td class="num">10</td></tr>
+<tr><td>Quockra</td><td class="num">30</td><td class="num">40</td><td class="num">55</td><td class="num">55</td><td class="num">85</td><td class="num">40</td><td class="num">15</td><td class="num">X</td><td class="num">70</td><td class="num">35</td></tr>
+<tr><td>Eliad</td><td class="num">75</td><td class="num">70</td><td class="num">15</td><td class="num">35</td><td class="num">30</td><td class="num">80</td><td class="num">60</td><td class="num">70</td><td class="num">X</td><td class="num">45</td></tr>
+<tr><td>Shesharile</td><td class="num">55</td><td class="num">35</td><td class="num">10</td><td class="num">65</td><td class="num">40</td><td class="num">25</td><td class="num">10</td><td class="num">35</td><td class="num">45</td><td class="num">X</td></tr>
+</tbody></table><p class="note">Timer ved hyperdrive ×1. Falcon (×½) dobler tiden; ×2 halverer.</p></div></div></div></section>
+<section class="slide" data-g="handel"><div class="cols"><div class="col" style="-webkit-flex:3 1 0px;flex:3 1 0px"><div class="card wide small bargain"><h3>Bargain table (buyer&#x27;s roll ↓ / seller&#x27;s roll →)</h3><table class="">
+<thead><tr><th>Buyer</th><th>1-4</th><th>5-8</th><th>9-12</th><th>13-16</th><th>17-20</th><th>21-24</th><th>25-28</th><th>29-32</th><th>33-36</th><th>37-40</th><th>41-44</th><th>45-49</th><th>50+</th></tr></thead>
+<tbody>
+<tr><td>1-4</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>5-8</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>9-12</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>13-16</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>17-20</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>21-24</td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>25-28</td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td></tr>
+<tr><td>29-32</td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td></tr>
+<tr><td>33-36</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td></tr>
+<tr><td>37-40</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td></tr>
+<tr><td>41-44</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td></tr>
+<tr><td>45-49</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td></tr>
+<tr><td>50+</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td></tr>
+</tbody></table><p class="note">Prosentjustering av grunnpris.</p></div></div><div class="col" style="-webkit-flex:2 1 0px;flex:2 1 0px"><div class="card left"><h3>Buying/selling difficulty &amp; price</h3><table class="">
+<thead><tr><th></th><th>Difficulty</th><th>Base price</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Supply (finne cargo)</td></tr>
+<tr><td>Very High</td><td class="num">Very Easy</td><td class="num">90%</td></tr>
+<tr><td>High</td><td class="num">Easy</td><td class="num">95%</td></tr>
+<tr><td>Moderate</td><td class="num">Moderate</td><td class="num">100%</td></tr>
+<tr><td>Low</td><td class="num">Difficult</td><td class="num">105%</td></tr>
+<tr><td>Very Low</td><td class="num">Very Difficult</td><td class="num">110%</td></tr>
+<tr class="grp"><td colspan="3">Demand (finne kjøper)</td></tr>
+<tr><td>Very High</td><td class="num">Very Easy</td><td class="num">110%</td></tr>
+<tr><td>High</td><td class="num">Easy</td><td class="num">105%</td></tr>
+<tr><td>Moderate</td><td class="num">Moderate</td><td class="num">100%</td></tr>
+<tr><td>Low</td><td class="num">Difficult</td><td class="num">95%</td></tr>
+<tr><td>Very Low</td><td class="num">Very Difficult</td><td class="num">90%</td></tr>
+</tbody></table></div><div class="card "><h3>Luxury goods</h3><table class="">
+<thead><tr><th>Good</th><th>Tons / m³</th><th>Credits / tonn</th></tr></thead>
+<tbody>
+<tr><td>Gold</td><td class="num">20</td><td class="num">140,000</td></tr>
+<tr><td>Silver</td><td class="num">10</td><td class="num">20,000</td></tr>
+<tr><td>Spice</td><td class="num">.5</td><td class="num">2,700</td></tr>
+<tr><td>Ryll</td><td class="num">1</td><td class="num">35,000</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="handel"><div class="cols"><div class="col" style="-webkit-flex:3 1 0px;flex:3 1 0px"><div class="card wide small"><h3>Supply &amp; demand (nivå / pris per tonn)</h3><table class="">
+<thead><tr><th></th><th>Stone</th><th>Feudal</th><th>Industr.</th><th>Atomic</th><th>Info.</th><th>Space</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="7">Low Tech</td></tr>
+<tr><td>Supply</td><td class="num">M/3300</td><td class="num">H/3135</td><td class="num">H/3135</td><td class="num">M/3300</td><td class="num">L/3465</td><td class="num">L/3465</td></tr>
+<tr><td>Demand</td><td class="num">H/3465</td><td class="num">VH/3630</td><td class="num">M/3300</td><td class="num">M/3300</td><td class="num">L/3135</td><td class="num">L/3135</td></tr>
+<tr class="grp"><td colspan="7">Mid Tech</td></tr>
+<tr><td>Supply</td><td class="num">–</td><td class="num">–</td><td class="num">M/5400</td><td class="num">H/5130</td><td class="num">H/5130</td><td class="num">M/5400</td></tr>
+<tr><td>Demand</td><td class="num">VL/4860</td><td class="num">L/5130</td><td class="num">H/5670</td><td class="num">M/5400</td><td class="num">M/5400</td><td class="num">L/5130</td></tr>
+<tr class="grp"><td colspan="7">High Tech</td></tr>
+<tr><td>Supply</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">M/6000</td><td class="num">H/5700</td></tr>
+<tr><td>Demand</td><td class="num">VL/5400</td><td class="num">VL/5400</td><td class="num">M/6000</td><td class="num">H/6300</td><td class="num">M/6000</td><td class="num">L/5700</td></tr>
+<tr class="grp"><td colspan="7">Metals</td></tr>
+<tr><td>Supply</td><td class="num">–</td><td class="num">–</td><td class="num">L/2520</td><td class="num">M/2400</td><td class="num">H/2280</td><td class="num">VH/2160</td></tr>
+<tr><td>Demand</td><td class="num">L/2280</td><td class="num">M/2400</td><td class="num">VH/2640</td><td class="num">H/2520</td><td class="num">H/2520</td><td class="num">M/2400</td></tr>
+<tr class="grp"><td colspan="7">Minerals</td></tr>
+<tr><td>Supply</td><td class="num">VL/1650</td><td class="num">L/1575</td><td class="num">L/1575</td><td class="num">M/1500</td><td class="num">M/1500</td><td class="num">M/1500</td></tr>
+<tr><td>Demand</td><td class="num">VL/1350</td><td class="num">L/1425</td><td class="num">VH/1650</td><td class="num">H/1575</td><td class="num">M/1500</td><td class="num">L/1425</td></tr>
+<tr class="grp"><td colspan="7">Luxuries</td></tr>
+<tr><td>Supply</td><td class="num">VL/110%</td><td class="num">L/105%</td><td class="num">L/105%</td><td class="num">M/100%</td><td class="num">H/95%</td><td class="num">VH/90%</td></tr>
+<tr><td>Demand</td><td class="num">M/100%</td><td class="num">M/100%</td><td class="num">M/100%</td><td class="num">M/100%</td><td class="num">M/100%</td><td class="num">M/100%</td></tr>
+<tr class="grp"><td colspan="7">Foodstuffs</td></tr>
+<tr><td>Supply</td><td class="num">L/1890</td><td class="num">M/1800</td><td class="num">H/1710</td><td class="num">M/1800</td><td class="num">L/1890</td><td class="num">M/1800</td></tr>
+<tr><td>Demand</td><td class="num">H/1890</td><td class="num">M/1800</td><td class="num">M/1800</td><td class="num">M/1800</td><td class="num">M/1800</td><td class="num">L/1710</td></tr>
+<tr class="grp"><td colspan="7">Medicine</td></tr>
+<tr><td>Supply</td><td class="num">VL/4620</td><td class="num">VL/4620</td><td class="num">L/4410</td><td class="num">M/4200</td><td class="num">H/3990</td><td class="num">H/3990</td></tr>
+<tr><td>Demand</td><td class="num">M/4200</td><td class="num">H/4410</td><td class="num">H/4410</td><td class="num">M/4200</td><td class="num">M/4200</td><td class="num">L/3990</td></tr>
+</tbody></table><p class="note">VL/L/M/H/VH = very low … very high. Tall = base credits per tonn for den tech-nivået.</p></div></div><div class="col" style="-webkit-flex:2 1 0px;flex:2 1 0px"><div class="card "><h3>Base cost &amp; weight</h3><table class="">
+<thead><tr><th>Item</th><th>Tons / m³</th><th>Credits / tonn</th></tr></thead>
+<tbody>
+<tr><td>Low Tech</td><td class="num">2</td><td class="num">3300</td></tr>
+<tr><td>Mid Tech</td><td class="num">1</td><td class="num">5400</td></tr>
+<tr><td>High Tech</td><td class="num">.5</td><td class="num">6000</td></tr>
+<tr><td>Metals</td><td class="num">10</td><td class="num">2400</td></tr>
+<tr><td>Minerals</td><td class="num">5</td><td class="num">1500</td></tr>
+<tr><td>Foodstuffs</td><td class="num">.5</td><td class="num">1800</td></tr>
+<tr><td>Medicine</td><td class="num">.5</td><td class="num">4200</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="handel"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Black market contact</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Base difficulty</td></tr>
+<tr><td>Large population</td><td class="num">Very Easy</td></tr>
+<tr><td>Considerable</td><td class="num">Easy</td></tr>
+<tr><td>Normal</td><td class="num">Moderate</td></tr>
+<tr><td>Small</td><td class="num">Difficult</td></tr>
+<tr><td>Tiny</td><td class="num">Very Difficult</td></tr>
+<tr class="grp"><td colspan="2">Modifiers</td></tr>
+<tr><td>Light / no Imperial presence</td><td class="num">-2</td></tr>
+<tr><td>Heavy Imperial presence</td><td class="num">+2</td></tr>
+<tr><td>Loose/corrupt government</td><td class="num">-2</td></tr>
+<tr><td>Repressive government</td><td class="num">+2</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Black market prices</h3><table class="">
+<thead><tr><th>Status</th><th>Selger til deg</th><th>Kjøper av deg</th></tr></thead>
+<tbody>
+<tr><td>Legal</td><td class="num">x2</td><td class="num">x.5</td></tr>
+<tr><td>Fee</td><td class="num">x3</td><td class="num">x1.5</td></tr>
+<tr><td>Restricted</td><td class="num">x4</td><td class="num">x2</td></tr>
+<tr><td>Illegal</td><td class="num">x5</td><td class="num">x2.5</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="priser"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Cost – våpen &amp; rustning</h3><table class="">
+<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<tbody>
+<tr><td>Hold-out Blaster</td><td class="num">300</td></tr>
+<tr><td>Sporting Blaster</td><td class="num">300</td></tr>
+<tr><td>Blaster Pistol</td><td class="num">500</td></tr>
+<tr><td>Heavy Blaster Pistol</td><td class="num">750</td></tr>
+<tr><td>Hunting Blaster</td><td class="num">500</td></tr>
+<tr><td>Blaster Rifle</td><td class="num">1000</td></tr>
+<tr><td>Blaster Carbine</td><td class="num">900</td></tr>
+<tr><td>Repeating Blaster</td><td class="num">2000</td></tr>
+<tr><td>Medium Repeat Blaster</td><td class="num">3000</td></tr>
+<tr><td>Heavy Repeat Blaster</td><td class="num">5000</td></tr>
+<tr><td>Vibroblade</td><td class="num">250</td></tr>
+<tr><td>Vibroaxe</td><td class="num">500</td></tr>
+<tr><td>Flak Vest</td><td class="num">300</td></tr>
+<tr><td>Protective Helmet</td><td class="num">300</td></tr>
+<tr><td>Bounty Hunter Armor</td><td class="num">2500</td></tr>
+<tr><td>Thermal Detonator</td><td class="num">2000</td></tr>
+<tr><td>Grenade</td><td class="num">200</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Cost – droids &amp; utstyr</h3><table class="">
+<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Droids</td></tr>
+<tr><td>R2 unit</td><td class="num">1000</td></tr>
+<tr><td>3PO unit</td><td class="num">2000</td></tr>
+<tr class="grp"><td colspan="2">Miscellaneous</td></tr>
+<tr><td>Comlink</td><td class="num">100</td></tr>
+<tr><td>Macrobinoculars</td><td class="num">100</td></tr>
+<tr><td>Pocket Computer</td><td class="num">100</td></tr>
+<tr><td>Rations, 1 uke</td><td class="num">200</td></tr>
+<tr><td>Portable Fusion Gen.</td><td class="num">500</td></tr>
+<tr><td>Autochef</td><td class="num">500</td></tr>
+<tr><td>Medpac</td><td class="num">100</td></tr>
+</tbody></table></div><div class="card "><h3>Vehicles</h3><table class="">
+<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<tbody>
+<tr><td>Stock Light Freighter</td><td class="num">100,000</td></tr>
+<tr><td>  brukt</td><td class="num">25,000</td></tr>
+<tr><td>Landspeeder</td><td class="num">10,000</td></tr>
+<tr><td>  brukt</td><td class="num">2,000</td></tr>
+<tr><td>Speeder Bike</td><td class="num">5,000</td></tr>
+<tr><td>  brukt</td><td class="num">1,000</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Passage</h3><table class="">
+<thead><tr><th></th><th>Credits</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Grunnpris</td></tr>
+<tr><td>Luxury Liner</td><td class="num">1000</td></tr>
+<tr><td>“No Frills” Liner</td><td class="num">500</td></tr>
+<tr><td>Steerage</td><td class="num">100</td></tr>
+<tr><td>Chartered Ship</td><td class="num">10,000</td></tr>
+<tr class="grp"><td colspan="2">Multipliser etter rute</td></tr>
+<tr><td>Heavily-travelled</td><td class="num">x1</td></tr>
+<tr><td>Common</td><td class="num">x2</td></tr>
+<tr><td>Rarely-travelled</td><td class="num">x3</td></tr>
+<tr><td>Uncommon</td><td class="num">x5</td></tr>
+<tr><td>“You want to go where?”</td><td class="num">chartered only</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="npc"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card npc"><h3>Stormtrooper</h3><p class="sub">Standard (regelbok s. 84)</p><table class="stat"><tbody><tr><th>Strength</th><td>2D (3D med armor) · Brawling 3D</td></tr><tr><th>Dexterity</th><td>2D → 1D (armor)</td></tr><tr><th>Blaster</th><td>4D → 3D</td></tr><tr><th>Brawling Parry</th><td>4D → 3D</td></tr><tr><th>Dodge</th><td>4D → 3D</td></tr><tr><th>Alt annet</th><td>2D</td></tr><tr><th>Armor</th><td>+1D STR (kun skade) · −1D DEX og DEX-skills</td></tr><tr><th>Våpen</th><td>Blaster 4D (rifle 5D av og til)</td></tr></tbody></table><p class="note">Helt lojale; kan ikke bestikkes, men kan lures/kommanderes. Overgir seg ved overmakt.</p></div><div class="card npc"><h3>Standard Human</h3><p class="sub">Bystander (s. 85)</p><table class="stat"><tbody><tr><th>Alle attributter</th><td>2D</td></tr><tr><th>Alle skills</th><td>2D</td></tr></tbody></table></div><div class="card npc"><h3>Standard Specialist</h3><p class="sub">Fagperson (s. 85)</p><table class="stat"><tbody><tr><th>Alle attributter</th><td>2D</td></tr><tr><th>Tre skills</th><td>4D (fagfelt + Bargain)</td></tr></tbody></table><p class="note">Bounty hunter: mal + 7D. Forslag: Blaster, Dodge, Hide/Sneak, Search, Streetwise.</p></div></div><div class="col" style="-webkit-flex:2 1 0px;flex:2 1 0px"><div class="card npc"><h3>Princess Leia Organa</h3><p class="sub">Young Senatorial · as of Battle of Yavin · Sourcebook s. 126</p><table class="stat"><tbody><tr><th>Dexterity 3D</th><td>Blaster 5D · Brawling parry 4D · Dodge 6D · Grenade 4D · Melee 5D · Melee parry 4D · Vehicle blasters 4D</td></tr><tr><th>Knowledge 4D</th><td>Alien species 7D · Bureaucracy 8D · Cultures 8D · Languages 5D · Planetary systems 5D · Survival 5D · Value 5D · Willpower 6D+1</td></tr><tr><th>Mechanical 2D+2</th><td>Astrogation 3D+2 · Beast riding 3D+2 · Repulsorlift op. 4D+2 · Starfighter piloting 5D · Starship gunnery 4D · Starship shields 5D</td></tr><tr><th>Perception 3D+1</th><td>Bargain 6D · Command 8D · Con 5D+1 · Gambling 4D · Hide 4D · Persuasion 5D (debate 7D+2) · Search 4D+1 · Sneak 5D+1</td></tr><tr><th>Strength 3D</th><td>Brawling 4D · Climbing/jumping 4D · Stamina 6D · Swimming 5D</td></tr><tr><th>Technical 2D</th><td>Comp. prog./repair 3D · Droid prog. 4D · Droid repair 4D · First aid 4D · Security 3D</td></tr><tr><th>Force-sensitive</th><td>Force Points 4 · Character Points 13 · Move 10</td></tr><tr><th>Utstyr</th><td>Hold-out blaster (3D), comlink, technical readouts of the Death Star</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card npc"><h3>Imperial Officer</h3><p class="sub">Forslag – ikke fra bok</p><table class="stat"><tbody><tr><th>Alle attributter</th><td>2D</td></tr><tr><th>Command</th><td>4D</td></tr><tr><th>Blaster</th><td>4D</td></tr><tr><th>Bureaucracy</th><td>4D</td></tr><tr><th>Våpen</th><td>Blaster pistol 4D</td></tr></tbody></table><p class="flag">Bygget på Standard Specialist-regelen. Juster fritt.</p></div></div></div></section>
+<section class="slide" data-g="skip"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card ship"><h3>TIE Fighter <span>TIE/In · Empire</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>5D</td><td>2D</td><td>2D</td><td>–</td></tr><tr><th>Crew</th><td colspan="3">1 · cons. 1 dag · ingen hyperdrive</td></tr><tr><th class="w">2 laser cannons (fire as one)</th><td colspan="3">FC 2D · Dmg 5D</td></tr></tbody></table></div><div class="card ship"><h3>X-Wing <span>T-65 · Rebels</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>4D</td><td>3D</td><td>4D</td><td>1D</td></tr><tr><th>Crew</th><td colspan="3">1 (+R2) · cons. 1 uke · hyperdrive ×1, ingen nav</td></tr><tr><th class="w">4 laser cannons (as one)</th><td colspan="3">FC 3D · Dmg 6D</td></tr><tr><th class="w">Proton torpedoes</th><td colspan="3">FC 2D · Dmg 9D</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card ship"><h3>Y-Wing <span>Rebels</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>3D+2</td><td>2D</td><td>4D+1</td><td>1D</td></tr><tr><th>Crew</th><td colspan="3">2 (+R2) · cons. 1 uke · hyperdrive ×1, ingen nav</td></tr><tr><th class="w">Double laser cannon</th><td colspan="3">FC 2D · Dmg 5D</td></tr><tr><th class="w">Double ion cannon (pivot)</th><td colspan="3">FC 1D · Dmg 3D</td></tr><tr><th class="w">Proton torpedoes</th><td colspan="3">FC 2D · Dmg 9D</td></tr></tbody></table></div><div class="card ship"><h3>Millennium Falcon <span>Modifisert light freighter</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>4D</td><td>1D</td><td>6D</td><td>3D</td></tr><tr><th>Crew</th><td colspan="3">2 · pass. 6 · cargo 100 t · cons. 2 mnd</td></tr><tr><th>Hyperdrive</th><td colspan="3">×½ · nav computer · backup</td></tr><tr><th class="w">2 quad laser cannons</th><td colspan="3">FC 3D · Dmg 6D</td></tr><tr><th class="w">Concussion missiles</th><td colspan="3">FC 3D · Dmg 10D</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card ship"><h3>Stock Light Freighter <span>Standard handelsskip</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>2D</td><td>0</td><td>4D</td><td>–</td></tr><tr><th>Crew</th><td colspan="3">2 · pass. 6 · cargo 100 t · cons. 2 mnd</td></tr><tr><th>Hyperdrive</th><td colspan="3">×2 · nav computer · backup</td></tr><tr><th class="w">Laser cannon</th><td colspan="3">FC 2D · Dmg 4D</td></tr></tbody></table></div><div class="card ship"><h3>Imperial Customs Frigate <span>Toll / patrulje</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>4D</td><td>1D</td><td>5D</td><td>3D</td></tr><tr><th>Crew</th><td colspan="3">16 · brig 6 · cargo 200 t · cons. 6 mnd</td></tr><tr><th>Hyperdrive</th><td colspan="3">×1 · nav computer · backup</td></tr><tr><th class="w">4 laser cannons</th><td colspan="3">FC 2D · Dmg 5D</td></tr><tr><th class="w">Proton torpedoes</th><td colspan="3">FC 2D · Dmg 9D</td></tr></tbody></table></div></div></div></section>
+</div>
+<div id="dots"></div>
+<script>
+(function(){
+  var deck=document.getElementById('deck'), nav=document.getElementById('nav'),
+      dotsEl=document.getElementById('dots'),
+      slides=deck.querySelectorAll('.slide'), links=nav.querySelectorAll('a'), dots=[], cur=-1, i;
+
+  for(i=0;i<slides.length;i++){
+    var d=document.createElement('i'); dotsEl.appendChild(d); dots.push(d);
+  }
+
+  function fit(){
+    var k, s, size;
+    for(k=0;k<slides.length;k++){
+      s=slides[k];
+      size=22;
+      s.style.fontSize=size+'px';
+      while(size>11 && (s.scrollHeight>s.clientHeight+1 || s.scrollWidth>s.clientWidth+1)){
+        size-=0.5;
+        s.style.fontSize=size+'px';
+      }
+    }
+  }
+
+  function mark(idx){
+    if(idx===cur) return;
+    cur=idx;
+    var g=slides[idx].getAttribute('data-g'), j;
+    for(j=0;j<links.length;j++){ links[j].className=(links[j].getAttribute('data-t')===g)?'on':''; }
+    for(j=0;j<dots.length;j++){ dots[j].className=(j===idx)?'on':''; }
+    try{localStorage.setItem('swslide',String(idx));}catch(e){}
+  }
+
+  function go(idx){
+    if(idx<0||idx>=slides.length) return;
+    deck.scrollLeft=idx*deck.clientWidth;
+    mark(idx);
+  }
+
+  function firstOf(g){
+    for(var j=0;j<slides.length;j++){ if(slides[j].getAttribute('data-g')===g) return j; }
+    return 0;
+  }
+
+  var pending=false;
+  deck.addEventListener('scroll',function(){
+    if(pending) return; pending=true;
+    setTimeout(function(){
+      pending=false;
+      mark(Math.round(deck.scrollLeft/deck.clientWidth));
+    },60);
+  },false);
+
+  for(i=0;i<links.length;i++){
+    links[i].onclick=function(e){ e.preventDefault(); go(firstOf(this.getAttribute('data-t'))); return false; };
+  }
+  for(i=0;i<dots.length;i++){
+    (function(n){ dots[n].onclick=function(){go(n);}; })(i);
+  }
+
+  function relayout(){ fit(); var c=cur; cur=-1; go(c<0?0:c); }
+  window.addEventListener('resize',function(){ setTimeout(relayout,150); },false);
+  window.addEventListener('orientationchange',function(){ setTimeout(relayout,300); },false);
+
+  var start=0, h=(location.hash||'').replace('#','');
+  if(h){ start=firstOf(h); }
+  else { try{ start=parseInt(localStorage.getItem('swslide'),10)||0; }catch(e){} }
+  fit();
+  go(start);
+  window.onhashchange=function(){ var x=(location.hash||'').replace('#',''); if(x) go(firstOf(x)); };
+})();
+
+</script>
+</body>
+</html>

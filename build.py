@@ -1,0 +1,505 @@
+# -*- coding: utf-8 -*-
+# Genererer index.html for Star Wars D6 GM-screen.
+import html, os
+
+E = html.escape
+
+def table(rows, head=None, cls="", firstcol=True):
+    """rows: list av lister. En rad som er en streng = gruppe-overskrift."""
+    out = ['<table class="%s">' % cls]
+    if head:
+        out.append('<thead><tr>' + ''.join('<th>%s</th>' % E(h) for h in head) + '</tr></thead>')
+    out.append('<tbody>')
+    n = len(head) if head else max(len(r) for r in rows if not isinstance(r, str))
+    for r in rows:
+        if isinstance(r, str):
+            out.append('<tr class="grp"><td colspan="%d">%s</td></tr>' % (n, E(r)))
+        else:
+            cells = []
+            for i, c in enumerate(r):
+                cells.append('<td%s>%s</td>' % (' class="num"' if i > 0 else '', E(str(c))))
+            out.append('<tr>' + ''.join(cells) + '</tr>')
+    out.append('</tbody></table>')
+    return '\n'.join(out)
+
+def card(title, body, note=None, cls=""):
+    s = '<div class="card %s"><h3>%s</h3>%s' % (cls, E(title), body)
+    if note:
+        s += '<p class="note">%s</p>' % note
+    return s + '</div>'
+
+def section(id_, cards):
+    return '<section id="p-%s" class="page"><div class="cards">%s</div></section>' % (id_, '\n'.join(cards))
+
+# ------------------------------------------------------------------ VANSKELIGHET
+diff = card("Difficulty Number", table([
+    ["Very Easy", 5], ["Easy", 10], ["Moderate", 15], ["Difficult", 20], ["Very Difficult", 30],
+    "Combat (range)",
+    ["Point-Blank", 5], ["Short", 10], ["Medium", 15], ["Long", 20],
+]))
+
+know = card("Knowledge", table([
+    "Specific knowledge",
+    ["Everyone Knows", 5], ["Common Knowledge", 10], ["No Secret, Not Widely Known", 15],
+    ["Specialized Knowledge", 20], ["Expert Knowledge", 30],
+    "General knowledge",
+    ["Pretty Ignorant", 5], ["Knows a Little", 10], ["Broad General Knowledge", 15],
+    ["Specific, Detailed Knowledge", 20], ["Truly Comprehensive", 30],
+]))
+
+mods = card("Skill & Attribute modifiers", table([
+    ["Running", "-1D"], ["Crawling", "-1D"], ["Wounded", "-1D"],
+    ["Multiple declared actions", "-1D *"], ["Using a Reaction skill", "-1D **"],
+    ["Setting blaster on Stun", "-1D"], ["Drawing a weapon", "-1D"],
+]), note="* per handling etter den første &nbsp; ** ekstra for hver gang. Påvirker ikke Strength-kast for skade.")
+
+firemod = card("Fire modifiers (valgfritt)", table([
+    ["Target Prone", "+5"], ["Target Protected", "+5"],
+    "Terrain",
+    ["Light Cover", "+1"], ["Medium Cover", "+2"], ["Heavy Cover", "+5"],
+    ["Aperture adjacent to firer", "+1"], ["Door (otherwise)", "+2"],
+    ["Window (otherwise)", "+4"], ["Slit (otherwise)", "+6"],
+    "Target size",
+    ["< 1 cm", "+20"], ["1 - 10 cm", "+10"], ["11 - 100 cm", "+5"], ["101 cm - 1 m", "+2"],
+    ["1 - 3 m", "–"], ["3 - 10 m", "-5"], ["10 - 100 m", "-10"], ["100 m +", "-20"],
+]), cls="tall")
+
+move = card("Movement (valgfritt)", table([
+    ["Turning 45°", "1"], ["Falling down", "0"], ["Standing up", "4"],
+    "Terrain (flytt-multiplikator)",
+    ["Light Cover", "x1½"], ["Medium Cover", "x2"], ["Heavy Cover", "x3"],
+    ["Door", "+1"], ["Window", "+4"], ["Slit", "impassable"],
+    "Gravity",
+    ["Heavy", "x2"], ["Very Light", "x½"], ["Variable field", "x1½"],
+]))
+
+# ------------------------------------------------------------------ KAMP
+weap = card("Weapon chart", table([
+    ["hold-out blaster", "3D+1", "3-4", "5-8", "9-12"],
+    ["sporting blaster", "3D+1", "3-10", "11-30", "31-120"],
+    ["blaster pistol", "4D", "3-10", "11-30", "31-120"],
+    ["heavy blaster pistol", "5D", "3-7", "8-25", "26-50"],
+    ["hunting blaster", "4D", "3-30", "31-100", "101-300"],
+    ["blaster rifle", "5D", "3-30", "31-100", "101-300"],
+    ["blaster carbine", "5D", "3-25", "26-60", "61-250"],
+    ["repeating blaster", "6D", "3-50", "51-120", "121-300"],
+    ["medium repeat blaster", "7D", "3-60", "61-150", "151-400"],
+    ["heavy repeat blaster", "8D", "3-75", "76-200", "201-500"],
+    "Archaic",
+    ["crossbow", "2D+2", "3-10", "11-30", "31-50"],
+    ["longbow", "2D+2", "3-10", "11-30", "31-100"],
+    ["black-powder pistol", "2D+2", "3-4", "5-8", "9-12"],
+    ["musket", "3D", "3-10", "11-30", "31-100"],
+    ["rifle", "3D+1", "3-30", "31-100", "101-300"],
+    ["submachinegun", "4D", "3-10", "11-50", "51-100"],
+    ["Wookiee bowcaster", "4D", "3-10", "11-30", "31-50"],
+], head=["Våpen", "Damage", "Short", "Medium", "Long"]),
+    note="Range i meter. Under 3 m = point-blank.", cls="wide")
+
+gren = card("Grenades", table([
+    ["grenade", "", "3-7", "8-20", "21-40"],
+    ["  hitting (diff.)", "", "3-4", "5-6", "7-10"],
+    ["  damage", "5D *", "4D", "3D", "2D"],
+    ["thermal detonator", "", "3-4", "5-7", "8-12"],
+    ["  hitting (diff.)", "", "3-8", "9-12", "13-20"],
+    ["  damage", "10D *", "8D", "5D", "2D"],
+], head=["", "Damage", "Short", "Medium", "Long"]), note="* Damage ved point-blank.")
+
+melee = card("Melee weapons", table([
+    ["hands", "STR", 5], ["club", "STR+1D", 5], ["gaderffii", "STR+1D", 5],
+    ["spear", "STR+1D+1", 10], ["vibroaxe", "STR+2D", 15],
+    ["vibroblade", "STR+1D+2", 15], ["lightsaber", "5D *", 20],
+], head=["Våpen", "Damage", "Difficulty"]), note="* Characters med control-skill legger til skill code i skade.")
+
+dmg = card("Damage summary", table([
+    ["DR < SR", "stun", "lightly damaged (-1D shields / ionized)"],
+    ["DR ≥ SR", "wound", "heavily damaged"],
+    ["DR ≥ 2×SR", "incapacitate", "severely damaged"],
+    ["DR ≥ 3×SR", "mortal wound", "destroyed"],
+], head=["", "Personal", "Ship"]), note="DR = damage roll, SR = target's strength (ship: hull) roll.", cls="left")
+
+armor = card("Armor", table([
+    ["Stormtrooper armor", "1D"], ["Protective helmet", "+1"],
+    ["Protective vest", "+1"], ["Bounty Hunter armor", "1D"],
+], head=["Type", "Code"]), note="Legges til STR for skade, trekkes fra DEX og alle DEX-skills.")
+
+scatter = card("Grenade scatter", """
+<table class="scatter"><tbody>
+<tr><td>6 ↖</td><td>1 ↑</td><td>2 ↗</td></tr>
+<tr><td>5 ←</td><td class="tgt">MÅL</td><td>3 →</td></tr>
+<tr><td></td><td>4 ↓</td><td></td></tr>
+</tbody></table>
+<p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull 3D for avstand i meter.</p>""")
+
+gmod = card("Grenade modifiers (valgfritt)", table([
+    "Apertures",
+    ["Through door, not adjacent", "+2"], ["Through window/slit, not adjacent", "+5"],
+    "Terrain",
+    ["Target adjacent to wall", "-2"], ["Target in heavy cover", "+2"], ["No line of sight", "+5"],
+    "Gravity",
+    ["Unfamiliar with local", "+2"], ["Variable gravity field", "+5"], ["From rotating object", "+10"],
+    "Damage",
+    ["Other side of door/window", "-1D"], ["Other side of slit", "-2D"],
+    ["Area enclosed", "+1D"], ["Area in vacuum", "-1D"],
+], head=["", "Mod"]), cls="tall")
+
+fall = card("Falling & collisions", table([
+    ["Fall (m)", "3-6", "7-12", "13-18", "19-30", "31-50", "51+"],
+    ["Collision (km/t)", "5-10", "11-20", "21-50", "51-100", "101-200", "201+"],
+    ["Damage", "3D", "4D", "5D", "6D", "8D", "10D"],
+]), note="Rull også offerets Strength.", cls="wide small")
+
+# ------------------------------------------------------------------ HELSE & FORCE
+heal = card("Healing", table([
+    "Medpac (difficulty)",
+    ["Wounded", 10], ["Incapacitated", 15], ["Mortally Wounded", 20],
+    "Rejuve tank",
+    ["Wounded", "2D hours"], ["Incapacitated", "2D days"], ["Mortally Wounded", "2D weeks"],
+]), cls="")
+
+nat = card("Natural healing (Strength-kast)", table([
+    "Wounded",
+    ["2-6", "incapacitated"], ["7-11", "no change"], ["12+", "healed"],
+    "Incapacitated",
+    ["2-8", "dead"], ["9-13", "no change"], ["14+", "wounded"],
+]))
+
+fprox = card("Force: Proximity", table([
+    ["Physical contact", "–"], ["Line of sight, not touching", "+2"],
+    ["Not in sight, 1-100 m", "+5"], ["101 m - 10 km", "+7"], ["11 - 1000 km", "+10"],
+    ["Same planet, > 1000 km", "+15"], ["Same system, other planet", "+20 *"],
+    ["Other star system", "+30 *"],
+]), note="* Gjelder kun Farseeing.")
+
+frel = card("Force: Relationship", table([
+    ["Close relatives", "–"], ["Close friends", "+2"], ["Friends", "+5"],
+    ["Acquaintances", "+7"], ["Slight acquaintances", "+10"], ["Met once", "+12"],
+    ["Know by reputation", "+15"], ["Complete strangers", "+20"],
+    ["Strangers, different species", "+30"],
+]))
+
+# ------------------------------------------------------------------ ROMFART
+astro = card("Astrogation chart", table([
+    "Duration (dager)",
+    ["Major trade route", 3], ["Commonly travelled", 7], ["Lightly travelled", 14],
+    ["Infrequently travelled", 21], ["Last travelled > 3 yrs ago", 30], ["Never travelled", "30+"],
+    "Modifiers",
+    ["Gas cloud", "+1-14 dager"], ["Star cluster / asteroid field", "+1-14 dager"],
+    ["Hyperdrive multiplier", "× mult."],
+    "Difficulty",
+    ["Standard journey", 15], ["No nav computer", 30], ["Hasty entry", "× 2"],
+    ["Light damage", "+5"], ["Heavy damage", "+10"],
+    ["Each extra day taken", "-1"], ["Each day saved", "+1"],
+]), cls="tall")
+
+mish = card("Astrogation mishap (2D)", table([
+    ["2-3", "Hyperdrive cut-out – damage sustained"], ["4", "Radiation fluctuations"],
+    ["5-6", "Hyperdrive cut-out – no damage"], ["7", "Off course"], ["8", "Mynocks"],
+    ["9-10", "Close call"], ["11-12", "Collision – heavy damage"],
+]), cls="left")
+
+sysdmg = card("Starship system damage (1D)", table([
+    ["1", "Ion Drives – kan ikke bevege seg"],
+    ["2", "Nav Computer – astrogation 30 (ikke 15)"],
+    ["3", "Hyperdrives – ingen hyperspace"],
+    ["4", "Weapon system – ett våpen (GM velger) ute"],
+    ["5", "Shields – ingen shield-kast"],
+    ["6", "Lateral Thrusters – maneuverability = 0"],
+]), cls="left", note="Severely damaged ship som får heavy damage igjen: random system ute til reparert.")
+
+fuel = card("Fuel consumption (1 Mark IV cell)", table([
+    ["Entering hyperspace", "1 cell"], ["6 timer i hyperspace", "1 cell"],
+    ["Måned realspace ops", "1 cell"], ["Time combat maneuvers", "1 cell"],
+    ["Time atmospheric flight", "1 cell"],
+]), note="Stock light freighter har 50 celler.")
+
+gaz_h = ["", "Yavin", "Tatooine", "Endor", "Dantooine", "Dagobah", "Corellia", "Bespin"]
+gaz = card("Astrogation gazetteer (dager, standard reise)", table([
+    ["Alderaan", 12, 7, 18, 13, 30, 6, 8],
+    ["Bespin", 22, 16, 32, 22, 27, 6, ""],
+    ["Corellian*", 14, 4, 17, 12, 31, "", ""],
+    ["Dagobah", 30, 28, 25, 32, "", "", ""],
+    ["Dantooine", 10, 20, 21, "", "", "", ""],
+    ["Endor", 31, 24, "", "", "", "", ""],
+    ["Tatooine", 22, "", "", "", "", "", ""],
+], head=gaz_h), note="*Corellian system.", cls="wide small")
+
+minos_names = ["Adarlon", "Karideph", "Mestra", "Yelsain", "Pergitor", "Gesaril", "Travnin", "Quockra", "Eliad", "Shesharile"]
+minos_d = [
+    ["X", 65, 40, 20, 55, 45, 15, 30, 75, 55],
+    [65, "X", 80, 105, 20, 10, 60, 40, 70, 35],
+    [40, 80, "X", 40, 25, 60, 40, 55, 15, 10],
+    [20, 105, 40, "X", 75, 90, 15, 55, 35, 65],
+    [55, 20, 25, 75, "X", 40, 60, 85, 30, 40],
+    [45, 10, 60, 90, 40, "X", 70, 40, 80, 25],
+    [15, 60, 40, 15, 60, 70, "X", 15, 60, 10],
+    [30, 40, 55, 55, 85, 40, 15, "X", 70, 35],
+    [75, 70, 15, 35, 30, 80, 60, 70, "X", 45],
+    [55, 35, 10, 65, 40, 25, 10, 35, 45, "X"],
+]
+minos = card("Minos Cluster – avstand (timer ved ×1)", table(
+    [[minos_names[i]] + minos_d[i] for i in range(10)],
+    head=[""] + [n[:5] + "." if len(n) > 6 else n for n in minos_names]),
+    note="Timer ved hyperdrive ×1. Falcon (×½) dobler tiden; ×2 halverer.", cls="wide small")
+
+# ------------------------------------------------------------------ HANDEL
+barg_cols = ["1-4", "5-8", "9-12", "13-16", "17-20", "21-24", "25-28", "29-32", "33-36", "37-40", "41-44", "45-49", "50+"]
+barg_rows = [
+    ["1-4", "Even", "+2%", "+4%", "+6%", "+8%", "+10%"],
+    ["5-8", "-2%", "Even", "+2%", "+4%", "+6%", "+8%", "+10%"],
+    ["9-12", "-4%", "-2%", "Even", "+2%", "+4%", "+6%", "+8%", "+10%"],
+    ["13-16", "-6%", "-4%", "-2%", "Even", "+2%", "+4%", "+6%", "+8%", "+10%"],
+    ["17-20", "-8%", "-6%", "-4%", "-2%", "Even", "+2%", "+4%", "+6%", "+8%", "+10%"],
+    ["21-24", "-10%", "-8%", "-6%", "-4%", "-2%", "Even", "+2%", "+4%", "+6%", "+8%", "+10%"],
+    ["25-28", "", "-10%", "-8%", "-6%", "-4%", "-2%", "Even", "+2%", "+4%", "+6%", "+8%", "+10%"],
+    ["29-32", "", "", "-10%", "-8%", "-6%", "-4%", "-2%", "Even", "+2%", "+4%", "+6%", "+8%", "+10%"],
+    ["33-36", "", "", "", "-10%", "-8%", "-6%", "-4%", "-2%", "Even", "+2%", "+4%", "+6%", "+8%"],
+    ["37-40", "", "", "", "", "-10%", "-8%", "-6%", "-4%", "-2%", "Even", "+2%", "+4%", "+6%"],
+    ["41-44", "", "", "", "", "", "-10%", "-8%", "-6%", "-4%", "-2%", "Even", "+2%", "+4%"],
+    ["45-49", "", "", "", "", "", "", "-10%", "-8%", "-6%", "-4%", "-2%", "Even", "+2%"],
+    ["50+", "", "", "", "", "", "", "", "-10%", "-8%", "-6%", "-4%", "-2%", "Even"],
+]
+# Rader i boka er avkortet venstre-/høyrejustert; vi pakker dem ut etter posisjon.
+def barg_expand():
+    # buyer-rad i: første kolonne med verdi starter ved max(0, i-6)
+    out = []
+    for i, r in enumerate(barg_rows):
+        vals = [v for v in r[1:] if v != ""]
+        start = max(0, i - 5)
+        cells = [""] * 13
+        for k, v in enumerate(vals):
+            cells[start + k] = v
+        out.append([r[0]] + cells)
+    return out
+bargain = card("Bargain table (buyer's roll ↓ / seller's roll →)", table(
+    barg_expand(), head=["Buyer"] + barg_cols), note="Prosentjustering av grunnpris.", cls="wide small bargain")
+
+sd_rows = [
+    "Low Tech",
+    ["Supply", "M/3300", "H/3135", "H/3135", "M/3300", "L/3465", "L/3465"],
+    ["Demand", "H/3465", "VH/3630", "M/3300", "M/3300", "L/3135", "L/3135"],
+    "Mid Tech",
+    ["Supply", "–", "–", "M/5400", "H/5130", "H/5130", "M/5400"],
+    ["Demand", "VL/4860", "L/5130", "H/5670", "M/5400", "M/5400", "L/5130"],
+    "High Tech",
+    ["Supply", "–", "–", "–", "–", "M/6000", "H/5700"],
+    ["Demand", "VL/5400", "VL/5400", "M/6000", "H/6300", "M/6000", "L/5700"],
+    "Metals",
+    ["Supply", "–", "–", "L/2520", "M/2400", "H/2280", "VH/2160"],
+    ["Demand", "L/2280", "M/2400", "VH/2640", "H/2520", "H/2520", "M/2400"],
+    "Minerals",
+    ["Supply", "VL/1650", "L/1575", "L/1575", "M/1500", "M/1500", "M/1500"],
+    ["Demand", "VL/1350", "L/1425", "VH/1650", "H/1575", "M/1500", "L/1425"],
+    "Luxuries",
+    ["Supply", "VL/110%", "L/105%", "L/105%", "M/100%", "H/95%", "VH/90%"],
+    ["Demand", "M/100%", "M/100%", "M/100%", "M/100%", "M/100%", "M/100%"],
+    "Foodstuffs",
+    ["Supply", "L/1890", "M/1800", "H/1710", "M/1800", "L/1890", "M/1800"],
+    ["Demand", "H/1890", "M/1800", "M/1800", "M/1800", "M/1800", "L/1710"],
+    "Medicine",
+    ["Supply", "VL/4620", "VL/4620", "L/4410", "M/4200", "H/3990", "H/3990"],
+    ["Demand", "M/4200", "H/4410", "H/4410", "M/4200", "M/4200", "L/3990"],
+]
+supdem = card("Supply & demand (nivå / pris per tonn)", table(
+    sd_rows, head=["", "Stone", "Feudal", "Industr.", "Atomic", "Info.", "Space"]),
+    note="VL/L/M/H/VH = very low … very high. Tall = base credits per tonn for den tech-nivået.", cls="wide small")
+
+bs = card("Buying/selling difficulty & price", table([
+    "Supply (finne cargo)",
+    ["Very High", "Very Easy", "90%"], ["High", "Easy", "95%"], ["Moderate", "Moderate", "100%"],
+    ["Low", "Difficult", "105%"], ["Very Low", "Very Difficult", "110%"],
+    "Demand (finne kjøper)",
+    ["Very High", "Very Easy", "110%"], ["High", "Easy", "105%"], ["Moderate", "Moderate", "100%"],
+    ["Low", "Difficult", "95%"], ["Very Low", "Very Difficult", "90%"],
+], head=["", "Difficulty", "Base price"]), cls="left")
+
+base = card("Base cost & weight", table([
+    ["Low Tech", "2", "3300"], ["Mid Tech", "1", "5400"], ["High Tech", ".5", "6000"],
+    ["Metals", "10", "2400"], ["Minerals", "5", "1500"], ["Foodstuffs", ".5", "1800"],
+    ["Medicine", ".5", "4200"],
+], head=["Item", "Tons / m³", "Credits / tonn"]))
+
+lux = card("Luxury goods", table([
+    ["Gold", "20", "140,000"], ["Silver", "10", "20,000"], ["Spice", ".5", "2,700"], ["Ryll", "1", "35,000"],
+], head=["Good", "Tons / m³", "Credits / tonn"]))
+
+bm = card("Black market contact", table([
+    "Base difficulty",
+    ["Large population", "Very Easy"], ["Considerable", "Easy"], ["Normal", "Moderate"],
+    ["Small", "Difficult"], ["Tiny", "Very Difficult"],
+    "Modifiers",
+    ["Light / no Imperial presence", "-2"], ["Heavy Imperial presence", "+2"],
+    ["Loose/corrupt government", "-2"], ["Repressive government", "+2"],
+]))
+
+bmp = card("Black market prices", table([
+    ["Legal", "x2", "x.5"], ["Fee", "x3", "x1.5"], ["Restricted", "x4", "x2"], ["Illegal", "x5", "x2.5"],
+], head=["Status", "Selger til deg", "Kjøper av deg"]))
+
+# ------------------------------------------------------------------ PRISER
+cost = card("Cost – våpen & rustning", table([
+    ["Hold-out Blaster", "300"], ["Sporting Blaster", "300"], ["Blaster Pistol", "500"],
+    ["Heavy Blaster Pistol", "750"], ["Hunting Blaster", "500"], ["Blaster Rifle", "1000"],
+    ["Blaster Carbine", "900"], ["Repeating Blaster", "2000"], ["Medium Repeat Blaster", "3000"],
+    ["Heavy Repeat Blaster", "5000"], ["Vibroblade", "250"], ["Vibroaxe", "500"],
+    ["Flak Vest", "300"], ["Protective Helmet", "300"], ["Bounty Hunter Armor", "2500"],
+    ["Thermal Detonator", "2000"], ["Grenade", "200"],
+], head=["Item", "Credits"]))
+
+cost2 = card("Cost – droids & utstyr", table([
+    "Droids",
+    ["R2 unit", "1000"], ["3PO unit", "2000"],
+    "Miscellaneous",
+    ["Comlink", "100"], ["Macrobinoculars", "100"], ["Pocket Computer", "100"],
+    ["Rations, 1 uke", "200"], ["Portable Fusion Gen.", "500"], ["Autochef", "500"],
+    ["Medpac", "100"],
+], head=["Item", "Credits"]))
+
+veh = card("Vehicles", table([
+    ["Stock Light Freighter", "100,000"], ["  brukt", "25,000"],
+    ["Landspeeder", "10,000"], ["  brukt", "2,000"],
+    ["Speeder Bike", "5,000"], ["  brukt", "1,000"],
+], head=["Item", "Credits"]))
+
+pas = card("Passage", table([
+    "Grunnpris",
+    ["Luxury Liner", "1000"], ["“No Frills” Liner", "500"], ["Steerage", "100"],
+    ["Chartered Ship", "10,000"],
+    "Multipliser etter rute",
+    ["Heavily-travelled", "x1"], ["Common", "x2"], ["Rarely-travelled", "x3"],
+    ["Uncommon", "x5"], ["“You want to go where?”", "chartered only"],
+], head=["", "Credits"]))
+
+# ------------------------------------------------------------------ NPC
+def npc(name, sub, attrs, extra=None, flag=None):
+    rows = ''.join('<tr><th>%s</th><td>%s</td></tr>' % (E(a), E(b)) for a, b in attrs)
+    s = '<div class="card npc"><h3>%s</h3><p class="sub">%s</p><table class="stat"><tbody>%s</tbody></table>' % (E(name), E(sub), rows)
+    if extra:
+        s += '<p class="note">%s</p>' % extra
+    if flag:
+        s += '<p class="flag">%s</p>' % E(flag)
+    return s + '</div>'
+
+leia = npc("Princess Leia Organa", "Young Senatorial · as of Battle of Yavin · Sourcebook s. 126", [
+    ("Dexterity 3D", "Blaster 5D · Brawling parry 4D · Dodge 6D · Grenade 4D · Melee 5D · Melee parry 4D · Vehicle blasters 4D"),
+    ("Knowledge 4D", "Alien species 7D · Bureaucracy 8D · Cultures 8D · Languages 5D · Planetary systems 5D · Survival 5D · Value 5D · Willpower 6D+1"),
+    ("Mechanical 2D+2", "Astrogation 3D+2 · Beast riding 3D+2 · Repulsorlift op. 4D+2 · Starfighter piloting 5D · Starship gunnery 4D · Starship shields 5D"),
+    ("Perception 3D+1", "Bargain 6D · Command 8D · Con 5D+1 · Gambling 4D · Hide 4D · Persuasion 5D (debate 7D+2) · Search 4D+1 · Sneak 5D+1"),
+    ("Strength 3D", "Brawling 4D · Climbing/jumping 4D · Stamina 6D · Swimming 5D"),
+    ("Technical 2D", "Comp. prog./repair 3D · Droid prog. 4D · Droid repair 4D · First aid 4D · Security 3D"),
+    ("Force-sensitive", "Force Points 4 · Character Points 13 · Move 10"),
+    ("Utstyr", "Hold-out blaster (3D), comlink, technical readouts of the Death Star"),
+])
+npcs = [
+    npc("Stormtrooper", "Standard (regelbok s. 84)", [
+        ("Strength", "2D (3D med armor) · Brawling 3D"),
+        ("Dexterity", "2D → 1D (armor)"),
+        ("Blaster", "4D → 3D"),
+        ("Brawling Parry", "4D → 3D"),
+        ("Dodge", "4D → 3D"),
+        ("Alt annet", "2D"),
+        ("Armor", "+1D STR (kun skade) · −1D DEX og DEX-skills"),
+        ("Våpen", "Blaster 4D (rifle 5D av og til)"),
+    ], extra="Helt lojale; kan ikke bestikkes, men kan lures/kommanderes. Overgir seg ved overmakt."),
+    npc("Standard Human", "Bystander (s. 85)", [
+        ("Alle attributter", "2D"), ("Alle skills", "2D"),
+    ]),
+    npc("Standard Specialist", "Fagperson (s. 85)", [
+        ("Alle attributter", "2D"), ("Tre skills", "4D (fagfelt + Bargain)"),
+    ], extra="Bounty hunter: mal + 7D. Forslag: Blaster, Dodge, Hide/Sneak, Search, Streetwise."),
+    npc("Imperial Officer", "Forslag – ikke fra bok", [
+        ("Alle attributter", "2D"),
+        ("Command", "4D"), ("Blaster", "4D"), ("Bureaucracy", "4D"),
+        ("Våpen", "Blaster pistol 4D"),
+    ], flag="Bygget på Standard Specialist-regelen. Juster fritt."),
+]
+
+def ship(name, sub, spd, man, hull, shd, rows, wpn):
+    r = ''.join('<tr><th>%s</th><td colspan="3">%s</td></tr>' % (E(a), E(b)) for a, b in rows)
+    w = ''.join('<tr><th>%s</th><td colspan="3">%s</td></tr>' % (E(a), E(b)) for a, b in wpn)
+    return ('<div class="card ship"><h3>%s <span>%s</span></h3>'
+            '<table class="stat sh"><tbody>'
+            '<tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr>'
+            '<tr class="val"><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>%s%s'
+            '</tbody></table></div>') % (E(name), E(sub), E(spd), E(man), E(hull), E(shd), r, w.replace('<th>', '<th class="w">'))
+
+ships = [
+    ship("TIE Fighter", "TIE/In · Empire", "5D", "2D", "2D", "–",
+         [("Crew", "1 · cons. 1 dag · ingen hyperdrive")],
+         [("2 laser cannons (fire as one)", "FC 2D · Dmg 5D")]),
+    ship("X-Wing", "T-65 · Rebels", "4D", "3D", "4D", "1D",
+         [("Crew", "1 (+R2) · cons. 1 uke · hyperdrive ×1, ingen nav")],
+         [("4 laser cannons (as one)", "FC 3D · Dmg 6D"), ("Proton torpedoes", "FC 2D · Dmg 9D")]),
+    ship("Y-Wing", "Rebels", "3D+2", "2D", "4D+1", "1D",
+         [("Crew", "2 (+R2) · cons. 1 uke · hyperdrive ×1, ingen nav")],
+         [("Double laser cannon", "FC 2D · Dmg 5D"), ("Double ion cannon (pivot)", "FC 1D · Dmg 3D"),
+          ("Proton torpedoes", "FC 2D · Dmg 9D")]),
+    ship("Millennium Falcon", "Modifisert light freighter", "4D", "1D", "6D", "3D",
+         [("Crew", "2 · pass. 6 · cargo 100 t · cons. 2 mnd"), ("Hyperdrive", "×½ · nav computer · backup")],
+         [("2 quad laser cannons", "FC 3D · Dmg 6D"), ("Concussion missiles", "FC 3D · Dmg 10D")]),
+    ship("Stock Light Freighter", "Standard handelsskip", "2D", "0", "4D", "–",
+         [("Crew", "2 · pass. 6 · cargo 100 t · cons. 2 mnd"), ("Hyperdrive", "×2 · nav computer · backup")],
+         [("Laser cannon", "FC 2D · Dmg 4D")]),
+    ship("Imperial Customs Frigate", "Toll / patrulje", "4D", "1D", "5D", "3D",
+         [("Crew", "16 · brig 6 · cargo 200 t · cons. 6 mnd"), ("Hyperdrive", "×1 · nav computer · backup")],
+         [("4 laser cannons", "FC 2D · Dmg 5D"), ("Proton torpedoes", "FC 2D · Dmg 9D")]),
+]
+
+# ------------------------------------------------------------------ SLIDES
+def slide(group, cols):
+    """cols: liste av (flex, [kort])"""
+    c = ''.join('<div class="col" style="-webkit-flex:%s 1 0px;flex:%s 1 0px">%s</div>' % (f, f, ''.join(cs)) for f, cs in cols)
+    return '<section class="slide" data-g="%s"><div class="cols">%s</div></section>' % (group, c)
+
+groups = [("vanskelighet", "Vanskelighet"), ("kamp", "Kamp"), ("helse", "Helse & Force"),
+          ("romfart", "Romfart"), ("handel", "Handel"), ("priser", "Priser"),
+          ("npc", "NPC"), ("skip", "Skip")]
+
+slides = [
+    slide("vanskelighet", [(1, [diff, mods]), (1, [know]), (1, [firemod]), (1, [move])]),
+    slide("kamp", [(2, [weap]), (1, [melee, armor, dmg])]),
+    slide("kamp", [(1, [gren, scatter]), (1, [gmod]), (1, [fall])]),
+    slide("helse", [(1, [heal, nat]), (1, [fprox]), (1, [frel])]),
+    slide("romfart", [(1, [astro]), (1, [mish, sysdmg, fuel])]),
+    slide("romfart", [(1, [gaz, minos])]),
+    slide("handel", [(3, [bargain]), (2, [bs, lux])]),
+    slide("handel", [(3, [supdem]), (2, [base])]),
+    slide("handel", [(1, [bm]), (1, [bmp])]),
+    slide("priser", [(1, [cost]), (1, [cost2, veh]), (1, [pas])]),
+    slide("npc", [(1, [npcs[0], npcs[1], npcs[2]]), (2, [leia]), (1, [npcs[3]])]),
+    slide("skip", [(1, [ships[0], ships[1]]), (1, [ships[2], ships[3]]), (1, [ships[4], ships[5]])]),
+]
+nav = ''.join('<a href="#%s" data-t="%s">%s</a>' % (i, i, E(t)) for i, t in groups)
+body = '\n'.join(slides)
+css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css'), encoding='utf-8').read()
+js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'app.js'), encoding='utf-8').read()
+
+doc = u'''<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Star Wars D6 – GM Screen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SW Screen">
+<style>
+%s
+</style>
+</head>
+<body>
+<nav id="nav">%s</nav>
+<div id="deck">
+%s
+</div>
+<div id="dots"></div>
+<script>
+%s
+</script>
+</body>
+</html>
+''' % (css, nav, body, js)
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
+open(out, 'w', encoding='utf-8').write(doc)
+print("wrote", out, len(doc))
