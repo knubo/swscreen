@@ -1,11 +1,6 @@
 (function(){
   var deck=document.getElementById('deck'), nav=document.getElementById('nav'),
-      dotsEl=document.getElementById('dots'),
-      slides=deck.querySelectorAll('.slide'), links=nav.querySelectorAll('a'), dots=[], cur=-1, i;
-
-  for(i=0;i<slides.length;i++){
-    var d=document.createElement('i'); dotsEl.appendChild(d); dots.push(d);
-  }
+      slides=deck.querySelectorAll('.slide'), links=nav.querySelectorAll('a'), cur=-1, i;
 
   function fit(){
     var k, s, size;
@@ -23,9 +18,7 @@
   function mark(idx){
     if(idx===cur) return;
     cur=idx;
-    var g=slides[idx].getAttribute('data-g'), j;
-    for(j=0;j<links.length;j++){ links[j].className=(links[j].getAttribute('data-t')===g)?'on':''; }
-    for(j=0;j<dots.length;j++){ dots[j].className=(j===idx)?'on':''; }
+    for(var j=0;j<links.length;j++){ links[j].className=(links[j].className.replace(/\s*on\b/,'')+(j===idx?' on':'')); }
     try{localStorage.setItem('swslide',String(idx));}catch(e){}
   }
 
@@ -33,11 +26,6 @@
     if(idx<0||idx>=slides.length) return;
     deck.scrollLeft=idx*deck.clientWidth;
     mark(idx);
-  }
-
-  function firstOf(g){
-    for(var j=0;j<slides.length;j++){ if(slides[j].getAttribute('data-g')===g) return j; }
-    return 0;
   }
 
   var pending=false;
@@ -50,20 +38,22 @@
   },false);
 
   for(i=0;i<links.length;i++){
-    links[i].onclick=function(e){ e.preventDefault(); go(firstOf(this.getAttribute('data-t'))); return false; };
-  }
-  for(i=0;i<dots.length;i++){
-    (function(n){ dots[n].onclick=function(){go(n);}; })(i);
+    links[i].onclick=function(e){ e.preventDefault(); go(parseInt(this.getAttribute('data-i'),10)); return false; };
   }
 
   function relayout(){ fit(); var c=cur; cur=-1; go(c<0?0:c); }
   window.addEventListener('resize',function(){ setTimeout(relayout,150); },false);
   window.addEventListener('orientationchange',function(){ setTimeout(relayout,300); },false);
 
-  var start=0, h=(location.hash||'').replace('#','');
-  if(h){ start=firstOf(h); }
-  else { try{ start=parseInt(localStorage.getItem('swslide'),10)||0; }catch(e){} }
+  function fromHash(){
+    var h=(location.hash||'').replace('#',''), j;
+    if(!h) return -1;
+    for(j=0;j<slides.length;j++){ if(slides[j].getAttribute('data-g')===h) return j; }
+    return -1;
+  }
+  var start=fromHash();
+  if(start<0){ try{ start=parseInt(localStorage.getItem('swslide'),10)||0; }catch(e){ start=0; } }
   fit();
   go(start);
-  window.onhashchange=function(){ var x=(location.hash||'').replace('#',''); if(x) go(firstOf(x)); };
+  window.onhashchange=function(){ var x=fromHash(); if(x>=0) go(x); };
 })();

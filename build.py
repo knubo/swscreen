@@ -53,7 +53,7 @@ mods = card("Skill & Attribute modifiers", table([
     ["Setting blaster on Stun", "-1D"], ["Drawing a weapon", "-1D"],
 ]), note="* per handling etter den første &nbsp; ** ekstra for hver gang. Påvirker ikke Strength-kast for skade.")
 
-firemod = card("Fire modifiers (valgfritt)", table([
+firemod = card("Fire modifiers (optional)", table([
     ["Target Prone", "+5"], ["Target Protected", "+5"],
     "Terrain",
     ["Light Cover", "+1"], ["Medium Cover", "+2"], ["Heavy Cover", "+5"],
@@ -64,9 +64,9 @@ firemod = card("Fire modifiers (valgfritt)", table([
     ["1 - 3 m", "–"], ["3 - 10 m", "-5"], ["10 - 100 m", "-10"], ["100 m +", "-20"],
 ]), cls="tall")
 
-move = card("Movement (valgfritt)", table([
+move = card("Movement (optional)", table([
     ["Turning 45°", "1"], ["Falling down", "0"], ["Standing up", "4"],
-    "Terrain (flytt-multiplikator)",
+    "Terrain (move multiplier)",
     ["Light Cover", "x1½"], ["Medium Cover", "x2"], ["Heavy Cover", "x3"],
     ["Door", "+1"], ["Window", "+4"], ["Slit", "impassable"],
     "Gravity",
@@ -93,7 +93,7 @@ weap = card("Weapon chart", table([
     ["rifle", "3D+1", "3-30", "31-100", "101-300"],
     ["submachinegun", "4D", "3-10", "11-50", "51-100"],
     ["Wookiee bowcaster", "4D", "3-10", "11-30", "31-50"],
-], head=["Våpen", "Damage", "Short", "Medium", "Long"]),
+], head=["Weapon", "Damage", "Short", "Medium", "Long"]),
     note="Range i meter. Under 3 m = point-blank.", cls="wide")
 
 gren = card("Grenades", table([
@@ -109,7 +109,7 @@ melee = card("Melee weapons", table([
     ["hands", "STR", 5], ["club", "STR+1D", 5], ["gaderffii", "STR+1D", 5],
     ["spear", "STR+1D+1", 10], ["vibroaxe", "STR+2D", 15],
     ["vibroblade", "STR+1D+2", 15], ["lightsaber", "5D *", 20],
-], head=["Våpen", "Damage", "Difficulty"]), note="* Characters med control-skill legger til skill code i skade.")
+], head=["Weapon", "Damage", "Difficulty"]), note="* Characters med control-skill legger til skill code i skade.")
 
 dmg = card("Damage summary", table([
     ["DR < SR", "stun", "lightly damaged (-1D shields / ionized)"],
@@ -131,7 +131,7 @@ scatter = card("Grenade scatter", """
 </tbody></table>
 <p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull 3D for avstand i meter.</p>""")
 
-gmod = card("Grenade modifiers (valgfritt)", table([
+gmod = card("Grenade modifiers (optional)", table([
     "Apertures",
     ["Through door, not adjacent", "+2"], ["Through window/slit, not adjacent", "+5"],
     "Terrain",
@@ -145,7 +145,7 @@ gmod = card("Grenade modifiers (valgfritt)", table([
 
 fall = card("Falling & collisions", table([
     ["Fall (m)", "3-6", "7-12", "13-18", "19-30", "31-50", "51+"],
-    ["Collision (km/t)", "5-10", "11-20", "21-50", "51-100", "101-200", "201+"],
+    ["Collision (km/h)", "5-10", "11-20", "21-50", "51-100", "101-200", "201+"],
     ["Damage", "3D", "4D", "5D", "6D", "8D", "10D"],
 ]), note="Rull også offerets Strength.", cls="wide small")
 
@@ -157,7 +157,7 @@ heal = card("Healing", table([
     ["Wounded", "2D hours"], ["Incapacitated", "2D days"], ["Mortally Wounded", "2D weeks"],
 ]), cls="")
 
-nat = card("Natural healing (Strength-kast)", table([
+nat = card("Natural healing (Strength roll)", table([
     "Wounded",
     ["2-6", "incapacitated"], ["7-11", "no change"], ["12+", "healed"],
     "Incapacitated",
@@ -180,7 +180,7 @@ frel = card("Force: Relationship", table([
 
 # ------------------------------------------------------------------ ROMFART
 astro = card("Astrogation chart", table([
-    "Duration (dager)",
+    "Duration (days)",
     ["Major trade route", 3], ["Commonly travelled", 7], ["Lightly travelled", 14],
     ["Infrequently travelled", 21], ["Last travelled > 3 yrs ago", 30], ["Never travelled", "30+"],
     "Modifiers",
@@ -214,7 +214,7 @@ fuel = card("Fuel consumption (1 Mark IV cell)", table([
 ]), note="Stock light freighter har 50 celler.")
 
 gaz_h = ["", "Yavin", "Tatooine", "Endor", "Dantooine", "Dagobah", "Corellia", "Bespin"]
-gaz = card("Astrogation gazetteer (dager, standard reise)", table([
+gaz = card("Astrogation gazetteer (days, standard journey)", table([
     ["Alderaan", 12, 7, 18, 13, 30, 6, 8],
     ["Bespin", 22, 16, 32, 22, 27, 6, ""],
     ["Corellian*", 14, 4, 17, 12, 31, "", ""],
@@ -237,7 +237,7 @@ minos_d = [
     [75, 70, 15, 35, 30, 80, 60, 70, "X", 45],
     [55, 35, 10, 65, 40, 25, 10, 35, 45, "X"],
 ]
-minos = card("Minos Cluster – avstand (timer ved ×1)", table(
+minos = card("Minos Cluster – distance (hours at ×1)", table(
     [[minos_names[i]] + minos_d[i] for i in range(10)],
     head=[""] + [n[:5] + "." if len(n) > 6 else n for n in minos_names]),
     note="Timer ved hyperdrive ×1. Falcon (×½) dobler tiden; ×2 halverer.", cls="wide small")
@@ -300,15 +300,15 @@ sd_rows = [
     ["Supply", "VL/4620", "VL/4620", "L/4410", "M/4200", "H/3990", "H/3990"],
     ["Demand", "M/4200", "H/4410", "H/4410", "M/4200", "M/4200", "L/3990"],
 ]
-supdem = card("Supply & demand (nivå / pris per tonn)", table(
+supdem = card("Supply & demand (level / price per ton)", table(
     sd_rows, head=["", "Stone", "Feudal", "Industr.", "Atomic", "Info.", "Space"]),
     note="VL/L/M/H/VH = very low … very high. Tall = base credits per tonn for den tech-nivået.", cls="wide small")
 
 bs = card("Buying/selling difficulty & price", table([
-    "Supply (finne cargo)",
+    "Supply (finding cargo)",
     ["Very High", "Very Easy", "90%"], ["High", "Easy", "95%"], ["Moderate", "Moderate", "100%"],
     ["Low", "Difficult", "105%"], ["Very Low", "Very Difficult", "110%"],
-    "Demand (finne kjøper)",
+    "Demand (finding a buyer)",
     ["Very High", "Very Easy", "110%"], ["High", "Easy", "105%"], ["Moderate", "Moderate", "100%"],
     ["Low", "Difficult", "95%"], ["Very Low", "Very Difficult", "90%"],
 ], head=["", "Difficulty", "Base price"]), cls="left")
@@ -317,11 +317,11 @@ base = card("Base cost & weight", table([
     ["Low Tech", "2", "3300"], ["Mid Tech", "1", "5400"], ["High Tech", ".5", "6000"],
     ["Metals", "10", "2400"], ["Minerals", "5", "1500"], ["Foodstuffs", ".5", "1800"],
     ["Medicine", ".5", "4200"],
-], head=["Item", "Tons / m³", "Credits / tonn"]))
+], head=["Item", "Tons / m³", "Credits / ton"]))
 
 lux = card("Luxury goods", table([
     ["Gold", "20", "140,000"], ["Silver", "10", "20,000"], ["Spice", ".5", "2,700"], ["Ryll", "1", "35,000"],
-], head=["Good", "Tons / m³", "Credits / tonn"]))
+], head=["Good", "Tons / m³", "Credits / ton"]))
 
 bm = card("Black market contact", table([
     "Base difficulty",
@@ -334,10 +334,10 @@ bm = card("Black market contact", table([
 
 bmp = card("Black market prices", table([
     ["Legal", "x2", "x.5"], ["Fee", "x3", "x1.5"], ["Restricted", "x4", "x2"], ["Illegal", "x5", "x2.5"],
-], head=["Status", "Selger til deg", "Kjøper av deg"]))
+], head=["Status", "Marketeer sells at", "Marketeer buys at"]))
 
 # ------------------------------------------------------------------ PRISER
-cost = card("Cost – våpen & rustning", table([
+cost = card("Cost – Weapons & Armor", table([
     ["Hold-out Blaster", "300"], ["Sporting Blaster", "300"], ["Blaster Pistol", "500"],
     ["Heavy Blaster Pistol", "750"], ["Hunting Blaster", "500"], ["Blaster Rifle", "1000"],
     ["Blaster Carbine", "900"], ["Repeating Blaster", "2000"], ["Medium Repeat Blaster", "3000"],
@@ -346,7 +346,7 @@ cost = card("Cost – våpen & rustning", table([
     ["Thermal Detonator", "2000"], ["Grenade", "200"],
 ], head=["Item", "Credits"]))
 
-cost2 = card("Cost – droids & utstyr", table([
+cost2 = card("Cost – Droids & Gear", table([
     "Droids",
     ["R2 unit", "1000"], ["3PO unit", "2000"],
     "Miscellaneous",
@@ -356,16 +356,16 @@ cost2 = card("Cost – droids & utstyr", table([
 ], head=["Item", "Credits"]))
 
 veh = card("Vehicles", table([
-    ["Stock Light Freighter", "100,000"], ["  brukt", "25,000"],
-    ["Landspeeder", "10,000"], ["  brukt", "2,000"],
-    ["Speeder Bike", "5,000"], ["  brukt", "1,000"],
+    ["Stock Light Freighter", "100,000"], ["  used", "25,000"],
+    ["Landspeeder", "10,000"], ["  used", "2,000"],
+    ["Speeder Bike", "5,000"], ["  used", "1,000"],
 ], head=["Item", "Credits"]))
 
 pas = card("Passage", table([
-    "Grunnpris",
+    "Base price",
     ["Luxury Liner", "1000"], ["“No Frills” Liner", "500"], ["Steerage", "100"],
     ["Chartered Ship", "10,000"],
-    "Multipliser etter rute",
+    "Route multipliers",
     ["Heavily-travelled", "x1"], ["Common", "x2"], ["Rarely-travelled", "x3"],
     ["Uncommon", "x5"], ["“You want to go where?”", "chartered only"],
 ], head=["", "Credits"]))
@@ -446,30 +446,35 @@ ships = [
 ]
 
 # ------------------------------------------------------------------ SLIDES
-def slide(group, cols):
+def slide(group, label, cols):
     """cols: liste av (flex, [kort])"""
     c = ''.join('<div class="col" style="-webkit-flex:%s 1 0px;flex:%s 1 0px">%s</div>' % (f, f, ''.join(cs)) for f, cs in cols)
-    return '<section class="slide" data-g="%s"><div class="cols">%s</div></section>' % (group, c)
+    return '<section class="slide" data-g="%s" data-l="%s"><div class="cols">%s</div></section>' % (group, E(label), c)
 
 groups = [("vanskelighet", "Vanskelighet"), ("kamp", "Kamp"), ("helse", "Helse & Force"),
           ("romfart", "Romfart"), ("handel", "Handel"), ("priser", "Priser"),
           ("npc", "NPC"), ("skip", "Skip")]
 
+labels = [('vanskelighet', 'Difficulty'), ('kamp', 'Weapons'), ('kamp', 'Grenades & Falls'), ('helse', 'Health & Force'), ('romfart', 'Astrogation'), ('romfart', 'Distances'), ('handel', 'Bargain'), ('handel', 'Supply & Demand'), ('handel', 'Black Market'), ('priser', 'Costs'), ('npc', 'NPCs'), ('skip', 'Ships')]
 slides = [
-    slide("vanskelighet", [(1, [diff, mods]), (1, [know]), (1, [firemod]), (1, [move])]),
-    slide("kamp", [(2, [weap]), (1, [melee, armor, dmg])]),
-    slide("kamp", [(1, [gren, scatter]), (1, [gmod]), (1, [fall])]),
-    slide("helse", [(1, [heal, nat]), (1, [fprox]), (1, [frel])]),
-    slide("romfart", [(1, [astro]), (1, [mish, sysdmg, fuel])]),
-    slide("romfart", [(1, [gaz, minos])]),
-    slide("handel", [(3, [bargain]), (2, [bs, lux])]),
-    slide("handel", [(3, [supdem]), (2, [base])]),
-    slide("handel", [(1, [bm]), (1, [bmp])]),
-    slide("priser", [(1, [cost]), (1, [cost2, veh]), (1, [pas])]),
-    slide("npc", [(1, [npcs[0], npcs[1], npcs[2]]), (2, [leia]), (1, [npcs[3]])]),
-    slide("skip", [(1, [ships[0], ships[1]]), (1, [ships[2], ships[3]]), (1, [ships[4], ships[5]])]),
+    slide("vanskelighet", "Difficulty", [(1, [diff, mods]), (1, [know]), (1, [firemod]), (1, [move])]),
+    slide("kamp", "Weapons", [(2, [weap]), (1, [melee, armor, dmg])]),
+    slide("kamp", "Grenades & Falls", [(1, [gren, scatter]), (1, [gmod]), (1, [fall])]),
+    slide("helse", "Health & Force", [(1, [heal, nat]), (1, [fprox]), (1, [frel])]),
+    slide("romfart", "Astrogation", [(1, [astro]), (1, [mish, sysdmg, fuel])]),
+    slide("romfart", "Distances", [(1, [gaz, minos])]),
+    slide("handel", "Bargain", [(3, [bargain]), (2, [bs, lux])]),
+    slide("handel", "Supply & Demand", [(3, [supdem]), (2, [base])]),
+    slide("handel", "Black Market", [(1, [bm]), (1, [bmp])]),
+    slide("priser", "Costs", [(1, [cost]), (1, [cost2, veh]), (1, [pas])]),
+    slide("npc", "NPCs", [(1, [npcs[0], npcs[1], npcs[2]]), (2, [leia]), (1, [npcs[3]])]),
+    slide("skip", "Ships", [(1, [ships[0], ships[1]]), (1, [ships[2], ships[3]]), (1, [ships[4], ships[5]])]),
 ]
-nav = ''.join('<a href="#%s" data-t="%s">%s</a>' % (i, i, E(t)) for i, t in groups)
+nav = ''
+prev = None
+for n, (g, l) in enumerate(labels):
+    nav += '<a href="#%s" data-i="%d" class="%s">%s</a>' % (g, n, 'gs' if g != prev else '', E(l))
+    prev = g
 body = '\n'.join(slides)
 css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css'), encoding='utf-8').read()
 js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'app.js'), encoding='utf-8').read()
@@ -492,7 +497,6 @@ doc = u'''<!DOCTYPE html>
 <div id="deck">
 %s
 </div>
-<div id="dots"></div>
 <script>
 %s
 </script>
