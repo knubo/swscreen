@@ -101,13 +101,13 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 .sw .ci div{width:2.6em;height:2.6em;line-height:2.6em;border:2px solid #ffd54a;border-radius:50%;margin:0 auto .2em;font-size:1.5em;color:#fff}
 .sw .ci div{font-size:1.1em}
 
-#nav a{-webkit-flex:1 0 14.24%;flex:1 0 14.24%}
+#nav a{-webkit-flex:1 0 12.45%;flex:1 0 12.45%}
 </style>
 </head>
 <body>
 <div id="root">
 <div class="screen" id="s1">
-<nav id="nav"><a href="#vanskelighet" data-i="0" class="gs">Difficulty</a><a href="#kamp" data-i="1" class="gs">Weapons</a><a href="#kamp" data-i="2" class="">Grenades &amp; Falls</a><a href="#helse" data-i="3" class="gs">Health &amp; Force</a><a href="#romfart" data-i="4" class="gs">Astrogation</a><a href="#romfart" data-i="5" class="">Distances</a><a href="#handel" data-i="6" class="gs">Bargain</a><a href="#handel" data-i="7" class="">Supply &amp; Demand</a><a href="#handel" data-i="8" class="">Black Market</a><a href="#priser" data-i="9" class="gs">Costs</a><a href="#npc" data-i="10" class="gs">Troopers</a><a href="#npc" data-i="11" class="">Droids</a><a href="#npc" data-i="12" class="">Other NPCs</a><a href="#skip" data-i="13" class="gs">Ships</a></nav>
+<nav id="nav"><a href="#vanskelighet" data-i="0" class="gs">Difficulty</a><a href="#kamp" data-i="1" class="gs">Weapons</a><a href="#kamp" data-i="2" class="">Grenades</a><a href="#kamp" data-i="3" class="">Damage &amp; Falls</a><a href="#helse" data-i="4" class="gs">Health &amp; Force</a><a href="#romfart" data-i="5" class="gs">Astrogation</a><a href="#romfart" data-i="6" class="">Distances</a><a href="#handel" data-i="7" class="gs">Bargain</a><a href="#handel" data-i="8" class="">Supply &amp; Demand</a><a href="#handel" data-i="9" class="">Black Market</a><a href="#priser" data-i="10" class="gs">Costs</a><a href="#npc" data-i="11" class="gs">Troopers</a><a href="#npc" data-i="12" class="">Droids</a><a href="#npc" data-i="13" class="">Other NPCs</a><a href="#skip" data-i="14" class="gs">Ships</a></nav>
 <div id="deck">
 <section class="slide" data-g="vanskelighet" data-l="Difficulty"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Difficulty Number</h3><table class="">
 <tbody>
@@ -220,15 +220,8 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 <tr><td>Protective helmet</td><td class="num">+1</td></tr>
 <tr><td>Protective vest</td><td class="num">+1</td></tr>
 <tr><td>Bounty Hunter armor</td><td class="num">1D</td></tr>
-</tbody></table><p class="note">Legges til STR for skade, trekkes fra DEX og alle DEX-skills.</p></div><div class="card left"><h3>Damage summary</h3><table class="">
-<thead><tr><th></th><th>Personal</th><th>Ship</th></tr></thead>
-<tbody>
-<tr><td>DR &lt; SR</td><td class="num">stun</td><td class="num">lightly damaged (-1D shields / ionized)</td></tr>
-<tr><td>DR ≥ SR</td><td class="num">wound</td><td class="num">heavily damaged</td></tr>
-<tr><td>DR ≥ 2×SR</td><td class="num">incapacitate</td><td class="num">severely damaged</td></tr>
-<tr><td>DR ≥ 3×SR</td><td class="num">mortal wound</td><td class="num">destroyed</td></tr>
-</tbody></table><p class="note">DR = damage roll, SR = target's strength (ship: hull) roll.</p></div></div></div></section>
-<section class="slide" data-g="kamp" data-l="Grenades &amp; Falls"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Grenades</h3><table class="">
+</tbody></table><p class="note">Legges til STR for skade, trekkes fra DEX og alle DEX-skills.</p></div></div></div></section>
+<section class="slide" data-g="kamp" data-l="Grenades"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Grenades</h3><table class="">
 <thead><tr><th></th><th>Damage</th><th>Short</th><th>Medium</th><th>Long</th></tr></thead>
 <tbody>
 <tr><td>grenade</td><td class="num"></td><td class="num">3-7</td><td class="num">8-20</td><td class="num">21-40</td></tr>
@@ -243,7 +236,7 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 <tr><td>5 ←</td><td class="tgt">MÅL</td><td>3 →</td></tr>
 <tr><td></td><td>4 ↓</td><td></td></tr>
 </tbody></table>
-<p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull 3D for avstand i meter.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card tall"><h3>Grenade modifiers (optional)</h3><table class="">
+<p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull avstand i meter etter kastlengde: Short 1D, Medium 2D, Long 3D.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card tall"><h3>Grenade modifiers (optional)</h3><table class="">
 <thead><tr><th></th><th>Mod</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="2">Apertures</td></tr>
@@ -262,7 +255,22 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 <tr><td>Other side of slit</td><td class="num">-2D</td></tr>
 <tr><td>Area enclosed</td><td class="num">+1D</td></tr>
 <tr><td>Area in vacuum</td><td class="num">-1D</td></tr>
-</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card wide small"><h3>Falling &amp; collisions</h3><table class="">
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="kamp" data-l="Damage &amp; Falls"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card left"><h3>Damage summary</h3><table class="">
+<thead><tr><th></th><th>Personal</th><th>Ship</th></tr></thead>
+<tbody>
+<tr><td>DR &lt; SR</td><td class="num">stun</td><td class="num">lightly damaged (-1D shields / ionized)</td></tr>
+<tr><td>DR ≥ SR</td><td class="num">wound</td><td class="num">heavily damaged</td></tr>
+<tr><td>DR ≥ 2×SR</td><td class="num">incapacitate</td><td class="num">severely damaged</td></tr>
+<tr><td>DR ≥ 3×SR</td><td class="num">mortal wound</td><td class="num">destroyed</td></tr>
+</tbody></table><p class="note">DR = damage roll, SR = target's strength (ship: hull) roll.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card left"><h3>Stun damage</h3><table class="">
+<thead><tr><th>Damage roll</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>DR &lt; STR</td><td class="num">no effect</td></tr>
+<tr><td>DR &gt; STR</td><td class="num">-1D</td></tr>
+<tr><td>DR &gt; 2×STR</td><td class="num">-2D</td></tr>
+<tr><td>DR &gt; 3×STR</td><td class="num">unconscious</td></tr>
+</tbody></table><p class="note">DR = stun damage roll, STR = target's Strength roll.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card wide small"><h3>Falling &amp; collisions</h3><table class="">
 <tbody>
 <tr><td>Fall (m)</td><td class="num">3-6</td><td class="num">7-12</td><td class="num">13-18</td><td class="num">19-30</td><td class="num">31-50</td><td class="num">51+</td></tr>
 <tr><td>Collision (km/h)</td><td class="num">5-10</td><td class="num">11-20</td><td class="num">21-50</td><td class="num">51-100</td><td class="num">101-200</td><td class="num">201+</td></tr>

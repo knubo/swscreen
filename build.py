@@ -132,7 +132,7 @@ scatter = card("Grenade scatter", """
 <tr><td>5 ←</td><td class="tgt">MÅL</td><td>3 →</td></tr>
 <tr><td></td><td>4 ↓</td><td></td></tr>
 </tbody></table>
-<p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull 3D for avstand i meter.</p>""")
+<p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull avstand i meter etter kastlengde: Short 1D, Medium 2D, Long 3D.</p>""")
 
 gmod = card("Grenade modifiers (optional)", table([
     "Apertures",
@@ -145,6 +145,13 @@ gmod = card("Grenade modifiers (optional)", table([
     ["Other side of door/window", "-1D"], ["Other side of slit", "-2D"],
     ["Area enclosed", "+1D"], ["Area in vacuum", "-1D"],
 ], head=["", "Mod"]), cls="tall")
+
+stun = card("Stun damage", table([
+    ["DR < STR", "no effect"],
+    ["DR > STR", "-1D"],
+    ["DR > 2×STR", "-2D"],
+    ["DR > 3×STR", "unconscious"],
+], head=["Damage roll", "Effect"]), note="DR = stun damage roll, STR = target's Strength roll.", cls="left")
 
 fall = card("Falling & collisions", table([
     ["Fall (m)", "3-6", "7-12", "13-18", "19-30", "31-50", "51+"],
@@ -445,8 +452,9 @@ def add(group, label, cols):
     slides.append(slide(group, label, cols))
 
 add("vanskelighet", "Difficulty", [(1, [diff, mods]), (1, [know]), (1, [firemod]), (1, [move])])
-add("kamp", "Weapons", [(2, [weap]), (1, [melee, armor, dmg])])
-add("kamp", "Grenades & Falls", [(1, [gren, scatter]), (1, [gmod]), (1, [fall])])
+add("kamp", "Weapons", [(2, [weap]), (1, [melee, armor])])
+add("kamp", "Grenades", [(1, [gren, scatter]), (1, [gmod])])
+add("kamp", "Damage & Falls", [(1, [dmg]), (1, [stun]), (1, [fall])])
 add("helse", "Health & Force", [(1, [heal, nat]), (1, [fprox]), (1, [frel])])
 add("romfart", "Astrogation", [(1, [astro]), (1, [mish, sysdmg, fuel])])
 add("romfart", "Distances", [(1, [gaz, minos])])
