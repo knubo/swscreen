@@ -163,6 +163,7 @@
     tick();
   }
   function renderCalc(){
+    if(calc.kind==='barg') return renderBarg();
     var m=calc.m, L=m.places.length, q=function(id){ return zbox.querySelector(id); };
     var name=function(i){ return m.places[((i%L)+L)%L]; };
     q('[data-w="from"]').innerHTML=wheelHtml(name,calc.from);
@@ -190,6 +191,7 @@
   }
   function wheelStep(w,k){
     if(!k) return;
+    if(calc.kind==='barg'){ calc.fi=Math.max(0,Math.min(FIND.length-1,calc.fi+k)); renderBarg(); return; }
     var L=calc.m.places.length;
     if(w==='from'){ calc.from=((calc.from+k)%L+L)%L; calc.dt=0; }
     else if(w==='to'){ calc.to=((calc.to+k)%L+L)%L; calc.dt=0; }
@@ -197,9 +199,63 @@
     renderCalc();
   }
   function calcTap(a){
+    if(calc.kind==='barg') return bargTap(a);
     if(a.hasAttribute('data-mu')){ calc.mult=parseFloat(a.getAttribute('data-mu')); st.mult=calc.mult; save(); calc.dt=0; }
     else if(a.hasAttribute('data-dt')){ var v=parseInt(a.getAttribute('data-dt'),10); calc.dt=v?calc.dt+v:0; }
     renderCalc();
+  }
+  /* bargain calculator (tap a percentage in the Bargain table):
+     price = base price x finding rate (Supply/Demand roll, 90-110 %) x bargain result */
+  var FIND=[90,95,100,105,110];
+  function money(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function pctText(p){ return p===0?'Even':(p>0?'+':'&minus;')+Math.abs(p)+'%'; }
+  function openBarg(p){
+    calc={kind:'barg', rolled:p, bg:p, fi:2, base:''};
+    var keys=['7','8','9','4','5','6','1','2','3','C','0','&#9003;'], kh='', fb='', k;
+    for(k=0;k<keys.length;k++) kh+='<a href="#" data-k="'+(keys[k]==='&#9003;'?'B':keys[k])+'">'+keys[k]+'</a>';
+    for(k=0;k<FIND.length;k++) fb+='<a href="#" data-f="'+k+'">'+FIND[k]+'</a>';
+    zbox.innerHTML='<div class="card calcc barg"><h3>Bargain <span>Base price &times; finding rate &times; bargain result</span></h3>'+
+      '<div class="cb">'+
+      '<div class="ccol keyc"><div class="lbl">Base price</div><div class="disp" id="bbase"></div><div class="keys">'+kh+'</div></div>'+
+      '<div class="ccol"><div class="lbl">Finding rate (supply / demand roll)</div><div class="wheel" data-w="pct"></div>'+
+        '<div class="tbtns">'+fb+'</div></div>'+
+      '<div class="ccol bgc"><div class="lbl">Bargain roll</div><div class="huge2" id="bbg"></div><div class="small" id="bbgx"></div>'+
+        '<div class="tbtns"><a href="#" data-g="-2">&minus;2%</a><a href="#" data-g="R" id="brol">Rolled</a><a href="#" data-g="2">+2%</a></div></div>'+
+      '<div class="ccol res"><div class="lbl">To pay</div><div class="huge" id="bpay"></div><div class="small" id="bbreak"></div></div>'+
+      '</div></div>';
+    zoom.className='on calc';
+    renderBarg();
+    sizeWheels();
+  }
+  function renderBarg(){
+    var q=function(id){ return zbox.querySelector(id); }, f=FIND[calc.fi], bg=calc.bg, base=parseInt(calc.base||'0',10), k;
+    q('[data-w="pct"]').innerHTML=wheelHtml(function(i){ return i<0||i>=FIND.length?null:FIND[i]+' %'; }, calc.fi);
+    var fs=zbox.querySelectorAll('[data-f]');
+    for(k=0;k<fs.length;k++) fs[k].className=(+fs[k].getAttribute('data-f')===calc.fi?'on':'');
+    q('#bbase').innerHTML=calc.base?money(base)+' <small>cr</small>':'<span class="ph">type the base price</span>';
+    q('#bbg').innerHTML=pctText(bg);
+    q('#bbgx').innerHTML=(100+bg)+' %'+(bg===calc.rolled?' &middot; as rolled':' &middot; rolled '+pctText(calc.rolled));
+    q('#brol').className=bg===calc.rolled?'on':'';
+    var pay=Math.round(base*f/100*(100+bg)/100), tot=f*(100+bg)/100;
+    q('#bpay').innerHTML=calc.base?money(pay):'&ndash;';
+    q('#bbreak').innerHTML=(calc.base?money(base)+' &times; ':'')+f+' % &times; '+(100+bg)+' % = '+(Math.round(tot*10)/10)+' %'+(calc.base?'':' of the base price');
+  }
+  function bargTap(a){
+    var k=a.getAttribute('data-k'), fv=a.getAttribute('data-f'), gv=a.getAttribute('data-g');
+    if(k==='C') calc.base='';
+    else if(k==='B') calc.base=calc.base.slice(0,-1);
+    else if(k!==null){ if(calc.base.length<9 && !(calc.base===''&&k==='0')) calc.base+=k; }
+    else if(fv!==null) calc.fi=+fv;
+    else if(gv!==null) calc.bg=gv==='R'?calc.rolled:Math.max(-10,Math.min(10,calc.bg+parseInt(gv,10)));
+    renderBarg();
+  }
+  function bargainCell(t){
+    var td=t && t.closest ? t.closest('td.num') : null;
+    if(!td || !td.closest('.bargain')) return false;
+    var v=td.textContent.replace(/\s/g,''), m=/^([+\-\u2212])(\d+)%$/.exec(v), p;
+    if(v==='Even') p=0; else if(m) p=(m[1]==='+'?1:-1)*parseInt(m[2],10); else return false;
+    openBarg(p);
+    return true;
   }
   function distanceCell(t){
     var td=t && t.closest ? t.closest('td.num') : null;
@@ -324,7 +380,7 @@
       var v=(y-h0[1])/Math.max(16,now-h0[0]);           /* px per ms */
       wheelOffset(gg.wheel, 0, true);
       if(Math.abs(v)>0.6){
-        var extra=Math.round(-v*220/gg.rh), cap=gg.wheel==='time'?72:12;
+        var extra=Math.round(-v*220/gg.rh), cap=gg.wheel==='time'?72:gg.wheel==='pct'?4:12;
         glide(gg.wheel, Math.max(-cap,Math.min(cap,extra)));
       }
       return;
@@ -344,7 +400,7 @@
       gg.b.track.className='track';
       page(gg.b, Math.abs(dx)>Math.min(90,W*0.04) ? gg.b.cur+(dx<0?1:-1) : gg.b.cur, true);
     } else if(!gg.dir){
-      if(!gg.a && distanceCell(gg.t)) return;
+      if(!gg.a && (distanceCell(gg.t) || bargainCell(gg.t))) return;
       var card=!gg.a && gg.t && gg.t.closest ? gg.t.closest('.main .hero, .main .ship') : null;
       if(card) openZoom(card); else tap(gg.a);
     }
