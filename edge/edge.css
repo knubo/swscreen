@@ -1,0 +1,41 @@
+/* Xeneon Edge layout (2560x720). Three screens stacked vertically:
+   profiles / tables / characters. Swipe up/down anywhere to move between them.
+   Colours come from the profile variables (themes.py). */
+html,body{width:100%;height:100%;touch-action:none;overscroll-behavior:none;cursor:default;background:var(--bg)}
+#screens{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform .3s ease-out;will-change:transform}
+#screens.drag{transition:none}
+.scr{position:absolute;left:0;width:100%;height:100%;overflow:hidden}
+
+.side{position:absolute;top:0;bottom:0;left:0;width:200px;display:flex;flex-direction:column;background:var(--ink);border-right:3px solid var(--acc)}
+.side a{flex:1 1 0;min-height:0;display:flex;align-items:center;padding:0 14px;color:var(--menu);text-decoration:none;font-weight:700;font-size:15px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid var(--line2)}
+.side a.gs{border-top:2px solid var(--acc)}
+.side a.on{background:var(--acc);color:var(--ink)}
+.side a.go{flex:0 0 40px;background:var(--side);color:var(--acc);justify-content:center;font-size:13px;letter-spacing:.08em;opacity:.8}
+.down{filter:brightness(1.4)}
+.main{position:absolute;top:0;bottom:0;left:203px;right:0;overflow:hidden}
+.track{position:absolute;top:0;bottom:0;left:0;width:100%;display:flex;transition:transform .25s ease-out;will-change:transform}
+.track.drag{transition:none}
+.track>.slide,.track>.cd{flex:0 0 100%;width:100%;height:100%;display:block;overflow:hidden}
+.track>.slide{padding:8px 8px 0}
+.track>.cd{padding:8px}
+.dots{position:absolute;right:10px;bottom:6px;font-size:12px;color:var(--faint);letter-spacing:.1em;pointer-events:none}
+
+/* profile screen */
+.set{position:absolute;top:0;left:0;right:0;bottom:0;padding:18px 40px;display:flex;flex-direction:column;color:var(--txt)}
+.set h2{margin:0 0 10px;font-size:18px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc)}
+.ths{display:flex;gap:18px;flex:1 1 0;min-height:0;margin-bottom:18px}
+.th{flex:1 1 0;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--txt)}
+.th.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.th .sw-h{background:var(--acc);color:var(--ink);padding:10px 16px;font-size:22px;text-transform:uppercase;letter-spacing:.06em}
+.th .sw-r{display:flex;justify-content:space-between;padding:8px 16px;font-size:20px;border-bottom:1px solid var(--rowline)}
+.th .sw-r:nth-of-type(2){background:var(--row)}
+.th .sw-r em{font-style:normal;font-weight:800;color:var(--hi)}
+.th .sw-r i{font-style:normal}
+.th small{margin-top:auto;padding:10px 16px;font-size:16px;color:var(--dim)}
+.brs{display:flex;gap:18px;height:86px}
+.br{flex:1 1 0;display:flex;align-items:center;justify-content:center;background:var(--card);border:2px solid var(--line);border-radius:14px;color:var(--txt);text-decoration:none;font-size:26px;font-weight:800}
+.br.on{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.hint{margin:12px 0 0;text-align:center;color:var(--faint);font-size:14px;text-transform:uppercase;letter-spacing:.15em}
+
+/* brightness: a black layer on top that lets touches through */
+#dim{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;pointer-events:none;z-index:99}

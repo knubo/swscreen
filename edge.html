@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="amber" data-bright="80">
+<head>
+<meta charset="utf-8">
+<title>Star Wars D6 – GM Screen (Xeneon Edge)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html[data-theme="classic"]{--bg:#0b0d12;--txt:#e8e6df;--acc:#ffd54a;--ink:#000;--menu:#c9c6b8;--line2:#222;--card:#151923;--line:#2b3244;--rowline:#232a3a;--head:#242c40;--row:#1b2130;--grp:#2a3350;--hi:#fff;--note:#aab1c4;--dim:#9aa3b8;--warn:#ff8a65;--txt2:#cfd6e6;--faint:#6b7390;--side:#0f121a;--sheet:#10131b;--dots:#5a6382;}
+.th[data-t="classic"]{--bg:#0b0d12;--txt:#e8e6df;--acc:#ffd54a;--ink:#000;--menu:#c9c6b8;--line2:#222;--card:#151923;--line:#2b3244;--rowline:#232a3a;--head:#242c40;--row:#1b2130;--grp:#2a3350;--hi:#fff;--note:#aab1c4;--dim:#9aa3b8;--warn:#ff8a65;--txt2:#cfd6e6;--faint:#6b7390;--side:#0f121a;--sheet:#10131b;--dots:#5a6382;}
+:root,html[data-theme="amber"]{--bg:#07080b;--txt:#b4b0a6;--acc:#b08a2c;--ink:#0a0a0a;--menu:#8f8b80;--line2:#18181a;--card:#0f1117;--line:#20242f;--rowline:#191d27;--head:#161a24;--row:#12151d;--grp:#1b202e;--hi:#d3cfc3;--note:#7f8596;--dim:#7a8194;--warn:#b0664c;--txt2:#a2a8b5;--faint:#4b5164;--side:#090b10;--sheet:#0b0d12;--dots:#3b4256;}
+.th[data-t="amber"]{--bg:#07080b;--txt:#b4b0a6;--acc:#b08a2c;--ink:#0a0a0a;--menu:#8f8b80;--line2:#18181a;--card:#0f1117;--line:#20242f;--rowline:#191d27;--head:#161a24;--row:#12151d;--grp:#1b202e;--hi:#d3cfc3;--note:#7f8596;--dim:#7a8194;--warn:#b0664c;--txt2:#a2a8b5;--faint:#4b5164;--side:#090b10;--sheet:#0b0d12;--dots:#3b4256;}
+html[data-theme="imperial"]{--bg:#05070a;--txt:#a6afbc;--acc:#56769c;--ink:#04060a;--menu:#868fa0;--line2:#14181e;--card:#0c1017;--line:#1e2939;--rowline:#161e2a;--head:#121a27;--row:#0f151e;--grp:#172133;--hi:#cfd7e2;--note:#7a8497;--dim:#7c879c;--warn:#a8765e;--txt2:#9aa4b4;--faint:#475165;--side:#070a0f;--sheet:#090d13;--dots:#38435a;}
+.th[data-t="imperial"]{--bg:#05070a;--txt:#a6afbc;--acc:#56769c;--ink:#04060a;--menu:#868fa0;--line2:#14181e;--card:#0c1017;--line:#1e2939;--rowline:#161e2a;--head:#121a27;--row:#0f151e;--grp:#172133;--hi:#cfd7e2;--note:#7a8497;--dim:#7c879c;--warn:#a8765e;--txt2:#9aa4b4;--faint:#475165;--side:#070a0f;--sheet:#090d13;--dots:#38435a;}
+html[data-theme="night"]{--bg:#000000;--txt:#96766e;--acc:#86291e;--ink:#000000;--menu:#775b54;--line2:#150a0a;--card:#0a0505;--line:#28110f;--rowline:#190b0a;--head:#130707;--row:#0e0606;--grp:#1a0a09;--hi:#b98378;--note:#6a4c46;--dim:#71544d;--warn:#a04c39;--txt2:#8a6860;--faint:#49322e;--side:#040101;--sheet:#060202;--dots:#38201e;}
+.th[data-t="night"]{--bg:#000000;--txt:#96766e;--acc:#86291e;--ink:#000000;--menu:#775b54;--line2:#150a0a;--card:#0a0505;--line:#28110f;--rowline:#190b0a;--head:#130707;--row:#0e0606;--grp:#1a0a09;--hi:#b98378;--note:#6a4c46;--dim:#71544d;--warn:#a04c39;--txt2:#8a6860;--faint:#49322e;--side:#040101;--sheet:#060202;--dots:#38201e;}
+html[data-theme="terminal"]{--bg:#020403;--txt:#7aa781;--acc:#3a7f48;--ink:#010201;--menu:#668c6c;--line2:#0b130c;--card:#050b06;--line:#14271a;--rowline:#0e1a10;--head:#0a160c;--row:#070f09;--grp:#0f1e12;--hi:#a3d2aa;--note:#59805f;--dim:#5b8562;--warn:#a8844a;--txt2:#85b28c;--faint:#385640;--side:#020503;--sheet:#030704;--dots:#2a412e;}
+.th[data-t="terminal"]{--bg:#020403;--txt:#7aa781;--acc:#3a7f48;--ink:#010201;--menu:#668c6c;--line2:#0b130c;--card:#050b06;--line:#14271a;--rowline:#0e1a10;--head:#0a160c;--row:#070f09;--grp:#0f1e12;--hi:#a3d2aa;--note:#59805f;--dim:#5b8562;--warn:#a8844a;--txt2:#85b28c;--faint:#385640;--side:#020503;--sheet:#030704;--dots:#2a412e;}
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg)}
+html{-webkit-text-size-adjust:100%}
+body{color:var(--txt);font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.25;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#nav{position:absolute;top:0;left:0;right:0;height:64px;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;background:var(--ink);border-bottom:3px solid var(--acc)}
+#nav a{-webkit-flex:1 0 11%;flex:1 0 11%;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;color:var(--menu);text-decoration:none;font-weight:700;font-size:13px;line-height:1.1;text-align:center;padding:0 3px;letter-spacing:.02em;text-transform:uppercase;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);height:32px}
+#nav a.gs{border-left:3px solid var(--acc)}
+#nav a.on{background:var(--acc);color:var(--ink)}
+#deck{position:absolute;top:67px;bottom:24px;left:0;right:0;display:-webkit-flex;display:flex;overflow-x:scroll;overflow-y:hidden;-webkit-overflow-scrolling:touch;-webkit-scroll-snap-type:x mandatory;scroll-snap-type:x mandatory;}
+#deck::-webkit-scrollbar{display:none}
+.slide{-webkit-flex:0 0 100%;flex:0 0 100%;width:100%;height:100%;overflow:hidden;padding:6px 6px 0;scroll-snap-align:start;font-size:18px}
+.cols{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
+.col{min-width:0;margin:0 4px}
+.card{margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:.5em;overflow:hidden}
+.card h3{margin:0;padding:.3em .7em;background:var(--acc);color:var(--ink);font-size:.78em;text-transform:uppercase;letter-spacing:.05em}
+.card h3 span{font-weight:400;text-transform:none;letter-spacing:0;font-size:.85em;margin-left:.5em;opacity:.75}
+table{width:100%;border-collapse:collapse}
+td,th{padding:.3em .6em;border-bottom:1px solid var(--rowline);vertical-align:top}
+thead th{background:var(--head);color:var(--acc);text-align:center;font-size:.9em;padding:.4em .2em}
+thead th:first-child{text-align:left;padding-left:.6em}
+tbody tr:nth-child(even){background:var(--row)}
+tr.grp td{background:var(--grp)!important;color:var(--acc);font-weight:700;text-transform:uppercase;font-size:.85em;letter-spacing:.06em;padding:.25em .6em}
+td.num{text-align:center;font-weight:700;color:var(--hi);white-space:nowrap}
+.left td.num{text-align:left;white-space:normal;font-weight:600}
+.small td,.small th{padding:.3em .2em}
+.small td:first-child{padding-left:.5em}
+.small td.num{font-size:.95em}
+.note{margin:0;padding:.4em .7em;font-size:.85em;color:var(--note);border-top:1px solid var(--rowline)}
+.flag{margin:0;padding:.4em .7em;background:#4a2a12;color:#ffcf99;font-size:.85em}
+.sub{margin:0;padding:.3em .7em;color:var(--dim);font-size:.85em;border-bottom:1px solid var(--rowline)}
+table.stat th{text-align:left;width:34%;color:var(--acc);font-weight:600;font-size:.95em}
+.npc table.stat th{white-space:normal}
+table.stat td{font-weight:600;color:var(--hi)}
+table.stat th.w{color:var(--warn);width:auto}
+table.sh td{text-align:center}
+table.sh tr.lbl td{color:var(--dim);font-size:.8em;text-transform:uppercase;border-bottom:0;padding-bottom:0;background:var(--card)}
+table.sh tr.val td{font-size:1.5em;font-weight:800;color:var(--hi);padding-top:0;background:var(--card)}
+table.sh tr:nth-child(n+3){background:transparent}
+table.sh tr:nth-child(n+3) td,table.sh tr:nth-child(n+3) th{text-align:left}
+table.scatter{width:auto;margin:.6em auto}
+table.scatter td{width:3.6em;height:2.6em;text-align:center;font-size:1.3em;font-weight:700;border:1px solid var(--line);background:var(--row);vertical-align:middle}
+table.scatter td.tgt{background:var(--acc);color:var(--ink);font-size:.7em}
+.bargain td.num{padding:.35em .1em;font-size:.9em}
+
+.hero td{font-size:.82em;font-weight:500;color:var(--txt);padding:.22em .5em;line-height:1.2}
+.hero th{width:3.6em;font-size:.85em;padding:.22em .4em;white-space:nowrap;color:var(--acc)}
+.hero th b{color:var(--hi);font-weight:800;margin-left:.1em}
+.hero tr.t th{color:var(--warn);width:3.6em}
+.hero tr.t td{color:var(--txt2)}
+.hero h3 span{font-size:.8em}
+.hero .note{font-size:.72em;line-height:1.25}
+.fp .note{color:var(--dim)}
+
+#root{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:scroll;overflow-x:hidden;-webkit-overflow-scrolling:touch;-webkit-scroll-snap-type:y mandatory;scroll-snap-type:y mandatory}
+#root::-webkit-scrollbar{display:none}
+.screen{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;-webkit-scroll-snap-align:start}
+#godown,#goup{position:absolute;left:0;right:0;height:24px;line-height:24px;text-align:center;background:var(--ink);color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.1em;text-decoration:none}
+#godown{bottom:0;border-top:1px solid var(--line2)}
+#goup{top:0;border-bottom:1px solid var(--line2)}
+#clist{position:absolute;top:24px;bottom:0;left:0;width:210px;overflow:hidden;background:var(--side);border-right:3px solid var(--acc);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#clist a{-webkit-flex:1 1 0;flex:1 1 0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0 14px;color:var(--menu);text-decoration:none;font-size:18px;font-weight:700;border-bottom:1px solid var(--line2)}
+#clist a.on{background:var(--acc);color:var(--ink)}
+#cview{position:absolute;top:24px;bottom:0;left:213px;right:0}
+.cd{display:none;height:100%;overflow:hidden;box-sizing:border-box;padding:8px 8px 8px;font-size:20px}
+.cd.on{display:block}
+
+/* character-sheet layout */
+.sw{border:3px solid var(--acc);border-radius:1em;background:var(--sheet);padding:.5em .8em .6em;margin:0;font-family:Georgia,"Times New Roman",serif}
+.sw .sh{border-bottom:2px solid var(--acc);padding-bottom:.35em;margin-bottom:.4em}
+.sw .sl{font-size:.8em;color:var(--dim);line-height:1.35}
+.sw .sl b{font-size:1.25em;color:var(--hi);font-family:Helvetica,Arial,sans-serif;margin-left:.3em}
+.sw .sl:first-child b{color:var(--acc)}
+.sw .sb{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
+.sw .sc{-webkit-flex:1 1 0;flex:1 1 0;padding:0 .6em;border-left:1px solid var(--line);min-width:0}
+.sw .sc:first-child{border-left:0;padding-left:0}
+.sw .ab{margin-bottom:.35em}
+.sw .ah,.sw .sk{display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end;line-height:1.15}
+.sw .ah{font-weight:700;text-transform:uppercase;font-size:.78em;color:var(--acc);letter-spacing:.03em;margin-bottom:.05em}
+.sw .ah b{color:var(--hi);font-family:Helvetica,Arial,sans-serif}
+.sw .sk{font-size:.74em;color:var(--txt)}
+.sw .sk b{font-weight:600;color:var(--hi);font-family:Helvetica,Arial,sans-serif}
+.sw .sk.sub{padding-left:1.1em;font-size:.68em;color:var(--txt2)}
+.sw i{-webkit-flex:1 1 0;flex:1 1 0;border-bottom:1px dotted var(--dots);margin:0 .3em .22em;min-width:.4em}
+.sw .tx{font-size:.7em;line-height:1.25;color:var(--txt2);font-family:Helvetica,Arial,sans-serif}
+.sw .tx.sub{padding-left:1.1em}
+.sw .nt{font-size:.66em}
+.sw .sx{display:-webkit-flex;display:flex;border-top:1px solid var(--line);margin-top:.3em;padding-top:.35em}
+.sw .sx .ab{-webkit-flex:1 1 0;flex:1 1 0;padding:0 .6em;margin:0;min-width:0}
+.sw .cr{display:-webkit-flex;display:flex;-webkit-justify-content:space-around;justify-content:space-around;border-top:1px solid var(--line);margin-top:.3em;padding-top:.4em}
+.sw .ci{text-align:center;font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:.6em;color:var(--dim);text-transform:uppercase}
+.sw .ci div{width:2.6em;height:2.6em;line-height:2.6em;border:2px solid var(--acc);border-radius:50%;margin:0 auto .2em;font-size:1.5em;color:var(--hi)}
+.sw .ci div{font-size:1.1em}
+
+/* Xeneon Edge layout (2560x720). Three screens stacked vertically:
+   profiles / tables / characters. Swipe up/down anywhere to move between them.
+   Colours come from the profile variables (themes.py). */
+html,body{width:100%;height:100%;touch-action:none;overscroll-behavior:none;cursor:default;background:var(--bg)}
+#screens{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform .3s ease-out;will-change:transform}
+#screens.drag{transition:none}
+.scr{position:absolute;left:0;width:100%;height:100%;overflow:hidden}
+
+.side{position:absolute;top:0;bottom:0;left:0;width:200px;display:flex;flex-direction:column;background:var(--ink);border-right:3px solid var(--acc)}
+.side a{flex:1 1 0;min-height:0;display:flex;align-items:center;padding:0 14px;color:var(--menu);text-decoration:none;font-weight:700;font-size:15px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid var(--line2)}
+.side a.gs{border-top:2px solid var(--acc)}
+.side a.on{background:var(--acc);color:var(--ink)}
+.side a.go{flex:0 0 40px;background:var(--side);color:var(--acc);justify-content:center;font-size:13px;letter-spacing:.08em;opacity:.8}
+.down{filter:brightness(1.4)}
+.main{position:absolute;top:0;bottom:0;left:203px;right:0;overflow:hidden}
+.track{position:absolute;top:0;bottom:0;left:0;width:100%;display:flex;transition:transform .25s ease-out;will-change:transform}
+.track.drag{transition:none}
+.track>.slide,.track>.cd{flex:0 0 100%;width:100%;height:100%;display:block;overflow:hidden}
+.track>.slide{padding:8px 8px 0}
+.track>.cd{padding:8px}
+.dots{position:absolute;right:10px;bottom:6px;font-size:12px;color:var(--faint);letter-spacing:.1em;pointer-events:none}
+
+/* profile screen */
+.set{position:absolute;top:0;left:0;right:0;bottom:0;padding:18px 40px;display:flex;flex-direction:column;color:var(--txt)}
+.set h2{margin:0 0 10px;font-size:18px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc)}
+.ths{display:flex;gap:18px;flex:1 1 0;min-height:0;margin-bottom:18px}
+.th{flex:1 1 0;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--txt)}
+.th.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.th .sw-h{background:var(--acc);color:var(--ink);padding:10px 16px;font-size:22px;text-transform:uppercase;letter-spacing:.06em}
+.th .sw-r{display:flex;justify-content:space-between;padding:8px 16px;font-size:20px;border-bottom:1px solid var(--rowline)}
+.th .sw-r:nth-of-type(2){background:var(--row)}
+.th .sw-r em{font-style:normal;font-weight:800;color:var(--hi)}
+.th .sw-r i{font-style:normal}
+.th small{margin-top:auto;padding:10px 16px;font-size:16px;color:var(--dim)}
+.brs{display:flex;gap:18px;height:86px}
+.br{flex:1 1 0;display:flex;align-items:center;justify-content:center;background:var(--card);border:2px solid var(--line);border-radius:14px;color:var(--txt);text-decoration:none;font-size:26px;font-weight:800}
+.br.on{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.hint{margin:12px 0 0;text-align:center;color:var(--faint);font-size:14px;text-transform:uppercase;letter-spacing:.15em}
+
+/* brightness: a black layer on top that lets touches through */
+#dim{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--ink);opacity:0;pointer-events:none;z-index:99}
+
+</style>
+</head>
+<body>
+<div id="screens">
+<section class="scr"><div class="set"><h2>Fargeprofil</h2><div class="ths"><a href="#" class="th" data-t="classic"><b class="sw-h">Klassisk</b><span class="sw-r"><i>Blaster</i><em>5D</em></span><span class="sw-r"><i>Dodge</i><em>4D+1</em></span><small>Original gul, sterkest</small></a><a href="#" class="th" data-t="amber"><b class="sw-h">Dempet</b><span class="sw-r"><i>Blaster</i><em>5D</em></span><span class="sw-r"><i>Dodge</i><em>4D+1</em></span><small>Mørkere rav og grå tekst</small></a><a href="#" class="th" data-t="imperial"><b class="sw-h">Imperial</b><span class="sw-r"><i>Blaster</i><em>5D</em></span><span class="sw-r"><i>Dodge</i><em>4D+1</em></span><small>Kald blå og grå</small></a><a href="#" class="th" data-t="night"><b class="sw-h">Natt</b><span class="sw-r"><i>Blaster</i><em>5D</em></span><span class="sw-r"><i>Dodge</i><em>4D+1</em></span><small>Rødt, bevarer mørkesynet</small></a><a href="#" class="th" data-t="terminal"><b class="sw-h">Terminal</b><span class="sw-r"><i>Blaster</i><em>5D</em></span><span class="sw-r"><i>Dodge</i><em>4D+1</em></span><small>Grønn på svart</small></a></div><h2>Lysstyrke</h2><div class="brs"><a href="#" class="br" data-b="100">100 %</a><a href="#" class="br" data-b="80">80 %</a><a href="#" class="br" data-b="65">65 %</a><a href="#" class="br" data-b="50">50 %</a><a href="#" class="br" data-b="35">35 %</a></div><p class="hint">Sveip opp for tabeller &#9662;</p></div></section>
+<section class="scr"><div class="side"><a href="#" class="go" data-go="0">&#9652; Profiler</a><a href="#" data-i="0" class="">Difficulty</a><a href="#" data-i="1" class="gs">Weapons</a><a href="#" data-i="2" class="">Grenades</a><a href="#" data-i="3" class="">Damage &amp; Falls</a><a href="#" data-i="4" class="gs">Health &amp; Force</a><a href="#" data-i="5" class="gs">Astrogation</a><a href="#" data-i="6" class="">Distances</a><a href="#" data-i="7" class="gs">Bargain</a><a href="#" data-i="8" class="">Supply &amp; Demand</a><a href="#" data-i="9" class="">Black Market</a><a href="#" data-i="10" class="gs">Costs</a><a href="#" data-i="11" class="gs">Troopers</a><a href="#" data-i="12" class="">Droids</a><a href="#" data-i="13" class="">Other NPCs</a><a href="#" data-i="14" class="gs">Ships</a><a href="#" class="go" data-go="2">&#9662; Characters</a></div><div class="main"><div class="track"><section class="slide" data-g="vanskelighet" data-l="Difficulty"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Difficulty Number</h3><table class="">
+<tbody>
+<tr><td>Very Easy</td><td class="num">5</td></tr>
+<tr><td>Easy</td><td class="num">10</td></tr>
+<tr><td>Moderate</td><td class="num">15</td></tr>
+<tr><td>Difficult</td><td class="num">20</td></tr>
+<tr><td>Very Difficult</td><td class="num">30</td></tr>
+<tr class="grp"><td colspan="2">Combat (range)</td></tr>
+<tr><td>Point-Blank</td><td class="num">5</td></tr>
+<tr><td>Short</td><td class="num">10</td></tr>
+<tr><td>Medium</td><td class="num">15</td></tr>
+<tr><td>Long</td><td class="num">20</td></tr>
+</tbody></table></div><div class="card "><h3>Skill &amp; Attribute modifiers</h3><table class="">
+<tbody>
+<tr><td>Running</td><td class="num">-1D</td></tr>
+<tr><td>Crawling</td><td class="num">-1D</td></tr>
+<tr><td>Wounded</td><td class="num">-1D</td></tr>
+<tr><td>Multiple declared actions</td><td class="num">-1D *</td></tr>
+<tr><td>Using a Reaction skill</td><td class="num">-1D **</td></tr>
+<tr><td>Setting blaster on Stun</td><td class="num">-1D</td></tr>
+<tr><td>Drawing a weapon</td><td class="num">-1D</td></tr>
+</tbody></table><p class="note">* per handling etter den første &nbsp; ** ekstra for hver gang. Påvirker ikke Strength-kast for skade.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Knowledge</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Specific knowledge</td></tr>
+<tr><td>Everyone Knows</td><td class="num">5</td></tr>
+<tr><td>Common Knowledge</td><td class="num">10</td></tr>
+<tr><td>No Secret, Not Widely Known</td><td class="num">15</td></tr>
+<tr><td>Specialized Knowledge</td><td class="num">20</td></tr>
+<tr><td>Expert Knowledge</td><td class="num">30</td></tr>
+<tr class="grp"><td colspan="2">General knowledge</td></tr>
+<tr><td>Pretty Ignorant</td><td class="num">5</td></tr>
+<tr><td>Knows a Little</td><td class="num">10</td></tr>
+<tr><td>Broad General Knowledge</td><td class="num">15</td></tr>
+<tr><td>Specific, Detailed Knowledge</td><td class="num">20</td></tr>
+<tr><td>Truly Comprehensive</td><td class="num">30</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card tall"><h3>Fire modifiers (optional)</h3><table class="">
+<tbody>
+<tr><td>Target Prone</td><td class="num">+5</td></tr>
+<tr><td>Target Protected</td><td class="num">+5</td></tr>
+<tr class="grp"><td colspan="2">Terrain</td></tr>
+<tr><td>Light Cover</td><td class="num">+1</td></tr>
+<tr><td>Medium Cover</td><td class="num">+2</td></tr>
+<tr><td>Heavy Cover</td><td class="num">+5</td></tr>
+<tr><td>Aperture adjacent to firer</td><td class="num">+1</td></tr>
+<tr><td>Door (otherwise)</td><td class="num">+2</td></tr>
+<tr><td>Window (otherwise)</td><td class="num">+4</td></tr>
+<tr><td>Slit (otherwise)</td><td class="num">+6</td></tr>
+<tr class="grp"><td colspan="2">Target size</td></tr>
+<tr><td>&lt; 1 cm</td><td class="num">+20</td></tr>
+<tr><td>1 - 10 cm</td><td class="num">+10</td></tr>
+<tr><td>11 - 100 cm</td><td class="num">+5</td></tr>
+<tr><td>101 cm - 1 m</td><td class="num">+2</td></tr>
+<tr><td>1 - 3 m</td><td class="num">–</td></tr>
+<tr><td>3 - 10 m</td><td class="num">-5</td></tr>
+<tr><td>10 - 100 m</td><td class="num">-10</td></tr>
+<tr><td>100 m +</td><td class="num">-20</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Movement (optional)</h3><table class="">
+<tbody>
+<tr><td>Turning 45°</td><td class="num">1</td></tr>
+<tr><td>Falling down</td><td class="num">0</td></tr>
+<tr><td>Standing up</td><td class="num">4</td></tr>
+<tr class="grp"><td colspan="2">Terrain (move multiplier)</td></tr>
+<tr><td>Light Cover</td><td class="num">x1½</td></tr>
+<tr><td>Medium Cover</td><td class="num">x2</td></tr>
+<tr><td>Heavy Cover</td><td class="num">x3</td></tr>
+<tr><td>Door</td><td class="num">+1</td></tr>
+<tr><td>Window</td><td class="num">+4</td></tr>
+<tr><td>Slit</td><td class="num">impassable</td></tr>
+<tr class="grp"><td colspan="2">Gravity</td></tr>
+<tr><td>Heavy</td><td class="num">x2</td></tr>
+<tr><td>Very Light</td><td class="num">x½</td></tr>
+<tr><td>Variable field</td><td class="num">x1½</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="kamp" data-l="Weapons"><div class="cols"><div class="col" style="-webkit-flex:2 1 0px;flex:2 1 0px"><div class="card wide"><h3>Weapon chart</h3><table class="">
+<thead><tr><th>Weapon</th><th>Damage</th><th>Short</th><th>Medium</th><th>Long</th></tr></thead>
+<tbody>
+<tr><td>hold-out blaster</td><td class="num">3D+1</td><td class="num">3-4</td><td class="num">5-8</td><td class="num">9-12</td></tr>
+<tr><td>sporting blaster</td><td class="num">3D+1</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-120</td></tr>
+<tr><td>blaster pistol</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-120</td></tr>
+<tr><td>heavy blaster pistol</td><td class="num">5D</td><td class="num">3-7</td><td class="num">8-25</td><td class="num">26-50</td></tr>
+<tr><td>hunting blaster</td><td class="num">4D</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
+<tr><td>blaster rifle</td><td class="num">5D</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
+<tr><td>blaster carbine</td><td class="num">5D</td><td class="num">3-25</td><td class="num">26-60</td><td class="num">61-250</td></tr>
+<tr><td>repeating blaster</td><td class="num">6D</td><td class="num">3-50</td><td class="num">51-120</td><td class="num">121-300</td></tr>
+<tr><td>medium repeat blaster</td><td class="num">7D</td><td class="num">3-60</td><td class="num">61-150</td><td class="num">151-400</td></tr>
+<tr><td>heavy repeat blaster</td><td class="num">8D</td><td class="num">3-75</td><td class="num">76-200</td><td class="num">201-500</td></tr>
+<tr class="grp"><td colspan="5">Archaic</td></tr>
+<tr><td>crossbow</td><td class="num">2D+2</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-50</td></tr>
+<tr><td>longbow</td><td class="num">2D+2</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-100</td></tr>
+<tr><td>black-powder pistol</td><td class="num">2D+2</td><td class="num">3-4</td><td class="num">5-8</td><td class="num">9-12</td></tr>
+<tr><td>musket</td><td class="num">3D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-100</td></tr>
+<tr><td>rifle</td><td class="num">3D+1</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
+<tr><td>submachinegun</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-50</td><td class="num">51-100</td></tr>
+<tr><td>Wookiee bowcaster</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-50</td></tr>
+</tbody></table><p class="note">Range i meter. Under 3 m = point-blank.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Melee weapons</h3><table class="">
+<thead><tr><th>Weapon</th><th>Damage</th><th>Difficulty</th></tr></thead>
+<tbody>
+<tr><td>hands</td><td class="num">STR</td><td class="num">5</td></tr>
+<tr><td>club</td><td class="num">STR+1D</td><td class="num">5</td></tr>
+<tr><td>gaderffii</td><td class="num">STR+1D</td><td class="num">5</td></tr>
+<tr><td>spear</td><td class="num">STR+1D+1</td><td class="num">10</td></tr>
+<tr><td>vibroaxe</td><td class="num">STR+2D</td><td class="num">15</td></tr>
+<tr><td>vibroblade</td><td class="num">STR+1D+2</td><td class="num">15</td></tr>
+<tr><td>lightsaber</td><td class="num">5D *</td><td class="num">20</td></tr>
+</tbody></table><p class="note">* Characters med control-skill legger til skill code i skade.</p></div><div class="card "><h3>Armor</h3><table class="">
+<thead><tr><th>Type</th><th>Code</th></tr></thead>
+<tbody>
+<tr><td>Stormtrooper armor</td><td class="num">1D</td></tr>
+<tr><td>Protective helmet</td><td class="num">+1</td></tr>
+<tr><td>Protective vest</td><td class="num">+1</td></tr>
+<tr><td>Bounty Hunter armor</td><td class="num">1D</td></tr>
+</tbody></table><p class="note">Legges til STR for skade, trekkes fra DEX og alle DEX-skills.</p></div></div></div></section>
+<section class="slide" data-g="kamp" data-l="Grenades"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Grenades</h3><table class="">
+<thead><tr><th></th><th>Damage</th><th>Short</th><th>Medium</th><th>Long</th></tr></thead>
+<tbody>
+<tr><td>grenade</td><td class="num"></td><td class="num">3-7</td><td class="num">8-20</td><td class="num">21-40</td></tr>
+<tr><td>  hitting (diff.)</td><td class="num"></td><td class="num">3-4</td><td class="num">5-6</td><td class="num">7-10</td></tr>
+<tr><td>  damage</td><td class="num">5D *</td><td class="num">4D</td><td class="num">3D</td><td class="num">2D</td></tr>
+<tr><td>thermal detonator</td><td class="num"></td><td class="num">3-4</td><td class="num">5-7</td><td class="num">8-12</td></tr>
+<tr><td>  hitting (diff.)</td><td class="num"></td><td class="num">3-8</td><td class="num">9-12</td><td class="num">13-20</td></tr>
+<tr><td>  damage</td><td class="num">10D *</td><td class="num">8D</td><td class="num">5D</td><td class="num">2D</td></tr>
+</tbody></table><p class="note">* Damage ved point-blank.</p></div><div class="card "><h3>Grenade scatter</h3>
+<table class="scatter"><tbody>
+<tr><td>6 ↖</td><td>1 ↑</td><td>2 ↗</td></tr>
+<tr><td>5 ←</td><td class="tgt">MÅL</td><td>3 →</td></tr>
+<tr><td></td><td>4 ↓</td><td></td></tr>
+</tbody></table>
+<p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull avstand i meter etter kastlengde: Short 1D, Medium 2D, Long 3D.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card tall"><h3>Grenade modifiers (optional)</h3><table class="">
+<thead><tr><th></th><th>Mod</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Apertures</td></tr>
+<tr><td>Through door, not adjacent</td><td class="num">+2</td></tr>
+<tr><td>Through window/slit, not adjacent</td><td class="num">+5</td></tr>
+<tr class="grp"><td colspan="2">Terrain</td></tr>
+<tr><td>Target adjacent to wall</td><td class="num">-2</td></tr>
+<tr><td>Target in heavy cover</td><td class="num">+2</td></tr>
+<tr><td>No line of sight</td><td class="num">+5</td></tr>
+<tr class="grp"><td colspan="2">Gravity</td></tr>
+<tr><td>Unfamiliar with local</td><td class="num">+2</td></tr>
+<tr><td>Variable gravity field</td><td class="num">+5</td></tr>
+<tr><td>From rotating object</td><td class="num">+10</td></tr>
+<tr class="grp"><td colspan="2">Damage</td></tr>
+<tr><td>Other side of door/window</td><td class="num">-1D</td></tr>
+<tr><td>Other side of slit</td><td class="num">-2D</td></tr>
+<tr><td>Area enclosed</td><td class="num">+1D</td></tr>
+<tr><td>Area in vacuum</td><td class="num">-1D</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="kamp" data-l="Damage &amp; Falls"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card left"><h3>Damage summary</h3><table class="">
+<thead><tr><th></th><th>Personal</th><th>Ship</th></tr></thead>
+<tbody>
+<tr><td>DR &lt; SR</td><td class="num">stun</td><td class="num">lightly damaged (-1D shields / ionized)</td></tr>
+<tr><td>DR ≥ SR</td><td class="num">wound</td><td class="num">heavily damaged</td></tr>
+<tr><td>DR ≥ 2×SR</td><td class="num">incapacitate</td><td class="num">severely damaged</td></tr>
+<tr><td>DR ≥ 3×SR</td><td class="num">mortal wound</td><td class="num">destroyed</td></tr>
+</tbody></table><p class="note">DR = damage roll, SR = target's strength (ship: hull) roll.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card left"><h3>Stun damage</h3><table class="">
+<thead><tr><th>Damage roll</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>DR &lt; STR</td><td class="num">no effect</td></tr>
+<tr><td>DR &gt; STR</td><td class="num">-1D</td></tr>
+<tr><td>DR &gt; 2×STR</td><td class="num">-2D</td></tr>
+<tr><td>DR &gt; 3×STR</td><td class="num">unconscious</td></tr>
+</tbody></table><p class="note">DR = stun damage roll, STR = target's Strength roll.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card wide small"><h3>Falling &amp; collisions</h3><table class="">
+<tbody>
+<tr><td>Fall (m)</td><td class="num">3-6</td><td class="num">7-12</td><td class="num">13-18</td><td class="num">19-30</td><td class="num">31-50</td><td class="num">51+</td></tr>
+<tr><td>Collision (km/h)</td><td class="num">5-10</td><td class="num">11-20</td><td class="num">21-50</td><td class="num">51-100</td><td class="num">101-200</td><td class="num">201+</td></tr>
+<tr><td>Damage</td><td class="num">3D</td><td class="num">4D</td><td class="num">5D</td><td class="num">6D</td><td class="num">8D</td><td class="num">10D</td></tr>
+</tbody></table><p class="note">Rull også offerets Strength.</p></div></div></div></section>
+<section class="slide" data-g="helse" data-l="Health &amp; Force"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Healing</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Medpac (difficulty)</td></tr>
+<tr><td>Wounded</td><td class="num">10</td></tr>
+<tr><td>Incapacitated</td><td class="num">15</td></tr>
+<tr><td>Mortally Wounded</td><td class="num">20</td></tr>
+<tr class="grp"><td colspan="2">Rejuve tank</td></tr>
+<tr><td>Wounded</td><td class="num">2D hours</td></tr>
+<tr><td>Incapacitated</td><td class="num">2D days</td></tr>
+<tr><td>Mortally Wounded</td><td class="num">2D weeks</td></tr>
+</tbody></table></div><div class="card "><h3>Natural healing (Strength roll)</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Wounded</td></tr>
+<tr><td>2-6</td><td class="num">incapacitated</td></tr>
+<tr><td>7-11</td><td class="num">no change</td></tr>
+<tr><td>12+</td><td class="num">healed</td></tr>
+<tr class="grp"><td colspan="2">Incapacitated</td></tr>
+<tr><td>2-8</td><td class="num">dead</td></tr>
+<tr><td>9-13</td><td class="num">no change</td></tr>
+<tr><td>14+</td><td class="num">wounded</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Force: Proximity</h3><table class="">
+<tbody>
+<tr><td>Physical contact</td><td class="num">–</td></tr>
+<tr><td>Line of sight, not touching</td><td class="num">+2</td></tr>
+<tr><td>Not in sight, 1-100 m</td><td class="num">+5</td></tr>
+<tr><td>101 m - 10 km</td><td class="num">+7</td></tr>
+<tr><td>11 - 1000 km</td><td class="num">+10</td></tr>
+<tr><td>Same planet, &gt; 1000 km</td><td class="num">+15</td></tr>
+<tr><td>Same system, other planet</td><td class="num">+20 *</td></tr>
+<tr><td>Other star system</td><td class="num">+30 *</td></tr>
+</tbody></table><p class="note">* Gjelder kun Farseeing.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Force: Relationship</h3><table class="">
+<tbody>
+<tr><td>Close relatives</td><td class="num">–</td></tr>
+<tr><td>Close friends</td><td class="num">+2</td></tr>
+<tr><td>Friends</td><td class="num">+5</td></tr>
+<tr><td>Acquaintances</td><td class="num">+7</td></tr>
+<tr><td>Slight acquaintances</td><td class="num">+10</td></tr>
+<tr><td>Met once</td><td class="num">+12</td></tr>
+<tr><td>Know by reputation</td><td class="num">+15</td></tr>
+<tr><td>Complete strangers</td><td class="num">+20</td></tr>
+<tr><td>Strangers, different species</td><td class="num">+30</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="romfart" data-l="Astrogation"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card tall"><h3>Astrogation chart</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Duration (days)</td></tr>
+<tr><td>Major trade route</td><td class="num">3</td></tr>
+<tr><td>Commonly travelled</td><td class="num">7</td></tr>
+<tr><td>Lightly travelled</td><td class="num">14</td></tr>
+<tr><td>Infrequently travelled</td><td class="num">21</td></tr>
+<tr><td>Last travelled &gt; 3 yrs ago</td><td class="num">30</td></tr>
+<tr><td>Never travelled</td><td class="num">30+</td></tr>
+<tr class="grp"><td colspan="2">Modifiers</td></tr>
+<tr><td>Gas cloud</td><td class="num">+1-14 dager</td></tr>
+<tr><td>Star cluster / asteroid field</td><td class="num">+1-14 dager</td></tr>
+<tr><td>Hyperdrive ×½ / ×2</td><td class="num">time ×½ / ×2</td></tr>
+<tr class="grp"><td colspan="2">Difficulty</td></tr>
+<tr><td>Standard journey</td><td class="num">15</td></tr>
+<tr><td>No nav computer</td><td class="num">30</td></tr>
+<tr><td>Hasty entry</td><td class="num">× 2</td></tr>
+<tr><td>Light damage</td><td class="num">+5</td></tr>
+<tr><td>Heavy damage</td><td class="num">+10</td></tr>
+<tr><td>Each extra day taken</td><td class="num">-1</td></tr>
+<tr><td>Each day saved</td><td class="num">+1</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card left"><h3>Astrogation mishap (2D)</h3><table class="">
+<tbody>
+<tr><td>2-3</td><td class="num">Hyperdrive cut-out – damage sustained</td></tr>
+<tr><td>4</td><td class="num">Radiation fluctuations</td></tr>
+<tr><td>5-6</td><td class="num">Hyperdrive cut-out – no damage</td></tr>
+<tr><td>7</td><td class="num">Off course</td></tr>
+<tr><td>8</td><td class="num">Mynocks</td></tr>
+<tr><td>9-10</td><td class="num">Close call</td></tr>
+<tr><td>11-12</td><td class="num">Collision – heavy damage</td></tr>
+</tbody></table></div><div class="card left"><h3>Starship system damage (1D)</h3><table class="">
+<tbody>
+<tr><td>1</td><td class="num">Ion Drives – kan ikke bevege seg</td></tr>
+<tr><td>2</td><td class="num">Nav Computer – astrogation 30 (ikke 15)</td></tr>
+<tr><td>3</td><td class="num">Hyperdrives – ingen hyperspace</td></tr>
+<tr><td>4</td><td class="num">Weapon system – ett våpen (GM velger) ute</td></tr>
+<tr><td>5</td><td class="num">Shields – ingen shield-kast</td></tr>
+<tr><td>6</td><td class="num">Lateral Thrusters – maneuverability = 0</td></tr>
+</tbody></table><p class="note">Severely damaged ship som får heavy damage igjen: random system ute til reparert.</p></div><div class="card "><h3>Fuel consumption (1 Mark IV cell)</h3><table class="">
+<tbody>
+<tr><td>Entering hyperspace</td><td class="num">1 cell</td></tr>
+<tr><td>6 timer i hyperspace</td><td class="num">1 cell</td></tr>
+<tr><td>Måned realspace ops</td><td class="num">1 cell</td></tr>
+<tr><td>Time combat maneuvers</td><td class="num">1 cell</td></tr>
+<tr><td>Time atmospheric flight</td><td class="num">1 cell</td></tr>
+</tbody></table><p class="note">Stock light freighter har 50 celler.</p></div></div></div></section>
+<section class="slide" data-g="romfart" data-l="Distances"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card wide small"><h3>Astrogation gazetteer (days, standard journey)</h3><table class="">
+<thead><tr><th></th><th>Yavin</th><th>Tatooine</th><th>Endor</th><th>Dantooine</th><th>Dagobah</th><th>Corellia</th><th>Bespin</th></tr></thead>
+<tbody>
+<tr><td>Alderaan</td><td class="num">12</td><td class="num">7</td><td class="num">18</td><td class="num">13</td><td class="num">30</td><td class="num">6</td><td class="num">8</td></tr>
+<tr><td>Bespin</td><td class="num">22</td><td class="num">16</td><td class="num">32</td><td class="num">22</td><td class="num">27</td><td class="num">6</td><td class="num"></td></tr>
+<tr><td>Corellian*</td><td class="num">14</td><td class="num">4</td><td class="num">17</td><td class="num">12</td><td class="num">31</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Dagobah</td><td class="num">30</td><td class="num">28</td><td class="num">25</td><td class="num">32</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Dantooine</td><td class="num">10</td><td class="num">20</td><td class="num">21</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Endor</td><td class="num">31</td><td class="num">24</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Tatooine</td><td class="num">22</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+</tbody></table><p class="note">*Corellian system.</p></div><div class="card wide small"><h3>Minos Cluster – distance (hours at ×1)</h3><table class="">
+<thead><tr><th></th><th>Adarl.</th><th>Karid.</th><th>Mestra</th><th>Yelsa.</th><th>Pergi.</th><th>Gesar.</th><th>Travn.</th><th>Quock.</th><th>Eliad</th><th>Shesh.</th></tr></thead>
+<tbody>
+<tr><td>Adarlon</td><td class="num">X</td><td class="num">65</td><td class="num">40</td><td class="num">20</td><td class="num">55</td><td class="num">45</td><td class="num">15</td><td class="num">30</td><td class="num">75</td><td class="num">55</td></tr>
+<tr><td>Karideph</td><td class="num">65</td><td class="num">X</td><td class="num">80</td><td class="num">105</td><td class="num">20</td><td class="num">10</td><td class="num">60</td><td class="num">40</td><td class="num">70</td><td class="num">35</td></tr>
+<tr><td>Mestra</td><td class="num">40</td><td class="num">80</td><td class="num">X</td><td class="num">40</td><td class="num">25</td><td class="num">60</td><td class="num">40</td><td class="num">55</td><td class="num">15</td><td class="num">10</td></tr>
+<tr><td>Yelsain</td><td class="num">20</td><td class="num">105</td><td class="num">40</td><td class="num">X</td><td class="num">75</td><td class="num">90</td><td class="num">15</td><td class="num">55</td><td class="num">35</td><td class="num">65</td></tr>
+<tr><td>Pergitor</td><td class="num">55</td><td class="num">20</td><td class="num">25</td><td class="num">75</td><td class="num">X</td><td class="num">40</td><td class="num">60</td><td class="num">85</td><td class="num">30</td><td class="num">40</td></tr>
+<tr><td>Gesaril</td><td class="num">45</td><td class="num">10</td><td class="num">60</td><td class="num">90</td><td class="num">40</td><td class="num">X</td><td class="num">70</td><td class="num">40</td><td class="num">80</td><td class="num">25</td></tr>
+<tr><td>Travnin</td><td class="num">15</td><td class="num">60</td><td class="num">40</td><td class="num">15</td><td class="num">60</td><td class="num">70</td><td class="num">X</td><td class="num">15</td><td class="num">60</td><td class="num">10</td></tr>
+<tr><td>Quockra</td><td class="num">30</td><td class="num">40</td><td class="num">55</td><td class="num">55</td><td class="num">85</td><td class="num">40</td><td class="num">15</td><td class="num">X</td><td class="num">70</td><td class="num">35</td></tr>
+<tr><td>Eliad</td><td class="num">75</td><td class="num">70</td><td class="num">15</td><td class="num">35</td><td class="num">30</td><td class="num">80</td><td class="num">60</td><td class="num">70</td><td class="num">X</td><td class="num">45</td></tr>
+<tr><td>Shesharile</td><td class="num">55</td><td class="num">35</td><td class="num">10</td><td class="num">65</td><td class="num">40</td><td class="num">25</td><td class="num">10</td><td class="num">35</td><td class="num">45</td><td class="num">X</td></tr>
+</tbody></table><p class="note">Hours at hyperdrive ×1. Multiply the time by the multiplier: ×½ (Falcon) halves it, ×2 doubles it.</p></div></div></div></section>
+<section class="slide" data-g="handel" data-l="Bargain"><div class="cols"><div class="col" style="-webkit-flex:3 1 0px;flex:3 1 0px"><div class="card wide small bargain"><h3>Bargain table (buyer&#x27;s roll ↓ / seller&#x27;s roll →)</h3><table class="">
+<thead><tr><th>Buyer</th><th>1-4</th><th>5-8</th><th>9-12</th><th>13-16</th><th>17-20</th><th>21-24</th><th>25-28</th><th>29-32</th><th>33-36</th><th>37-40</th><th>41-44</th><th>45-49</th><th>50+</th></tr></thead>
+<tbody>
+<tr><td>1-4</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>5-8</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>9-12</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>13-16</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>17-20</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>21-24</td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>25-28</td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td><td class="num"></td></tr>
+<tr><td>29-32</td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td><td class="num">+10%</td></tr>
+<tr><td>33-36</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td><td class="num">+8%</td></tr>
+<tr><td>37-40</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td><td class="num">+6%</td></tr>
+<tr><td>41-44</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td><td class="num">+4%</td></tr>
+<tr><td>45-49</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td><td class="num">+2%</td></tr>
+<tr><td>50+</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">-10%</td><td class="num">-8%</td><td class="num">-6%</td><td class="num">-4%</td><td class="num">-2%</td><td class="num">Even</td></tr>
+</tbody></table><p class="note">Prosentjustering av grunnpris.</p></div></div><div class="col" style="-webkit-flex:2 1 0px;flex:2 1 0px"><div class="card left"><h3>Buying/selling difficulty &amp; price</h3><table class="">
+<thead><tr><th></th><th>Difficulty</th><th>Base price</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Supply (finding cargo)</td></tr>
+<tr><td>Very High</td><td class="num">Very Easy</td><td class="num">90%</td></tr>
+<tr><td>High</td><td class="num">Easy</td><td class="num">95%</td></tr>
+<tr><td>Moderate</td><td class="num">Moderate</td><td class="num">100%</td></tr>
+<tr><td>Low</td><td class="num">Difficult</td><td class="num">105%</td></tr>
+<tr><td>Very Low</td><td class="num">Very Difficult</td><td class="num">110%</td></tr>
+<tr class="grp"><td colspan="3">Demand (finding a buyer)</td></tr>
+<tr><td>Very High</td><td class="num">Very Easy</td><td class="num">110%</td></tr>
+<tr><td>High</td><td class="num">Easy</td><td class="num">105%</td></tr>
+<tr><td>Moderate</td><td class="num">Moderate</td><td class="num">100%</td></tr>
+<tr><td>Low</td><td class="num">Difficult</td><td class="num">95%</td></tr>
+<tr><td>Very Low</td><td class="num">Very Difficult</td><td class="num">90%</td></tr>
+</tbody></table></div><div class="card "><h3>Luxury goods</h3><table class="">
+<thead><tr><th>Good</th><th>Tons / m³</th><th>Credits / ton</th></tr></thead>
+<tbody>
+<tr><td>Gold</td><td class="num">20</td><td class="num">140,000</td></tr>
+<tr><td>Silver</td><td class="num">10</td><td class="num">20,000</td></tr>
+<tr><td>Spice</td><td class="num">.5</td><td class="num">2,700</td></tr>
+<tr><td>Ryll</td><td class="num">1</td><td class="num">35,000</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="handel" data-l="Supply &amp; Demand"><div class="cols"><div class="col" style="-webkit-flex:3 1 0px;flex:3 1 0px"><div class="card wide small"><h3>Supply &amp; demand (level / price per ton)</h3><table class="">
+<thead><tr><th></th><th>Stone</th><th>Feudal</th><th>Industr.</th><th>Atomic</th><th>Info.</th><th>Space</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="7">Low Tech</td></tr>
+<tr><td>Supply</td><td class="num">M/3300</td><td class="num">H/3135</td><td class="num">H/3135</td><td class="num">M/3300</td><td class="num">L/3465</td><td class="num">L/3465</td></tr>
+<tr><td>Demand</td><td class="num">H/3465</td><td class="num">VH/3630</td><td class="num">M/3300</td><td class="num">M/3300</td><td class="num">L/3135</td><td class="num">L/3135</td></tr>
+<tr class="grp"><td colspan="7">Mid Tech</td></tr>
+<tr><td>Supply</td><td class="num">–</td><td class="num">–</td><td class="num">M/5400</td><td class="num">H/5130</td><td class="num">H/5130</td><td class="num">M/5400</td></tr>
+<tr><td>Demand</td><td class="num">VL/4860</td><td class="num">L/5130</td><td class="num">H/5670</td><td class="num">M/5400</td><td class="num">M/5400</td><td class="num">L/5130</td></tr>
+<tr class="grp"><td colspan="7">High Tech</td></tr>
+<tr><td>Supply</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">M/6000</td><td class="num">H/5700</td></tr>
+<tr><td>Demand</td><td class="num">VL/5400</td><td class="num">VL/5400</td><td class="num">M/6000</td><td class="num">H/6300</td><td class="num">M/6000</td><td class="num">L/5700</td></tr>
+<tr class="grp"><td colspan="7">Metals</td></tr>
+<tr><td>Supply</td><td class="num">–</td><td class="num">–</td><td class="num">L/2520</td><td class="num">M/2400</td><td class="num">H/2280</td><td class="num">VH/2160</td></tr>
+<tr><td>Demand</td><td class="num">L/2280</td><td class="num">M/2400</td><td class="num">VH/2640</td><td class="num">H/2520</td><td class="num">H/2520</td><td class="num">M/2400</td></tr>
+<tr class="grp"><td colspan="7">Minerals</td></tr>
+<tr><td>Supply</td><td class="num">VL/1650</td><td class="num">L/1575</td><td class="num">L/1575</td><td class="num">M/1500</td><td class="num">M/1500</td><td class="num">M/1500</td></tr>
+<tr><td>Demand</td><td class="num">VL/1350</td><td class="num">L/1425</td><td class="num">VH/1650</td><td class="num">H/1575</td><td class="num">M/1500</td><td class="num">L/1425</td></tr>
+<tr class="grp"><td colspan="7">Luxuries</td></tr>
+<tr><td>Supply</td><td class="num">VL/110%</td><td class="num">L/105%</td><td class="num">L/105%</td><td class="num">M/100%</td><td class="num">H/95%</td><td class="num">VH/90%</td></tr>
+<tr><td>Demand</td><td class="num">M/100%</td><td class="num">M/100%</td><td class="num">M/100%</td><td class="num">M/100%</td><td class="num">M/100%</td><td class="num">M/100%</td></tr>
+<tr class="grp"><td colspan="7">Foodstuffs</td></tr>
+<tr><td>Supply</td><td class="num">L/1890</td><td class="num">M/1800</td><td class="num">H/1710</td><td class="num">M/1800</td><td class="num">L/1890</td><td class="num">M/1800</td></tr>
+<tr><td>Demand</td><td class="num">H/1890</td><td class="num">M/1800</td><td class="num">M/1800</td><td class="num">M/1800</td><td class="num">M/1800</td><td class="num">L/1710</td></tr>
+<tr class="grp"><td colspan="7">Medicine</td></tr>
+<tr><td>Supply</td><td class="num">VL/4620</td><td class="num">VL/4620</td><td class="num">L/4410</td><td class="num">M/4200</td><td class="num">H/3990</td><td class="num">H/3990</td></tr>
+<tr><td>Demand</td><td class="num">M/4200</td><td class="num">H/4410</td><td class="num">H/4410</td><td class="num">M/4200</td><td class="num">M/4200</td><td class="num">L/3990</td></tr>
+</tbody></table><p class="note">VL/L/M/H/VH = very low … very high. Tall = base credits per tonn for den tech-nivået.</p></div></div><div class="col" style="-webkit-flex:2 1 0px;flex:2 1 0px"><div class="card "><h3>Base cost &amp; weight</h3><table class="">
+<thead><tr><th>Item</th><th>Tons / m³</th><th>Credits / ton</th></tr></thead>
+<tbody>
+<tr><td>Low Tech</td><td class="num">2</td><td class="num">3300</td></tr>
+<tr><td>Mid Tech</td><td class="num">1</td><td class="num">5400</td></tr>
+<tr><td>High Tech</td><td class="num">.5</td><td class="num">6000</td></tr>
+<tr><td>Metals</td><td class="num">10</td><td class="num">2400</td></tr>
+<tr><td>Minerals</td><td class="num">5</td><td class="num">1500</td></tr>
+<tr><td>Foodstuffs</td><td class="num">.5</td><td class="num">1800</td></tr>
+<tr><td>Medicine</td><td class="num">.5</td><td class="num">4200</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="handel" data-l="Black Market"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Black market contact</h3><table class="">
+<tbody>
+<tr class="grp"><td colspan="2">Base difficulty</td></tr>
+<tr><td>Large population</td><td class="num">Very Easy</td></tr>
+<tr><td>Considerable</td><td class="num">Easy</td></tr>
+<tr><td>Normal</td><td class="num">Moderate</td></tr>
+<tr><td>Small</td><td class="num">Difficult</td></tr>
+<tr><td>Tiny</td><td class="num">Very Difficult</td></tr>
+<tr class="grp"><td colspan="2">Modifiers</td></tr>
+<tr><td>Light / no Imperial presence</td><td class="num">-2</td></tr>
+<tr><td>Heavy Imperial presence</td><td class="num">+2</td></tr>
+<tr><td>Loose/corrupt government</td><td class="num">-2</td></tr>
+<tr><td>Repressive government</td><td class="num">+2</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Black market prices</h3><table class="">
+<thead><tr><th>Status</th><th>Marketeer sells at</th><th>Marketeer buys at</th></tr></thead>
+<tbody>
+<tr><td>Legal</td><td class="num">x2</td><td class="num">x.5</td></tr>
+<tr><td>Fee</td><td class="num">x3</td><td class="num">x1.5</td></tr>
+<tr><td>Restricted</td><td class="num">x4</td><td class="num">x2</td></tr>
+<tr><td>Illegal</td><td class="num">x5</td><td class="num">x2.5</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="priser" data-l="Costs"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Cost – Weapons &amp; Armor</h3><table class="">
+<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<tbody>
+<tr><td>Hold-out Blaster</td><td class="num">300</td></tr>
+<tr><td>Sporting Blaster</td><td class="num">300</td></tr>
+<tr><td>Blaster Pistol</td><td class="num">500</td></tr>
+<tr><td>Heavy Blaster Pistol</td><td class="num">750</td></tr>
+<tr><td>Hunting Blaster</td><td class="num">500</td></tr>
+<tr><td>Blaster Rifle</td><td class="num">1000</td></tr>
+<tr><td>Blaster Carbine</td><td class="num">900</td></tr>
+<tr><td>Repeating Blaster</td><td class="num">2000</td></tr>
+<tr><td>Medium Repeat Blaster</td><td class="num">3000</td></tr>
+<tr><td>Heavy Repeat Blaster</td><td class="num">5000</td></tr>
+<tr><td>Vibroblade</td><td class="num">250</td></tr>
+<tr><td>Vibroaxe</td><td class="num">500</td></tr>
+<tr><td>Flak Vest</td><td class="num">300</td></tr>
+<tr><td>Protective Helmet</td><td class="num">300</td></tr>
+<tr><td>Bounty Hunter Armor</td><td class="num">2500</td></tr>
+<tr><td>Thermal Detonator</td><td class="num">2000</td></tr>
+<tr><td>Grenade</td><td class="num">200</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Cost – Droids &amp; Gear</h3><table class="">
+<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Droids</td></tr>
+<tr><td>R2 unit</td><td class="num">1000</td></tr>
+<tr><td>3PO unit</td><td class="num">2000</td></tr>
+<tr class="grp"><td colspan="2">Miscellaneous</td></tr>
+<tr><td>Comlink</td><td class="num">100</td></tr>
+<tr><td>Macrobinoculars</td><td class="num">100</td></tr>
+<tr><td>Pocket Computer</td><td class="num">100</td></tr>
+<tr><td>Rations, 1 uke</td><td class="num">200</td></tr>
+<tr><td>Portable Fusion Gen.</td><td class="num">500</td></tr>
+<tr><td>Autochef</td><td class="num">500</td></tr>
+<tr><td>Medpac</td><td class="num">100</td></tr>
+</tbody></table></div><div class="card "><h3>Vehicles</h3><table class="">
+<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<tbody>
+<tr><td>Stock Light Freighter</td><td class="num">100,000</td></tr>
+<tr><td>  used</td><td class="num">25,000</td></tr>
+<tr><td>Landspeeder</td><td class="num">10,000</td></tr>
+<tr><td>  used</td><td class="num">2,000</td></tr>
+<tr><td>Speeder Bike</td><td class="num">5,000</td></tr>
+<tr><td>  used</td><td class="num">1,000</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Passage</h3><table class="">
+<thead><tr><th></th><th>Credits</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Base price</td></tr>
+<tr><td>Luxury Liner</td><td class="num">1000</td></tr>
+<tr><td>“No Frills” Liner</td><td class="num">500</td></tr>
+<tr><td>Steerage</td><td class="num">100</td></tr>
+<tr><td>Chartered Ship</td><td class="num">10,000</td></tr>
+<tr class="grp"><td colspan="2">Route multipliers</td></tr>
+<tr><td>Heavily-travelled</td><td class="num">x1</td></tr>
+<tr><td>Common</td><td class="num">x2</td></tr>
+<tr><td>Rarely-travelled</td><td class="num">x3</td></tr>
+<tr><td>Uncommon</td><td class="num">x5</td></tr>
+<tr><td>“You want to go where?”</td><td class="num">chartered only</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="npc" data-l="Troopers"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>Stormtrooper <span>Standard</span></h3><table class="stat"><tbody><tr><th>DEX<b> 2D</b></th><td>Blaster 4D, brawling parry 4D, dodge 4D</td></tr><tr><th>KNO<b> 2D</b></th><td></td></tr><tr><th>MEC<b> 2D</b></th><td></td></tr><tr><th>PER<b> 2D</b></th><td></td></tr><tr><th>STR<b> 2D</b></th><td>Brawling 3D</td></tr><tr><th>TEC<b> 2D</b></th><td></td></tr><tr class="t"><th>Points</th><td>Character 0-5 · Move 10</td></tr><tr class="t"><th>Gear</th><td>Armor (+2D physical, +1D energy, −1D DEX and related skills), blaster rifle 5D, blaster pistol 4D</td></tr></tbody></table><p class="note">Fully loyal to the Empire: cannot be bribed, seduced or blackmailed, but can be tricked and commanded.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>Snowtrooper <span>Cold assault</span></h3><table class="stat"><tbody><tr><th>DEX<b> 2D</b></th><td>Blaster 5D, blaster artillery 4D, brawling parry 4D, dodge 3D</td></tr><tr><th>KNO<b> 2D</b></th><td>Survival: arctic 4D</td></tr><tr><th>MEC<b> 2D</b></th><td></td></tr><tr><th>PER<b> 2D</b></th><td>Search 3D+1</td></tr><tr><th>STR<b> 3D</b></th><td>Brawling 4D</td></tr><tr><th>TEC<b> 2D</b></th><td></td></tr><tr class="t"><th>Points</th><td>Character 0-3 · Move 10</td></tr><tr class="t"><th>Gear</th><td>Blaster pistol 4D, blaster rifle 5D, concussion grenades 5D/4D/3D/2D, armor (+1D STR, −1D DEX and related), terrain-grip boots (+1D climbing), ion flares, survival kit</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>Spacetrooper <span>Zero-G</span></h3><table class="stat"><tbody><tr><th>DEX<b> 3D</b></th><td>Blaster 4D, brawling parry 5D, dodge 4D, grenade 5D, missile weapons 5D</td></tr><tr><th>KNO<b> 2D+1</b></th><td>Survival 5D+1</td></tr><tr><th>MEC<b> 3D+2</b></th><td>Astrogation 4D+2, powersuit op.: spacetrooper armor 6D, repulsorlift op. 5D+2, space transports 5D+2, starship gunnery 4D (proton torpedo launcher 5D+2)</td></tr><tr><th>PER<b> 2D+2</b></th><td>Search 5D+2</td></tr><tr><th>STR<b> 2D</b></th><td>Brawling 3D, stamina 4D</td></tr><tr><th>TEC<b> 2D</b></th><td>Demolitions 3D+1, security 4D+1, powersuit repair 4D+1</td></tr><tr class="t"><th>Points</th><td>Character 0-3 · Move 11</td></tr><tr class="t"><th>Gear</th><td>Spacetrooper armor (own oxygen, magnetic couplers, micro-sublight propulsion, grenade launchers, laser cutters). Only effective in zero-g.</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>Stormtrooper Scout <span>Speeder bike</span></h3><table class="stat"><tbody><tr><th>DEX<b> 2D</b></th><td>Blaster 4D, brawling parry 4D, dodge 4D</td></tr><tr><th>KNO<b> 2D</b></th><td></td></tr><tr><th>MEC<b> 3D</b></th><td>Repulsorlift op.: speeder bike 3D+2</td></tr><tr><th>PER<b> 2D</b></th><td></td></tr><tr><th>STR<b> 2D</b></th><td>Brawling 3D</td></tr><tr><th>TEC<b> 2D</b></th><td></td></tr><tr class="t"><th>Points</th><td>Character 0-3 · Move 10</td></tr><tr class="t"><th>Gear</th><td>Hold-out blaster 3D+2, scout armor (+2 physical and energy), blaster pistol 4D, blaster rifle 5D, concussion grenades 5D/4D/3D/2D, survival gear, macrobinocular helmet</td></tr></tbody></table></div></div></div></section>
+<section class="slide" data-g="npc" data-l="Droids"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>R2 Astromech Droid <span>R2-D2 · Industrial Automaton</span></h3><table class="stat"><tbody><tr><th>DEX<b> 2D</b></th><td>Dodge 3D, electroshock prod 4D</td></tr><tr><th>KNO<b> 2D</b></th><td>Planetary systems 8D, survival 6D, value 6D</td></tr><tr><th>MEC<b> 4D</b></th><td>Astrogation 10D, communications 5D+1, sensors 7D, starfighter piloting 6D, starship gunnery 4D, starship shields 4D</td></tr><tr><th>PER<b> 3D</b></th><td>Gambling 6D, sneak 4D</td></tr><tr><th>STR<b> 3D</b></th><td>Lifting 4D</td></tr><tr><th>TEC<b> 4D</b></th><td>Computer prog./repair 8D, droid prog. 5D, droid repair 5D, machinery repair 5D+2, repulsorlift repair 5D, security 6D, starfighter repair 6D, space transports repair 5D</td></tr><tr class="t"><th>Points</th><td>Force 1 · Character 13 · Move 5 · 0.96 m · 1,250 cr</td></tr><tr class="t"><th>Gear</th><td>3 legs, heavy grasper arm (+1D lifting), fine work arm, extendable video sensor, arc welder 3D, circular saw 4D, holoprojector, fire extinguisher, acoustic signaller, long-range sensor array (+3D search to 100 m), broadband antenna, computer link-up jack, compressed air launcher</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>3PO Protocol Droid <span>C-3PO · Cybot Galactica</span></h3><table class="stat"><tbody><tr><th>DEX<b> 2D</b></th><td>Dodge 4D</td></tr><tr><th>KNO<b> 5D+2</b></th><td>Alien species 7D, bureaucracy 8D, cultures 8D, languages 12D, planetary systems 6D, survival 5D+2, value 5D+2</td></tr><tr><th>MEC<b> 3D</b></th><td>Repulsorlift op. 4D</td></tr><tr><th>PER<b> 3D+1</b></th><td>Bargain 6D, con 5D</td></tr><tr><th>STR<b> 2D</b></th><td></td></tr><tr><th>TEC<b> 3D</b></th><td></td></tr><tr class="t"><th>Points</th><td>Force 1 · Character 8 · Move 8 · 1.67 m · 1,700 cr</td></tr><tr class="t"><th>Gear</th><td>Humanoid body, human-range sensors, broadband antenna, AA-1 Verbo-brain, TranLang III module (6+ million forms of communication), vocabulator</td></tr></tbody></table></div><div class="card hero "><h3>2-1B Medical Droid <span>Industrial Automaton</span></h3><table class="stat"><tbody><tr><th>DEX<b> 1D</b></th><td></td></tr><tr><th>KNO<b> 2D</b></th><td>Alien species 5D</td></tr><tr><th>MEC<b> 2D</b></th><td>(A) Bacta tank operation 5D</td></tr><tr><th>PER<b> 3D</b></th><td>(A) Injury/ailment diagnostics 6D</td></tr><tr><th>STR<b> 1D</b></th><td></td></tr><tr><th>TEC<b> 3D</b></th><td>First aid 6D, (A) medicine 9D</td></tr><tr class="t"><th>Points</th><td>Move 4 · 1.5 m · 4,300 cr</td></tr><tr class="t"><th>Gear</th><td>Computer interface tether, 5 m (+2D medical skills), diagnostic computer, surgical attachments, hypodermic injectors (4D stun), medicine dispensers</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>Probe Droid <span>Arakyd Viper</span></h3><table class="stat"><tbody><tr><th>DEX<b> 3D</b></th><td>Blaster 4D</td></tr><tr><th>KNO<b> 2D+2</b></th><td>Planetary systems 4D</td></tr><tr><th>MEC<b> 3D</b></th><td>Sensors 6D</td></tr><tr><th>PER<b> 3D</b></th><td>Search 4D (tracking 7D+1)</td></tr><tr><th>STR<b> 4D</b></th><td></td></tr><tr><th>TEC<b> 2D+1</b></th><td></td></tr><tr class="t"><th>Points</th><td>Move 14 · 1.6 m · 14,500 cr</td></tr><tr class="t"><th>Gear</th><td>Long-range sensor (+1D search 200 m-5 km), movement sensor (+2D to 100 m), atmosphere sensor, blaster cannon 4D+2, self-destruct, repulsor generator, retractable manipulator arms</td></tr></tbody></table></div><div class="card hero "><h3>Assassin Droid <span>Eliminator 434</span></h3><table class="stat"><tbody><tr><th>DEX<b> 2D</b></th><td>Blaster 5D, missile weapons 5D</td></tr><tr><th>KNO<b> 1D</b></th><td></td></tr><tr><th>MEC<b> 1D</b></th><td></td></tr><tr><th>PER<b> 2D</b></th><td>Search 5D</td></tr><tr><th>STR<b> 5D</b></th><td></td></tr><tr><th>TEC<b> 1D</b></th><td></td></tr><tr class="t"><th>Points</th><td>Move 11 · 1.8 m · not for sale</td></tr><tr class="t"><th>Gear</th><td>Blaster cannon 6D (0-50 / 150 / 300), concussion missile launcher 7D (0-50 / 100 / 200, 20 missiles), broadband antenna</td></tr></tbody></table></div></div></div></section>
+<section class="slide" data-g="npc" data-l="Other NPCs"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>Standard Human <span>Bystander (Core Rulebook p. 85)</span></h3><table class="stat"><tbody><tr><th>ALL<b> 2D</b></th><td>All attributes and skills at 2D</td></tr><tr class="t"><th>Points</th><td>Character 0-2 · Move 10</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>Standard Specialist <span>Professional (Core Rulebook p. 85)</span></h3><table class="stat"><tbody><tr><th>ALL<b> 2D</b></th><td>All attributes 2D</td></tr><tr><th>SKL<b> 4D</b></th><td>Three skills at 4D (the specialty plus e.g. Bargain)</td></tr><tr class="t"><th>Idea</th><td>Bounty hunter: template + 7D. Try Blaster, Dodge, Hide/Sneak, Search, Streetwise.</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card hero "><h3>Imperial Officer <span>Suggestion, not from the books</span></h3><table class="stat"><tbody><tr><th>ALL<b> 2D</b></th><td>All attributes 2D</td></tr><tr><th>SKL<b> 4D</b></th><td>Command 4D, blaster 4D, bureaucracy 4D</td></tr><tr class="t"><th>Gear</th><td>Blaster pistol 4D, comlink</td></tr></tbody></table><p class="note"><span style='color:#ffcf99'>Built on the Standard Specialist rule. Adjust freely.</span></p></div></div></div></section>
+<section class="slide" data-g="skip" data-l="Ships"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card ship"><h3>TIE Fighter <span>TIE/In · Empire</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>5D</td><td>2D</td><td>2D</td><td>–</td></tr><tr><th>Crew</th><td colspan="3">1 · cons. 1 dag · ingen hyperdrive</td></tr><tr><th class="w">2 laser cannons (fire as one)</th><td colspan="3">FC 2D · Dmg 5D</td></tr></tbody></table></div><div class="card ship"><h3>X-Wing <span>T-65 · Rebels</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>4D</td><td>3D</td><td>4D</td><td>1D</td></tr><tr><th>Crew</th><td colspan="3">1 (+R2) · cons. 1 uke · hyperdrive ×1, ingen nav</td></tr><tr><th class="w">4 laser cannons (as one)</th><td colspan="3">FC 3D · Dmg 6D</td></tr><tr><th class="w">Proton torpedoes</th><td colspan="3">FC 2D · Dmg 9D</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card ship"><h3>Y-Wing <span>Rebels</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>3D+2</td><td>2D</td><td>4D+1</td><td>1D</td></tr><tr><th>Crew</th><td colspan="3">2 (+R2) · cons. 1 uke · hyperdrive ×1, ingen nav</td></tr><tr><th class="w">Double laser cannon</th><td colspan="3">FC 2D · Dmg 5D</td></tr><tr><th class="w">Double ion cannon (pivot)</th><td colspan="3">FC 1D · Dmg 3D</td></tr><tr><th class="w">Proton torpedoes</th><td colspan="3">FC 2D · Dmg 9D</td></tr></tbody></table></div><div class="card ship"><h3>Millennium Falcon <span>Modifisert light freighter</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>4D</td><td>1D</td><td>6D</td><td>3D</td></tr><tr><th>Crew</th><td colspan="3">2 · pass. 6 · cargo 100 t · cons. 2 mnd</td></tr><tr><th>Hyperdrive</th><td colspan="3">×½ · nav computer · backup</td></tr><tr><th class="w">2 quad laser cannons</th><td colspan="3">FC 3D · Dmg 6D</td></tr><tr><th class="w">Concussion missiles</th><td colspan="3">FC 3D · Dmg 10D</td></tr></tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card ship"><h3>Stock Light Freighter <span>Standard handelsskip</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>2D</td><td>0</td><td>4D</td><td>–</td></tr><tr><th>Crew</th><td colspan="3">2 · pass. 6 · cargo 100 t · cons. 2 mnd</td></tr><tr><th>Hyperdrive</th><td colspan="3">×2 · nav computer · backup</td></tr><tr><th class="w">Laser cannon</th><td colspan="3">FC 2D · Dmg 4D</td></tr></tbody></table></div><div class="card ship"><h3>Imperial Customs Frigate <span>Toll / patrulje</span></h3><table class="stat sh"><tbody><tr class="lbl"><td>Speed</td><td>Maneuver</td><td>Hull</td><td>Shields</td></tr><tr class="val"><td>4D</td><td>1D</td><td>5D</td><td>3D</td></tr><tr><th>Crew</th><td colspan="3">16 · brig 6 · cargo 200 t · cons. 6 mnd</td></tr><tr><th>Hyperdrive</th><td colspan="3">×1 · nav computer · backup</td></tr><tr><th class="w">4 laser cannons</th><td colspan="3">FC 2D · Dmg 5D</td></tr><tr><th class="w">Proton torpedoes</th><td colspan="3">FC 2D · Dmg 9D</td></tr></tbody></table></div></div></div></section></div></div><div class="dots"></div></section>
+<section class="scr"><div class="side"><a href="#" class="go" data-go="1">&#9652; Tables</a><a href="#" data-i="0">Luke Skywalker</a><a href="#" data-i="1">Leia Organa</a><a href="#" data-i="2">Han Solo</a><a href="#" data-i="3">Chewbacca</a><a href="#" data-i="4">Lando Calrissian</a><a href="#" data-i="5">Mon Mothma</a><a href="#" data-i="6">Obi-Wan Kenobi</a><a href="#" data-i="7">Yoda</a><a href="#" data-i="8">Darth Vader</a><a href="#" data-i="9">Boba Fett</a><a href="#" data-i="10">Standard Human</a><a href="#" data-i="11">Standard Specialist</a><a href="#" data-i="12">Imperial Officer</a></div><div class="main"><div class="track"><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Brash Pilot · Yavin</b></div><div class="sl">Character Name <b>Luke Skywalker</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>3D</b></div><div class="sk "><span>Blaster</span><i></i><b>6D</b></div><div class="sk "><span>Brawling parry</span><i></i><b>4D</b></div><div class="sk "><span>Dodge</span><i></i><b>6D</b></div><div class="sk "><span>Lightsaber</span><i></i><b>4D+1</b></div><div class="sk "><span>Melee combat</span><i></i><b>4D</b></div><div class="sk "><span>Melee parry</span><i></i><b>5D</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>2D</b></div><div class="sk "><span>Alien species</span><i></i><b>3D</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>2D+2</b></div><div class="sk "><span>Streetwise</span><i></i><b>2D+1</b></div><div class="sk "><span>Survival</span><i></i><b>6D</b></div><div class="sk "><span>Value</span><i></i><b>4D</b></div></div><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>4D</b></div><div class="sk "><span>Astrogation</span><i></i><b>5D</b></div><div class="sk "><span>Beast riding</span><i></i><b>4D+2</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>8D</b></div><div class="sk sub"><span>Airspeeder</span><i></i><b>8D</b></div><div class="sk "><span>Starfighter piloting</span><i></i><b>7D</b></div><div class="sk "><span>Starship gunnery</span><i></i><b>6D</b></div><div class="sk "><span>Starship shields</span><i></i><b>5D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Perception</span><i></i><b>2D+1</b></div><div class="sk "><span>Bargain</span><i></i><b>3D</b></div><div class="sk "><span>Command</span><i></i><b>5D</b></div><div class="sk "><span>Hide</span><i></i><b>3D</b></div><div class="sk "><span>Search</span><i></i><b>3D</b></div><div class="sk "><span>Sneak</span><i></i><b>3D</b></div></div><div class="ab"><div class="ah"><span>Strength</span><i></i><b>3D</b></div><div class="sk "><span>Brawling</span><i></i><b>5D+1</b></div><div class="sk "><span>Climbing/jumping</span><i></i><b>6D</b></div><div class="sk "><span>Lifting</span><i></i><b>4D</b></div><div class="sk "><span>Stamina</span><i></i><b>6D</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>3D</b></div><div class="sk "><span>Computer prog./repair</span><i></i><b>5D</b></div><div class="sk "><span>Droid prog.</span><i></i><b>4D</b></div><div class="sk "><span>Droid repair</span><i></i><b>6D</b></div><div class="sk "><span>First aid</span><i></i><b>3D+2</b></div><div class="sk "><span>Repulsorlift repair</span><i></i><b>7D</b></div><div class="sk "><span>Starfighter repair</span><i></i><b>5D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Force</span><i></i></div><div class="tx">Force-sensitive · Control 3D, Sense 2D · accelerate healing, concentration</div></div><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Lightsaber 5D, blaster pistol 4D, macrobinoculars (+3D search 100 m+), comlink</div></div></div></div><div class="cr"><div class="ci"><div>6</div><span>Force Points</span></div><div class="ci"><div>15</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Young Senatorial · Yavin</b></div><div class="sl">Character Name <b>Leia Organa</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>3D</b></div><div class="sk "><span>Blaster</span><i></i><b>5D</b></div><div class="sk "><span>Brawling parry</span><i></i><b>4D</b></div><div class="sk "><span>Dodge</span><i></i><b>6D</b></div><div class="sk "><span>Grenade</span><i></i><b>4D</b></div><div class="sk "><span>Melee combat</span><i></i><b>5D</b></div><div class="sk "><span>Melee parry</span><i></i><b>4D</b></div><div class="sk "><span>Vehicle blasters</span><i></i><b>4D</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>4D</b></div><div class="sk "><span>Alien species</span><i></i><b>7D</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>8D</b></div><div class="sk "><span>Cultures</span><i></i><b>8D</b></div><div class="sk "><span>Languages</span><i></i><b>5D</b></div><div class="sk "><span>Planetary systems</span><i></i><b>5D</b></div><div class="sk "><span>Survival</span><i></i><b>5D</b></div><div class="sk "><span>Value</span><i></i><b>5D</b></div><div class="sk "><span>Willpower</span><i></i><b>6D+1</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>2D+2</b></div><div class="sk "><span>Astrogation</span><i></i><b>3D+2</b></div><div class="sk "><span>Beast riding</span><i></i><b>3D+2</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>4D+2</b></div><div class="sk "><span>Starfighter piloting</span><i></i><b>5D</b></div><div class="sk "><span>Starship gunnery</span><i></i><b>4D</b></div><div class="sk "><span>Starship shields</span><i></i><b>5D</b></div></div><div class="ab"><div class="ah"><span>Perception</span><i></i><b>3D+1</b></div><div class="sk "><span>Bargain</span><i></i><b>8D</b></div><div class="sk "><span>Command</span><i></i><b>8D</b></div><div class="sk "><span>Con</span><i></i><b>5D+1</b></div><div class="sk "><span>Gambling</span><i></i><b>4D</b></div><div class="sk "><span>Hide</span><i></i><b>4D</b></div><div class="sk "><span>Persuasion</span><i></i><b>5D</b></div><div class="sk sub"><span>Debate</span><i></i><b>7D+2</b></div><div class="sk "><span>Search</span><i></i><b>4D</b></div><div class="sk "><span>Sneak</span><i></i><b>5D+1</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Strength</span><i></i><b>3D</b></div><div class="sk "><span>Brawling</span><i></i><b>4D</b></div><div class="sk "><span>Climbing/jumping</span><i></i><b>4D</b></div><div class="sk "><span>Stamina</span><i></i><b>6D</b></div><div class="sk "><span>Swimming</span><i></i><b>5D</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>2D</b></div><div class="sk "><span>Computer prog./repair</span><i></i><b>3D</b></div><div class="sk "><span>Droid prog.</span><i></i><b>4D</b></div><div class="sk "><span>Droid repair</span><i></i><b>4D</b></div><div class="sk "><span>First aid</span><i></i><b>4D</b></div><div class="sk "><span>Security</span><i></i><b>3D</b></div></div></div></div><div class="sx"><div class="ab"><div class="ah"><span>Force</span><i></i></div><div class="tx">Force-sensitive</div></div><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Hold-out blaster 3D, comlink, Death Star technical readouts</div></div></div><div class="cr"><div class="ci"><div>4</div><span>Force Points</span></div><div class="ci"><div>13</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Smuggler · Yavin</b></div><div class="sl">Character Name <b>Han Solo</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>3D+1</b></div><div class="sk "><span>Blaster</span><i></i><b>6D+2</b></div><div class="sk sub"><span>Heavy blaster pistol</span><i></i><b>9D+1</b></div><div class="sk sub"><span>Blaster rifle</span><i></i><b>5D+1</b></div><div class="sk sub"><span>Blaster artillery</span><i></i><b>6D+1</b></div><div class="sk "><span>Brawling parry</span><i></i><b>6D</b></div><div class="sk "><span>Dodge</span><i></i><b>8D</b></div><div class="sk "><span>Grenade</span><i></i><b>5D+1</b></div><div class="sk "><span>Melee combat</span><i></i><b>6D+1</b></div><div class="sk "><span>Melee parry</span><i></i><b>5D</b></div><div class="sk "><span>Missile weapons</span><i></i><b>4D</b></div><div class="sk "><span>Pick pocket</span><i></i><b>4D+1</b></div><div class="sk "><span>Running</span><i></i><b>3D+2</b></div><div class="sk "><span>Vehicle blasters</span><i></i><b>6D+1</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>2D</b></div><div class="sk "><span>Alien species</span><i></i><b>6D</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>5D</b></div><div class="sk "><span>Business</span><i></i><b>4D</b></div><div class="sk sub"><span>Smugglers</span><i></i><b>5D</b></div><div class="sk "><span>Cultures</span><i></i><b>4D</b></div><div class="sk "><span>Intimidation</span><i></i><b>5D+1</b></div><div class="sk "><span>Languages</span><i></i><b>5D</b></div><div class="sk "><span>Law enforcement</span><i></i><b>5D</b></div><div class="sk "><span>Planetary systems</span><i></i><b>7D</b></div><div class="sk "><span>Streetwise</span><i></i><b>7D</b></div><div class="sk sub"><span>Jabba&#x27;s org.</span><i></i><b>8D+2</b></div><div class="sk "><span>Survival</span><i></i><b>6D</b></div><div class="sk "><span>Value</span><i></i><b>5D</b></div><div class="sk "><span>Willpower</span><i></i><b>3D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>3D+2</b></div><div class="sk "><span>Astrogation</span><i></i><b>8D</b></div><div class="sk "><span>Beast riding</span><i></i><b>5D+2</b></div><div class="sk "><span>Capital ship gunnery</span><i></i><b>5D+1</b></div><div class="sk "><span>Capital ship piloting</span><i></i><b>7D</b></div><div class="sk "><span>Capital ship shields</span><i></i><b>4D+1</b></div><div class="sk "><span>Communications</span><i></i><b>4D</b></div><div class="sk "><span>Ground vehicle op.</span><i></i><b>4D+2</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>7D</b></div><div class="sk "><span>Sensors</span><i></i><b>4D+2</b></div><div class="sk "><span>Space transports</span><i></i><b>6D+2</b></div><div class="sk sub"><span>YT-1300</span><i></i><b>10D</b></div><div class="sk "><span>Starfighter piloting</span><i></i><b>5D+1</b></div><div class="sk "><span>Starship gunnery</span><i></i><b>9D</b></div><div class="sk "><span>Starship shields</span><i></i><b>6D+2</b></div><div class="sk "><span>Swoop op.</span><i></i><b>6D+2</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Perception</span><i></i><b>3D</b></div><div class="sk "><span>Bargain</span><i></i><b>8D</b></div><div class="sk "><span>Command</span><i></i><b>6D</b></div><div class="sk "><span>Con</span><i></i><b>8D</b></div><div class="sk "><span>Forgery</span><i></i><b>5D</b></div><div class="sk sub"><span>Ship IDs</span><i></i><b>7D</b></div><div class="sk "><span>Gambling</span><i></i><b>6D</b></div><div class="sk "><span>Hide</span><i></i><b>7D+1</b></div><div class="sk "><span>Persuasion</span><i></i><b>5D</b></div><div class="sk "><span>Search</span><i></i><b>5D+2</b></div><div class="sk "><span>Sneak</span><i></i><b>4D+1</b></div></div><div class="ab"><div class="ah"><span>Strength</span><i></i><b>3D</b></div><div class="sk "><span>Brawling</span><i></i><b>7D</b></div><div class="sk "><span>Climbing/jumping</span><i></i><b>6D</b></div><div class="sk "><span>Lifting</span><i></i><b>5D+1</b></div><div class="sk "><span>Stamina</span><i></i><b>7D</b></div><div class="sk "><span>Swimming</span><i></i><b>4D+2</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>2D+2</b></div><div class="sk "><span>Blaster repair</span><i></i><b>4D</b></div><div class="sk "><span>Computer prog./repair</span><i></i><b>7D</b></div><div class="sk "><span>Demolition</span><i></i><b>4D+2</b></div><div class="sk "><span>Droid prog.</span><i></i><b>5D</b></div><div class="sk "><span>Droid repair</span><i></i><b>5D</b></div><div class="sk "><span>Ground vehicle repair</span><i></i><b>3D</b></div><div class="sk "><span>Repulsorlift repair</span><i></i><b>7D</b></div><div class="sk "><span>Security</span><i></i><b>7D</b></div><div class="sk "><span>Space transports repair</span><i></i><b>5D</b></div><div class="sk sub"><span>YT-1300</span><i></i><b>9D</b></div><div class="sk "><span>Starship weapons repair</span><i></i><b>4D</b></div></div></div></div><div class="sx"><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Heavy blaster pistol 5D, comlink</div></div></div><div class="cr"><div class="ci"><div>2</div><span>Force Points</span></div><div class="ci"><div>22</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Wookiee · Yavin</b></div><div class="sl">Character Name <b>Chewbacca</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>2D+2</b></div><div class="sk "><span>Blaster</span><i></i><b>5D+2</b></div><div class="sk "><span>Bowcaster</span><i></i><b>9D</b></div><div class="sk "><span>Brawling parry</span><i></i><b>7D</b></div><div class="sk "><span>Dodge</span><i></i><b>6D</b></div><div class="sk "><span>Grenade</span><i></i><b>5D</b></div><div class="sk "><span>Melee combat</span><i></i><b>8D</b></div><div class="sk "><span>Melee parry</span><i></i><b>8D</b></div><div class="sk "><span>Vehicle blasters</span><i></i><b>6D+1</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>2D</b></div><div class="sk "><span>Alien species</span><i></i><b>6D+2</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>4D</b></div><div class="sk "><span>Business</span><i></i><b>4D</b></div><div class="sk "><span>Cultures</span><i></i><b>3D+1</b></div><div class="sk "><span>Intimidation</span><i></i><b>8D+2</b></div><div class="sk "><span>Languages</span><i></i><b>5D+2</b></div><div class="sk "><span>Planetary systems</span><i></i><b>7D</b></div><div class="sk "><span>Streetwise</span><i></i><b>6D+1</b></div><div class="sk "><span>Survival</span><i></i><b>7D</b></div><div class="sk "><span>Value</span><i></i><b>7D+1</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>3D</b></div><div class="sk "><span>Astrogation</span><i></i><b>8D</b></div><div class="sk "><span>Beast riding</span><i></i><b>4D</b></div><div class="sk "><span>Communications</span><i></i><b>3D+1</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>7D</b></div><div class="sk "><span>Sensors</span><i></i><b>5D</b></div><div class="sk "><span>Space transports</span><i></i><b>6D+1</b></div><div class="sk sub"><span>YT-1300</span><i></i><b>8D</b></div><div class="sk "><span>Starship gunnery</span><i></i><b>7D</b></div><div class="sk "><span>Starship shields</span><i></i><b>6D</b></div></div><div class="ab"><div class="ah"><span>Perception</span><i></i><b>2D</b></div><div class="sk "><span>Bargain</span><i></i><b>5D</b></div><div class="sk "><span>Command</span><i></i><b>4D+2</b></div><div class="sk "><span>Gambling</span><i></i><b>4D+1</b></div><div class="sk "><span>Hide</span><i></i><b>3D</b></div><div class="sk "><span>Search</span><i></i><b>3D</b></div><div class="sk "><span>Sneak</span><i></i><b>3D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Strength</span><i></i><b>5D</b></div><div class="sk "><span>Brawling</span><i></i><b>10D</b></div><div class="sk "><span>Climbing/jumping</span><i></i><b>7D</b></div><div class="sk "><span>Lifting</span><i></i><b>9D</b></div><div class="sk "><span>Stamina</span><i></i><b>10D</b></div><div class="sk "><span>Swimming</span><i></i><b>7D</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>3D+1</b></div><div class="sk "><span>Blaster repair</span><i></i><b>5D+1</b></div><div class="sk "><span>Bowcaster repair</span><i></i><b>5D+2</b></div><div class="sk "><span>Computer prog./repair</span><i></i><b>8D</b></div><div class="sk "><span>Demolition</span><i></i><b>5D+2</b></div><div class="sk "><span>Droid prog.</span><i></i><b>7D</b></div><div class="sk "><span>Droid repair</span><i></i><b>6D</b></div><div class="sk "><span>First aid</span><i></i><b>5D</b></div><div class="sk "><span>Repulsorlift repair</span><i></i><b>6D</b></div><div class="sk "><span>Security</span><i></i><b>6D+1</b></div><div class="sk "><span>Space transports repair</span><i></i><b>6D+2</b></div><div class="sk sub"><span>YT-1300</span><i></i><b>10D+2</b></div></div></div></div><div class="sx"><div class="ab"><div class="ah"><span>Special</span><i></i></div><div class="tx">Berserker rage (+2D STR when brawling) · climbing claws +2D climbing</div></div><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Bowcaster 4D, ammo bandolier, droid and starship tool kits</div></div></div><div class="cr"><div class="ci"><div>1</div><span>Force Points</span></div><div class="ci"><div>16</div><span>Character Points</span></div><div class="ci"><div>13</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Gambler</b></div><div class="sl">Character Name <b>Lando Calrissian</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>3D+2</b></div><div class="sk "><span>Blaster</span><i></i><b>6D+2</b></div><div class="sk sub"><span>Hold-out blaster</span><i></i><b>7D</b></div><div class="sk "><span>Brawling parry</span><i></i><b>5D+1</b></div><div class="sk "><span>Dodge</span><i></i><b>6D</b></div><div class="sk "><span>Grenade</span><i></i><b>4D+2</b></div><div class="sk "><span>Melee combat</span><i></i><b>4D+2</b></div><div class="sk "><span>Melee parry</span><i></i><b>5D+1</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>3D</b></div><div class="sk "><span>Alien species</span><i></i><b>5D</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>7D</b></div><div class="sk "><span>Business</span><i></i><b>7D</b></div><div class="sk sub"><span>Mining</span><i></i><b>8D</b></div><div class="sk sub"><span>Administration</span><i></i><b>5D+1</b></div><div class="sk "><span>Cultures</span><i></i><b>6D+2</b></div><div class="sk "><span>Languages</span><i></i><b>4D+2</b></div><div class="sk "><span>Planetary systems</span><i></i><b>5D</b></div><div class="sk "><span>Streetwise</span><i></i><b>7D+1</b></div><div class="sk "><span>Survival</span><i></i><b>5D</b></div><div class="sk "><span>Value</span><i></i><b>5D+1</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>2D+1</b></div><div class="sk "><span>Archaic starship piloting</span><i></i><b>3D+1</b></div><div class="sk "><span>Astrogation</span><i></i><b>6D+2</b></div><div class="sk "><span>Communications</span><i></i><b>4D</b></div><div class="sk "><span>Ground vehicle op.</span><i></i><b>3D+1</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>4D</b></div><div class="sk sub"><span>Cloud car</span><i></i><b>5D+1</b></div><div class="sk "><span>Sensors</span><i></i><b>4D+2</b></div><div class="sk "><span>Space transports</span><i></i><b>8D</b></div><div class="sk "><span>Starfighter piloting</span><i></i><b>8D</b></div><div class="sk "><span>Starship gunnery</span><i></i><b>7D</b></div><div class="sk "><span>Starship shields</span><i></i><b>7D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Perception</span><i></i><b>4D</b></div><div class="sk "><span>Bargain</span><i></i><b>8D</b></div><div class="sk sub"><span>Tibanna gas</span><i></i><b>10D+1</b></div><div class="sk "><span>Forgery</span><i></i><b>6D+1</b></div><div class="sk "><span>Gambling</span><i></i><b>9D+2</b></div><div class="sk "><span>Hide</span><i></i><b>6D</b></div><div class="sk "><span>Persuasion</span><i></i><b>6D+1</b></div><div class="sk "><span>Sneak</span><i></i><b>6D</b></div></div><div class="ab"><div class="ah"><span>Strength</span><i></i><b>2D+2</b></div><div class="sk "><span>Brawling</span><i></i><b>5D+1</b></div><div class="sk "><span>Climbing/jumping</span><i></i><b>5D</b></div><div class="sk "><span>Lifting</span><i></i><b>4D+2</b></div><div class="sk "><span>Stamina</span><i></i><b>5D</b></div><div class="sk "><span>Swimming</span><i></i><b>4D</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>2D+2</b></div><div class="sk "><span>Computer prog./repair</span><i></i><b>4D</b></div><div class="sk "><span>Droid prog.</span><i></i><b>3D</b></div><div class="sk "><span>Repulsorlift repair</span><i></i><b>4D</b></div><div class="sk "><span>Security</span><i></i><b>6D+1</b></div><div class="sk "><span>Space transports repair</span><i></i><b>6D+2</b></div></div></div></div><div class="sx"><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Hold-out blaster 4D, comlink, sabacc deck</div></div></div><div class="cr"><div class="ci"><div>1</div><span>Force Points</span></div><div class="ci"><div>8</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Senator · Rebel leader</b></div><div class="sl">Character Name <b>Mon Mothma</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>3D</b></div><div class="sk "><span>Blaster</span><i></i><b>3D+2</b></div><div class="sk "><span>Dodge</span><i></i><b>5D</b></div><div class="sk "><span>Melee parry</span><i></i><b>3D+1</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>4D</b></div><div class="sk "><span>Alien species</span><i></i><b>8D+2</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>10D+1</b></div><div class="sk "><span>Cultures</span><i></i><b>10D+1</b></div><div class="sk "><span>Intimidation</span><i></i><b>4D+2</b></div><div class="sk "><span>Languages</span><i></i><b>8D</b></div><div class="sk "><span>Planetary systems</span><i></i><b>8D</b></div><div class="sk "><span>Survival</span><i></i><b>7D</b></div><div class="sk "><span>Value</span><i></i><b>5D+2</b></div><div class="sk "><span>Willpower</span><i></i><b>5D+2</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>3D</b></div><div class="sk "><span>Astrogation</span><i></i><b>5D</b></div><div class="sk "><span>Beast riding</span><i></i><b>3D+2</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>4D+1</b></div><div class="sk "><span>Space transports</span><i></i><b>4D</b></div><div class="sk "><span>Starfighter piloting</span><i></i><b>4D</b></div></div><div class="ab"><div class="ah"><span>Perception</span><i></i><b>4D</b></div><div class="sk "><span>Bargain</span><i></i><b>10D</b></div><div class="sk "><span>Command</span><i></i><b>10D</b></div><div class="sk "><span>Con</span><i></i><b>8D+1</b></div><div class="sk "><span>Gambling</span><i></i><b>6D</b></div><div class="sk "><span>Hide</span><i></i><b>6D+2</b></div><div class="sk "><span>Persuasion</span><i></i><b>6D+1</b></div><div class="sk sub"><span>Debate</span><i></i><b>8D+2</b></div><div class="sk sub"><span>Oration</span><i></i><b>9D</b></div><div class="sk "><span>Search</span><i></i><b>7D</b></div><div class="sk "><span>Sneak</span><i></i><b>4D+2</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Strength</span><i></i><b>2D</b></div><div class="sk "><span>Stamina</span><i></i><b>6D</b></div><div class="sk "><span>Swimming</span><i></i><b>4D+1</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>2D</b></div><div class="sk "><span>Computer prog./repair</span><i></i><b>5D</b></div><div class="sk "><span>Droid prog.</span><i></i><b>4D</b></div><div class="sk "><span>Droid repair</span><i></i><b>4D</b></div><div class="sk "><span>First aid</span><i></i><b>6D</b></div><div class="sk "><span>Security</span><i></i><b>5D</b></div><div class="sk "><span>Starfighter repair</span><i></i><b>2D+1</b></div></div></div></div><div class="sx"><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Scrambled comlink, hold-out blaster 3D, portable computer</div></div></div><div class="cr"><div class="ci"><div>1</div><span>Force Points</span></div><div class="ci"><div>15</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw fp"><div class="sh"><div class="sl">Character Type <b>Jedi Knight</b></div><div class="sl">Character Name <b>Obi-Wan Kenobi</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>3D</b></div><div class="sk "><span>Blaster</span><i></i><b>5D</b></div><div class="sk "><span>Brawling parry</span><i></i><b>6D</b></div><div class="sk "><span>Dodge</span><i></i><b>6D</b></div><div class="sk "><span>Lightsaber</span><i></i><b>11D</b></div><div class="sk "><span>Melee combat</span><i></i><b>6D</b></div><div class="sk "><span>Melee parry</span><i></i><b>9D</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>3D+2</b></div><div class="sk "><span>Alien species</span><i></i><b>8D</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>6D</b></div><div class="sk "><span>Cultures</span><i></i><b>6D</b></div><div class="sk "><span>Intimidation</span><i></i><b>5D+2</b></div><div class="sk "><span>Languages</span><i></i><b>6D</b></div><div class="sk "><span>Planetary systems</span><i></i><b>6D</b></div><div class="sk "><span>Scholar: Jedi lore</span><i></i><b>9D+1</b></div><div class="sk "><span>Streetwise</span><i></i><b>5D+2</b></div><div class="sk "><span>Survival</span><i></i><b>8D</b></div><div class="sk "><span>Value</span><i></i><b>6D+1</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>2D</b></div><div class="sk "><span>Astrogation</span><i></i><b>5D+2</b></div><div class="sk "><span>Beast riding</span><i></i><b>4D</b></div><div class="sk "><span>Capital ship gunnery</span><i></i><b>4D+1</b></div><div class="sk "><span>Capital ship piloting</span><i></i><b>5D</b></div><div class="sk "><span>Capital ship shields</span><i></i><b>3D</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>4D</b></div><div class="sk "><span>Space transports</span><i></i><b>6D</b></div><div class="sk "><span>Starfighter piloting</span><i></i><b>3D+1</b></div><div class="sk "><span>Starship gunnery</span><i></i><b>6D</b></div><div class="sk "><span>Starship shields</span><i></i><b>6D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Perception</span><i></i><b>3D+1</b></div><div class="sk "><span>Bargain</span><i></i><b>7D</b></div><div class="sk "><span>Command</span><i></i><b>9D+1</b></div><div class="sk "><span>Con</span><i></i><b>6D</b></div><div class="sk "><span>Gambling</span><i></i><b>5D+2</b></div><div class="sk "><span>Hide</span><i></i><b>5D+2</b></div><div class="sk "><span>Search</span><i></i><b>6D+2</b></div><div class="sk "><span>Sneak</span><i></i><b>7D</b></div></div><div class="ab"><div class="ah"><span>Strength</span><i></i><b>3D</b></div><div class="sk "><span>Brawling</span><i></i><b>5D</b></div><div class="sk "><span>Climbing/jumping</span><i></i><b>6D</b></div><div class="sk "><span>Stamina</span><i></i><b>6D</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>3D</b></div><div class="sk "><span>Droid prog.</span><i></i><b>4D</b></div><div class="sk "><span>Droid repair</span><i></i><b>5D</b></div><div class="sk "><span>First aid</span><i></i><b>5D</b></div><div class="sk "><span>Security</span><i></i><b>6D</b></div></div></div></div><div class="sx"><div class="ab"><div class="ah"><span>Force</span><i></i></div><div class="sk "><span>Control</span><i></i><b>12D</b></div><div class="sk "><span>Sense</span><i></i><b>12D</b></div><div class="sk "><span>Alter</span><i></i><b>8D</b></div></div><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Lightsaber 5D, robes</div></div><div class="ab"><div class="tx nt"><b>Known Force powers</b> (and probably many more). <b>Control:</b> absorb/dissipate energy, accelerate healing, concentrate, control pain, detoxify poison, emptiness, enhance attribute, hibernation trance, reduce injury, remain conscious, resist stun, short-term memory enhancement. <b>Sense:</b> combat sense, danger sense, instinctive astrogation, life detection, life sense, magnify senses, receptive telepathy, sense Force, sense path. <b>Alter:</b> injure/kill, telekinesis. <b>C+S:</b> farseeing, lightsaber combat, projective telepathy. <b>C+A:</b> accelerate another's healing, control another's pain, return another to consciousness, transfer Force. <b>C+S+A:</b> affect mind, enhanced coordination. <b>S+A:</b> dim other's senses.</div></div></div><div class="cr"><div class="ci"><div>9</div><span>Force Points</span></div><div class="ci"><div>20</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw fp"><div class="sh"><div class="sl">Character Type <b>Jedi Master</b></div><div class="sl">Character Name <b>Yoda</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>2D+1</b></div><div class="sk "><span>Dodge</span><i></i><b>7D</b></div><div class="sk "><span>Melee combat</span><i></i><b>5D</b></div><div class="sk "><span>Melee parry</span><i></i><b>7D</b></div><div class="sk "><span>Vehicle blasters</span><i></i><b>3D</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>4D+1</b></div><div class="sk "><span>Alien species</span><i></i><b>10D</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>5D+1</b></div><div class="sk "><span>Cultures</span><i></i><b>7D</b></div><div class="sk "><span>Languages</span><i></i><b>8D</b></div><div class="sk "><span>Planetary systems</span><i></i><b>6D</b></div><div class="sk "><span>Survival</span><i></i><b>8D</b></div><div class="sk "><span>Willpower</span><i></i><b>12D+2</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>2D</b></div><div class="sk "><span>Astrogation</span><i></i><b>3D</b></div><div class="sk "><span>Beast riding</span><i></i><b>4D</b></div></div><div class="ab"><div class="ah"><span>Perception</span><i></i><b>4D+1</b></div><div class="sk "><span>Bargain</span><i></i><b>7D</b></div><div class="sk "><span>Command</span><i></i><b>9D+1</b></div><div class="sk "><span>Con</span><i></i><b>7D</b></div><div class="sk "><span>Gambling</span><i></i><b>5D+1</b></div><div class="sk "><span>Hide</span><i></i><b>8D</b></div><div class="sk "><span>Persuasion</span><i></i><b>9D</b></div><div class="sk "><span>Search</span><i></i><b>6D+1</b></div><div class="sk "><span>Sneak</span><i></i><b>8D</b></div></div><div class="ab"><div class="ah"><span>Strength</span><i></i><b>3D</b></div><div class="sk "><span>Stamina</span><i></i><b>6D</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>2D</b></div><div class="sk "><span>First aid</span><i></i><b>6D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Force</span><i></i></div><div class="sk "><span>Control</span><i></i><b>14D</b></div><div class="sk "><span>Sense</span><i></i><b>13D</b></div><div class="sk "><span>Alter</span><i></i><b>10D</b></div></div><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Walking stick</div></div><div class="ab"><div class="tx nt"><b>Force powers:</b> same list as Obi-Wan, plus <i>control mind</i> and <i>Force harmony</i> (C+S+A).</div></div></div></div><div class="cr"><div class="ci"><div>35</div><span>Force Points</span></div><div class="ci"><div>50</div><span>Character Points</span></div><div class="ci"><div>5</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw fp"><div class="sh"><div class="sl">Character Type <b>Dark Lord of the Sith</b></div><div class="sl">Character Name <b>Darth Vader</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>3D</b></div><div class="sk "><span>Blaster</span><i></i><b>5D</b></div><div class="sk "><span>Blaster artillery</span><i></i><b>4D+1</b></div><div class="sk "><span>Brawling parry</span><i></i><b>6D+1</b></div><div class="sk "><span>Dodge</span><i></i><b>6D</b></div><div class="sk "><span>Lightsaber</span><i></i><b>11D+2</b></div><div class="sk "><span>Melee combat</span><i></i><b>7D</b></div><div class="sk "><span>Melee parry</span><i></i><b>9D</b></div><div class="sk "><span>Vehicle blasters</span><i></i><b>6D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>3D+2</b></div><div class="sk "><span>Alien species</span><i></i><b>7D+1</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>9D+1</b></div><div class="sk "><span>Cultures</span><i></i><b>7D</b></div><div class="sk "><span>Intimidation</span><i></i><b>10D+1</b></div><div class="sk "><span>Languages</span><i></i><b>6D+1</b></div><div class="sk "><span>Planetary systems</span><i></i><b>7D</b></div><div class="sk "><span>Streetwise</span><i></i><b>7D</b></div><div class="sk "><span>Survival</span><i></i><b>5D</b></div><div class="sk "><span>Value</span><i></i><b>6D</b></div><div class="sk "><span>Willpower</span><i></i><b>8D+1</b></div></div><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>4D</b></div><div class="sk "><span>Astrogation</span><i></i><b>6D+1</b></div><div class="sk "><span>Capital ship piloting</span><i></i><b>8D</b></div><div class="sk "><span>Capital ship shields</span><i></i><b>5D</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>5D+2</b></div><div class="sk "><span>Starfighter piloting</span><i></i><b>10D</b></div><div class="sk "><span>Starship gunnery</span><i></i><b>8D</b></div><div class="sk "><span>Starship shields</span><i></i><b>5D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Perception</span><i></i><b>3D+1</b></div><div class="sk "><span>Bargain</span><i></i><b>4D</b></div><div class="sk "><span>Command</span><i></i><b>10D</b></div><div class="sk "><span>Con</span><i></i><b>4D</b></div><div class="sk "><span>Gambling</span><i></i><b>4D+1</b></div><div class="sk "><span>Hide</span><i></i><b>4D+1</b></div><div class="sk "><span>Persuasion</span><i></i><b>8D+1</b></div><div class="sk "><span>Search</span><i></i><b>8D</b></div><div class="sk "><span>Sneak</span><i></i><b>4D+1</b></div></div><div class="ab"><div class="ah"><span>Strength</span><i></i><b>3D</b></div><div class="sk "><span>Brawling</span><i></i><b>8D+2</b></div><div class="sk "><span>Climbing/jumping</span><i></i><b>7D</b></div><div class="sk "><span>Lifting</span><i></i><b>8D</b></div><div class="sk "><span>Stamina</span><i></i><b>8D</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>3D</b></div><div class="sk "><span>Armor repair</span><i></i><b>6D+1</b></div><div class="sk "><span>Capital ship repair</span><i></i><b>5D</b></div><div class="sk "><span>Lightsaber repair</span><i></i><b>7D+1</b></div><div class="sk "><span>Security</span><i></i><b>6D</b></div><div class="sk "><span>Starfighter repair</span><i></i><b>5D</b></div></div></div></div><div class="sx"><div class="ab"><div class="ah"><span>Force</span><i></i></div><div class="sk "><span>Control</span><i></i><b>11D</b></div><div class="sk "><span>Sense</span><i></i><b>12D</b></div><div class="sk "><span>Alter</span><i></i><b>10D+1</b></div></div><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Lightsaber 5D, body armor (+1D physical, +2 energy), respirator</div></div><div class="ab"><div class="tx nt"><b>Powers:</b> as Obi-Wan's list (control, sense, alter, farseeing, lightsaber combat, projective telepathy, affect mind), plus <i>feed on dark side</i>, <i>inflict pain</i>, <i>telekinetic kill</i>.</div></div></div><div class="cr"><div class="ci"><div>13</div><span>Force Points</span></div><div class="ci"><div>14</div><span>Dark Side Points</span></div><div class="ci"><div>27</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1.5 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Bounty Hunter</b></div><div class="sl">Character Name <b>Boba Fett</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Dexterity</span><i></i><b>4D</b></div><div class="sk "><span>Armor weapons</span><i></i><b>6D</b></div><div class="sk "><span>Blaster</span><i></i><b>9D</b></div><div class="sk "><span>Brawling parry</span><i></i><b>5D+1</b></div><div class="sk "><span>Dodge</span><i></i><b>6D+1</b></div><div class="sk "><span>Grenade</span><i></i><b>7D</b></div><div class="sk "><span>Melee combat</span><i></i><b>6D</b></div><div class="sk "><span>Melee parry</span><i></i><b>6D</b></div><div class="sk "><span>Missile weapons</span><i></i><b>6D+2</b></div><div class="sk "><span>Thrown weapons</span><i></i><b>5D+2</b></div><div class="sk "><span>Vehicle blasters</span><i></i><b>7D</b></div></div><div class="ab"><div class="ah"><span>Knowledge</span><i></i><b>2D+2</b></div><div class="sk "><span>Alien species</span><i></i><b>5D</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>5D+2</b></div><div class="sk "><span>Cultures</span><i></i><b>5D</b></div><div class="sk "><span>Intimidation</span><i></i><b>7D+1</b></div><div class="sk "><span>Languages</span><i></i><b>6D</b></div><div class="sk "><span>Planetary systems</span><i></i><b>6D</b></div><div class="sk "><span>Streetwise</span><i></i><b>8D</b></div><div class="sk "><span>Survival</span><i></i><b>6D</b></div><div class="sk "><span>Value</span><i></i><b>6D+1</b></div><div class="sk "><span>Willpower</span><i></i><b>6D</b></div></div><div class="ab"><div class="ah"><span>Mechanical</span><i></i><b>2D+2</b></div><div class="sk "><span>Astrogation</span><i></i><b>6D+1</b></div><div class="sk "><span>Jet pack op.</span><i></i><b>5D+2</b></div><div class="sk "><span>Repulsorlift op.</span><i></i><b>5D</b></div><div class="sk sub"><span>Speeder bike</span><i></i><b>6D</b></div><div class="sk "><span>Space transports</span><i></i><b>7D</b></div><div class="sk "><span>Starship gunnery</span><i></i><b>8D</b></div><div class="sk "><span>Starship shields</span><i></i><b>6D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Perception</span><i></i><b>3D</b></div><div class="sk "><span>Bargain</span><i></i><b>7D</b></div><div class="sk "><span>Command</span><i></i><b>4D+2</b></div><div class="sk "><span>Con</span><i></i><b>6D</b></div><div class="sk "><span>Gambling</span><i></i><b>6D</b></div><div class="sk "><span>Hide</span><i></i><b>4D+2</b></div><div class="sk "><span>Investigation</span><i></i><b>9D</b></div><div class="sk "><span>Persuasion</span><i></i><b>7D</b></div><div class="sk "><span>Search</span><i></i><b>8D+2</b></div><div class="sk "><span>Sneak</span><i></i><b>6D+2</b></div></div><div class="ab"><div class="ah"><span>Strength</span><i></i><b>3D+2</b></div><div class="sk "><span>Brawling</span><i></i><b>6D</b></div><div class="sk "><span>Climbing/jumping</span><i></i><b>4D</b></div><div class="sk "><span>Lifting</span><i></i><b>5D</b></div><div class="sk "><span>Stamina</span><i></i><b>7D</b></div><div class="sk "><span>Swimming</span><i></i><b>5D</b></div></div><div class="ab"><div class="ah"><span>Technical</span><i></i><b>2D</b></div><div class="sk "><span>Armor repair</span><i></i><b>6D</b></div><div class="sk "><span>Computer prog./repair</span><i></i><b>4D</b></div><div class="sk "><span>Demolition</span><i></i><b>6D</b></div><div class="sk "><span>Droid prog.</span><i></i><b>4D</b></div><div class="sk "><span>Security</span><i></i><b>8D</b></div><div class="sk "><span>Space transports repair</span><i></i><b>6D</b></div></div></div></div><div class="sx"><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Blaster rifle 6D, Mandalorian battle armor, comlink, Wookiee scalps, starship Slave I</div></div></div><div class="cr"><div class="ci"><div>5</div><span>Force Points</span></div><div class="ci"><div>6</div><span>Dark Side Points</span></div><div class="ci"><div>22</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div><div class="col" style="flex:1 1 0px"><div class="card"><h3>Boba Fett's battle armor <span>Modified Mandalorian</span></h3><table class="stat"><tbody><tr><th>Basic suit</th><td>+4D STR vs physical, +3D vs energy. Covers head, torso, arms. No DEX penalty.</td></tr><tr><th>Wrist lasers</th><td>5D · armor weapons · 3-5 / 25 / 50</td></tr><tr><th>Rocket darts</th><td>6D (poison-tipped: 5D, or stun serums) · missile weapons · 3-5 / 10 / 25 · 5 rounds</td></tr><tr><th>Grappling hook</th><td>20 m lanyard · missile weapons · 0-3 / 10 / 20</td></tr><tr><th>Flame projector</th><td>5D · armor weapons · cone 1 m wide, 1-5 m long</td></tr><tr><th>Grenade launcher</th><td>6D concussion, 5 m blast · missile weapons · 1-250 / 350 / 500 · 20 grenades</td></tr><tr><th>Jet pack</th><td>Move 100 m horizontal, 70 m vertical · jet pack op. · Easy · 20 charges, up to 2 per round</td></tr><tr><th>Sensors</th><td>Sensor pod +2D search · infrared/motion +1D Perception in dark · macrobinoculars +3D Perception/search at 100-500 m · sound sensors +1D (quiet only)</td></tr><tr><th>Other</th><td>Comlink + broadband antenna · winch lifts 100 kg · sealed enviro filter (2 h oxygen)</td></tr></tbody></table></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Bystander (Core Rulebook p. 85)</b></div><div class="sl">Character Name <b>Standard Human</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Attributes</span><i></i><b>2D</b></div><div class="sk "><span>All attributes and skills at</span><i></i><b>2D</b></div></div></div><div class="sc"></div><div class="sc"></div></div><div class="cr"><div class="ci"><div>0-2</div><span>Character Points</span></div><div class="ci"><div>10</div><span>Move</span></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Professional (Core Rulebook p. 85)</b></div><div class="sl">Character Name <b>Standard Specialist</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Attributes</span><i></i><b>2D</b></div><div class="sk "><span>All attributes</span><i></i><b>2D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Skills</span><i></i><b>4D</b></div><div class="sk "><span>Three skills at</span><i></i><b>4D</b></div><div class="tx sub">the specialty plus e.g. Bargain</div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Idea</span><i></i></div><div class="tx">Bounty hunter: template + 7D. Try Blaster, Dodge, Hide/Sneak, Search, Streetwise.</div></div></div></div></div></div></div></div><div class="cd"><div class="cols"><div class="col" style="flex:1 1 0px"><div class="card sw "><div class="sh"><div class="sl">Character Type <b>Suggestion, not from the books</b></div><div class="sl">Character Name <b>Imperial Officer</b></div></div><div class="sb"><div class="sc"><div class="ab"><div class="ah"><span>Attributes</span><i></i><b>2D</b></div><div class="sk "><span>All attributes</span><i></i><b>2D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Skills</span><i></i><b>4D</b></div><div class="sk "><span>Command</span><i></i><b>4D</b></div><div class="sk "><span>Blaster</span><i></i><b>4D</b></div><div class="sk "><span>Bureaucracy</span><i></i><b>4D</b></div></div></div><div class="sc"><div class="ab"><div class="ah"><span>Equipment</span><i></i></div><div class="tx">Blaster pistol 4D, comlink</div></div><div class="ab"><div class="tx nt"><span style='color:#ffcf99'>Built on the Standard Specialist rule. Adjust freely.</span></div></div></div></div></div></div></div></div></div></div><div class="dots"></div></section>
+</div>
+<div id="dim"></div>
+<script>
+/* Xeneon Edge: three screens stacked vertically (profiles / tables / characters).
+   Swipe up/down anywhere to change screen, swipe left/right on the content to change
+   page, or tap the menu. Input comes from the mouse/pointer, or from EdgeTouch
+   (window.edgeTouch), which sends the touch panel's touches here without moving the
+   mouse cursor. */
+(function(){
+  var KEY='sw-edge';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+
+  function fit(el,start){
+    var r=el.getBoundingClientRect(), size=start;
+    if(!r.height||!r.width) return;
+    el.style.fontSize=size+'px';
+    while(size>11 && (el.scrollHeight>r.height+1 || el.scrollWidth>r.width+1)){
+      size-=0.5; el.style.fontSize=size+'px';
+    }
+  }
+
+  var st=load();
+  var box=document.getElementById('screens'), scrs=box.children, dim=document.getElementById('dim');
+  var screen=1;   /* 0 profiles, 1 tables, 2 characters */
+
+  /* ---- pages within the tables and characters screens */
+  var books=[];
+  for(var s=0;s<scrs.length;s++){
+    var tr=scrs[s].querySelector('.track');
+    if(!tr){ books.push(null); continue; }
+    books.push({key:'p'+s, track:tr, items:tr.children, links:scrs[s].querySelectorAll('.side a[data-i]'),
+                dots:scrs[s].querySelector('.dots'), main:scrs[s].querySelector('.main'), cur:0, fitted:{}});
+  }
+
+  function page(b,i,animate){
+    var n=b.items.length;
+    if(i<0) i=0; if(i>n-1) i=n-1;
+    b.cur=i;
+    if(!animate) b.track.className='track drag';
+    b.track.style.transform='translateX('+(-100*i)+'%)';
+    if(!animate){ b.track.offsetWidth; b.track.className='track'; }
+    for(var k=0;k<b.links.length;k++) b.links[k].className=b.links[k].className.replace(/\s*\bon\b/,'')+(k===i?' on':'');
+    if(!b.fitted[i] && b.main.getBoundingClientRect().width){ fit(b.items[i],34); b.fitted[i]=true; }
+    b.dots.innerHTML=(i+1)+' / '+n;
+    st[b.key]=i; save();
+  }
+
+  function go(n,animate){
+    if(n<0) n=0; if(n>scrs.length-1) n=scrs.length-1;
+    screen=n;
+    if(!animate) box.className='drag';
+    box.style.transform='translateY('+(-100*n)+'%)';
+    if(!animate){ box.offsetWidth; box.className=''; }
+    if(books[n]) page(books[n],books[n].cur,false);
+    st.screen=n; save();
+  }
+
+  for(s=0;s<scrs.length;s++) scrs[s].style.top=(100*s)+'%';
+
+  /* ---- profiles */
+  var themes=document.querySelectorAll('.th'), levels=document.querySelectorAll('.br');
+  function mark(list,attr,val){ for(var k=0;k<list.length;k++) list[k].className=list[k].className.replace(/\s*\bon\b/,'')+(list[k].getAttribute(attr)===String(val)?' on':''); }
+  function setTheme(t){ document.documentElement.setAttribute('data-theme',t); st.theme=t; mark(themes,'data-t',t); save(); }
+  function setBright(b){ b=parseInt(b,10)||100; dim.style.opacity=String((100-b)/100); st.bright=b; mark(levels,'data-b',b); save(); }
+
+  function tap(a){
+    if(!a) return;
+    if(a.hasAttribute('data-go')) go(parseInt(a.getAttribute('data-go'),10),true);
+    else if(a.hasAttribute('data-t')) setTheme(a.getAttribute('data-t'));
+    else if(a.hasAttribute('data-b')) setBright(a.getAttribute('data-b'));
+    else if(a.hasAttribute('data-i') && books[screen]) page(books[screen],parseInt(a.getAttribute('data-i'),10),true);
+  }
+
+  /* ---- one gesture handler for mouse/pointer and for EdgeTouch */
+  var g=null, H=1, W=1;
+  function down(x,y,target){
+    var a=target && target.closest ? target.closest('a') : null, b=books[screen];
+    H=window.innerHeight||1;
+    g={x:x, y:y, a:a, dir:null, b:b, inMain:!!(b && target && b.main.contains(target))};
+    if(b) W=b.main.getBoundingClientRect().width||1;
+    if(a) a.className+=' down';
+  }
+  function move(x,y){
+    if(!g) return;
+    var dx=x-g.x, dy=y-g.y;
+    if(!g.dir && (Math.abs(dx)>14 || Math.abs(dy)>14)) g.dir=Math.abs(dy)>Math.abs(dx)?'v':'h';
+    if(g.dir==='v'){
+      box.className='drag';
+      var edge=(screen===0&&dy>0)||(screen===scrs.length-1&&dy<0);
+      box.style.transform='translateY(calc('+(-100*screen)+'% + '+(edge?dy/4:dy)+'px))';
+    } else if(g.dir==='h' && g.inMain){
+      g.b.track.className='track drag';
+      g.b.track.style.transform='translateX(calc('+(-100*g.b.cur)+'% + '+dx+'px))';
+    }
+  }
+  function up(x,y){
+    if(!g) return;
+    var dx=x-g.x, dy=y-g.y, gg=g;
+    g=null;
+    if(gg.a) gg.a.className=gg.a.className.replace(/\s*\bdown\b/,'');
+    if(gg.dir==='v'){
+      box.className='';
+      go(Math.abs(dy)>Math.min(90,H*0.12) ? screen+(dy<0?1:-1) : screen, true);
+    } else if(gg.dir==='h' && gg.inMain){
+      gg.b.track.className='track';
+      page(gg.b, Math.abs(dx)>Math.min(90,W*0.04) ? gg.b.cur+(dx<0?1:-1) : gg.b.cur, true);
+    } else if(!gg.dir){
+      tap(gg.a);
+    }
+  }
+
+  window.edgeTouch=function(phase,x,y){
+    if(phase==='down') down(x,y,document.elementFromPoint(x,y));
+    else if(phase==='move') move(x,y);
+    else up(x,y);
+  };
+
+  document.addEventListener('pointerdown',function(e){ e.preventDefault(); down(e.clientX,e.clientY,e.target); },false);
+  document.addEventListener('pointermove',function(e){ move(e.clientX,e.clientY); },false);
+  document.addEventListener('pointerup',function(e){ up(e.clientX,e.clientY); },false);
+  document.addEventListener('pointercancel',function(){ if(g) up(g.x,g.y); },false);
+  document.addEventListener('click',function(e){ e.preventDefault(); },true);
+  document.addEventListener('keydown',function(e){
+    var b=books[screen];
+    if(e.key==='ArrowRight' && b) page(b,b.cur+1,true);
+    else if(e.key==='ArrowLeft' && b) page(b,b.cur-1,true);
+    else if(e.key==='ArrowDown') go(screen+1,true);
+    else if(e.key==='ArrowUp') go(screen-1,true);
+  },false);
+
+  var rt=null;
+  window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){
+    for(var k=0;k<books.length;k++) if(books[k]) books[k].fitted={};
+    go(screen,false);
+  },150); },false);
+
+  setTheme(st.theme||document.documentElement.getAttribute('data-theme'));
+  setBright(st.bright||document.documentElement.getAttribute('data-bright'));
+  for(s=0;s<books.length;s++) if(books[s]) books[s].cur=parseInt(st[books[s].key],10)||0;
+  var hm=/^#(\d)(?:-(\d+))?$/.exec(location.hash||'');  /* for testing: edge.html#1-5 = tables page 5 */
+  var start=hm ? parseInt(hm[1],10) : (st.screen===undefined ? 1 : st.screen);
+  if(hm && hm[2] && books[start]) books[start].cur=parseInt(hm[2],10);
+  go(start,false);
+})();
+
+</script>
+</body>
+</html>

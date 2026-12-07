@@ -525,3 +525,52 @@ doc = u'''<!DOCTYPE html>
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
 open(out, 'w', encoding='utf-8').write(doc)
 print("wrote", out, len(doc))
+
+
+
+# ------------------------------------------------------------------ XENEON EDGE (2560x720, edge/EdgeTouch)
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(here, 'edge'))
+import themes as TH
+
+def edge_screen(menu, track):
+    return '<section class="scr"><div class="side">%s</div><div class="main"><div class="track">%s</div></div><div class="dots"></div></section>' % (menu, track)
+
+emenu_t = '<a href="#" class="go" data-go="0">&#9652; Profiler</a>'
+prev = None
+for n, (g, l) in enumerate(labels):
+    emenu_t += '<a href="#" data-i="%d" class="%s">%s</a>' % (n, 'gs' if (g != prev and n) else '', E(l))
+    prev = g
+emenu_t += '<a href="#" class="go" data-go="2">&#9662; Characters</a>'
+emenu_c = '<a href="#" class="go" data-go="1">&#9652; Tables</a>' + ''.join('<a href="#" data-i="%d">%s</a>' % (i, E(n)) for i, (n, _) in enumerate(chars))
+ecards = ''.join('<div class="cd">%s</div>' % ('<div class="cols">' + ''.join('<div class="col" style="flex:%s 1 0px">%s</div>' % (f, ''.join(cs)) for f, cs in cols) + '</div>') for n, cols in chars)
+edoc = u'''<!DOCTYPE html>
+<html lang="no" data-theme="%s" data-bright="%d">
+<head>
+<meta charset="utf-8">
+<title>Star Wars D6 – GM Screen (Xeneon Edge)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+%s
+%s
+%s
+</style>
+</head>
+<body>
+<div id="screens">
+<section class="scr">%s</section>
+%s
+%s
+</div>
+<div id="dim"></div>
+<script>
+%s
+</script>
+</body>
+</html>
+''' % (TH.DEFAULT_THEME, TH.DEFAULT_BRIGHTNESS, TH.theme_css(), TH.css_vars(css),
+       TH.css_vars(open(os.path.join(here, 'edge', 'edge.css'), encoding='utf-8').read()),
+       TH.settings_html(E), edge_screen(emenu_t, body), edge_screen(emenu_c, ecards),
+       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read())
+open(os.path.join(here, 'edge.html'), 'w', encoding='utf-8').write(edoc)
+print("wrote", os.path.join(here, 'edge.html'))
