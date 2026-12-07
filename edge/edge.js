@@ -17,6 +17,203 @@
     }
   }
 
+  /* ---- NPC and ship cards: one skill / item per line, name left, code right */
+  function pieces(s){
+    var out=[], cur='', depth=0, i, c;
+    function push(sep){ cur=cur.replace(/^\s+|\s+$/g,''); if(!cur) return;
+      /* "tether, 5 m (+2D ...)" belongs to the previous item */
+      if(sep===',' && out.length && /^\d/.test(cur)) out[out.length-1]+=', '+cur; else out.push(cur);
+      cur=''; }
+    var sep=null;
+    for(i=0;i<s.length;i++){
+      c=s.charAt(i);
+      if(c==='(') depth++; else if(c===')') depth--;
+      if(depth===0 && c===',' && s.charAt(i+1)===' '){ push(sep); sep=','; continue; }
+      if(depth===0 && s.substr(i,3)===' \u00b7 '){ push(sep); sep='.'; i+=2; continue; }
+      cur+=c;
+    }
+    push(sep);
+    return out;
+  }
+  function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function line(t){
+    t=t.charAt(0).toUpperCase()+t.slice(1);
+    var m=/^(.+?)\s+([0-9][0-9D+\-\/.,]*)(\s*\(.*\))?$/.exec(t);
+    if(!m) return '<div class="li"><span>'+esc(t)+'</span></div>';
+    return '<div class="li"><span>'+esc(m[1])+(m[3]?' <small>'+esc(m[3].replace(/^\s+/,''))+'</small>':'')+'</span><i></i><b>'+esc(m[2])+'</b></div>';
+  }
+  var tds=document.querySelectorAll('.hero table.stat td, .ship table.stat tr:not(.lbl):not(.val) td'), n;
+  for(n=0;n<tds.length;n++){
+    var txt=tds[n].textContent.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
+    if(!txt) continue;
+    var ps=pieces(txt), html='';
+    for(var q=0;q<ps.length;q++) html+=line(ps[q]);
+    tds[n].innerHTML=html;
+  }
+
+  /* ---- tap an NPC or ship card for a big view; tap outside it to close */
+  var zoom=document.getElementById('zoom'), zbox=zoom.querySelector('.zbox');
+  function openZoom(card){
+    var c=card.cloneNode(true);
+    c.style.fontSize='';
+    zbox.innerHTML='';
+    zbox.appendChild(c);
+    zoom.className='on'+(card.className.indexOf('hero')>=0?' npc':' ship');
+    fit(c,44);
+  }
+  function closeZoom(){ clearTimeout(glideTimer); calc=null; zoom.className=''; zbox.innerHTML=''; zbox.style.transition=''; zbox.style.transform=''; zbox.style.opacity=''; }
+  /* drag the popup with the finger; let go far enough and it flies off in that direction */
+  function base(){ return zoom.className.indexOf('ship')>=0 ? 'translateX(-50%) ' : ''; }
+  function dragZoom(dx,dy){
+    zbox.style.transition='none';
+    zbox.style.transform=base()+'translate('+dx+'px,'+dy+'px)';
+    zbox.style.opacity=String(Math.max(0.3,1-Math.sqrt(dx*dx+dy*dy)/700));
+  }
+  function releaseZoom(dx,dy){
+    var d=Math.sqrt(dx*dx+dy*dy);
+    zbox.style.transition='transform .22s ease-out, opacity .22s ease-out';
+    if(d>80){
+      var k=1600/d;
+      zbox.style.transform=base()+'translate('+(dx*k)+'px,'+(dy*k)+'px)';
+      zbox.style.opacity='0';
+      setTimeout(closeZoom,220);
+    } else {
+      zbox.style.transform=base();
+      zbox.style.opacity='';
+    }
+  }
+
+  /* ---- travel calculator: tap a distance on the Distances slide.
+     Fuel: 1 cell entering hyperspace (leaving is free), 1 cell per started HOURS_PER_CELL hours.
+     Difficulty: standard journey 15, +1 per hour saved, -1 per extra hour taken. */
+  var DIST=/*DIST*/null, MULTS=[0.5,1,2,4,8], HOURS_PER_CELL=4, BASE_DIFF=15;
+  function canon(n){ n=String(n).replace('*',''); return n==='Corellian'?'Corellia':n; }
+  var maps=[], ti, r, c;
+  for(ti=0;DIST && ti<DIST.length;ti++){
+    var T=DIST[ti], m={unit:T.unit, places:[], d:{}};
+    var addp=function(m,p){ if(p && m.places.indexOf(p)<0) m.places.push(p); };
+    for(r=0;r<T.rows.length;r++) addp(m,canon(T.rows[r]));
+    for(c=1;c<T.cols.length;c++) addp(m,canon(T.cols[c]));
+    for(r=0;r<T.cells.length;r++) for(c=1;c<T.cells[r].length;c++){
+      var v=T.cells[r][c];
+      if(typeof v==='number'){ var a=canon(T.rows[r]), b=canon(T.cols[c]); m.d[a+'|'+b]=v; m.d[b+'|'+a]=v; }
+    }
+    maps.push(m);
+  }
+  var calc=null;
+  function num(x){ return Math.round(x*10)/10; }
+  function fmtH(h){
+    if(h<24) return num(h)+' h';
+    var d=Math.floor(h/24), rest=num(h-d*24);
+    return d+' d'+(rest?' '+rest+' h':'');
+  }
+  function calcBase(){
+    var m=calc.m, dist=m.d[m.places[calc.from]+'|'+m.places[calc.to]];
+    return dist===undefined ? null : dist*(m.unit==='d'?24:1)*calc.mult;
+  }
+  function openCalc(t,a,b){
+    var m=maps[t];
+    calc={m:m, from:Math.max(0,m.places.indexOf(a)), to:Math.max(0,m.places.indexOf(b)), mult:st.mult||2, dt:0};
+    var mu='', k;
+    for(k=0;k<MULTS.length;k++) mu+='<a href="#" data-mu="'+MULTS[k]+'">&times;'+(MULTS[k]===0.5?'&frac12;':MULTS[k])+'</a>';
+    zbox.innerHTML='<div class="card calcc"><h3>Hyperspace travel <span>'+(m.unit==='d'?'Gazetteer, standard journey in days':'Minos Cluster, hours at &times;1')+'</span></h3>'+
+      '<div class="cb">'+
+      '<div class="ccol"><div class="lbl">From</div><div class="wheel" data-w="from"></div></div>'+
+      '<div class="arrow">&rarr;</div>'+
+      '<div class="ccol"><div class="lbl">To</div><div class="wheel" data-w="to"></div></div>'+
+      '<div class="ccol"><div class="lbl">Hyperdrive</div><div class="mults">'+mu+'</div><div class="lbl">Standard travel time</div><div class="big" id="cbase"></div><div class="small" id="cbasex"></div></div>'+
+      '<div class="ccol"><div class="lbl">Time in hyperspace</div><div class="wheel" data-w="time"></div>'+
+        '<div class="tbtns"><a href="#" data-dt="-24">&minus;1 d</a><a href="#" data-dt="-1">&minus;1 h</a><a href="#" data-dt="0">Standard</a><a href="#" data-dt="1">+1 h</a><a href="#" data-dt="24">+1 d</a></div></div>'+
+      '<div class="ccol res"><div class="lbl">Power cells</div><div class="huge" id="ccells"></div><div class="small" id="cbreak"></div>'+
+        '<div class="lbl">Astrogation</div><div class="big" id="cdiff"></div><div class="small" id="cdiffx"></div></div>'+
+      '</div></div>';
+    zoom.className='on calc';
+    renderCalc();
+    sizeWheels();
+  }
+  /* wheels: 7 rows of equal height in a strip (.wi) that follows the finger */
+  function wheelHtml(items,cur){
+    var h='<div class="wi">', o;
+    for(o=-3;o<=3;o++){ var it=items(cur+o); h+='<div class="w'+Math.abs(o)+'" data-o="'+o+'">'+(it===null?'&nbsp;':esc(String(it)))+'</div>'; }
+    return h+'</div>';
+  }
+  function wheelEl(name){ return zbox.querySelector('[data-w="'+name+'"]'); }
+  function rowH(name){ var w=wheelEl(name); return w ? (w.getBoundingClientRect().height/5)||40 : 40; }
+  function sizeWheels(){
+    var ws=zbox.querySelectorAll('.wheel'), k;
+    for(k=0;k<ws.length;k++) ws[k].style.setProperty('--rh',(ws[k].getBoundingClientRect().height/5||40)+'px');
+  }
+  function wheelOffset(name,px,anim){
+    var w=wheelEl(name), wi=w && w.querySelector('.wi');
+    if(!wi) return;
+    wi.style.transition=anim?'transform .2s ease-out':'none';
+    wi.style.transform='translateY('+px+'px)';
+  }
+  var glideTimer=null;
+  function glide(name,n){
+    /* keep rolling after a fast flick, slowing down */
+    clearTimeout(glideTimer);
+    var dir=n<0?-1:1, total=Math.abs(n), i=0;
+    function tick(){
+      if(!calc || i>=total) return;
+      i++; wheelStep(name,dir);
+      var f=i/total;
+      glideTimer=setTimeout(tick,18+180*f*f);
+    }
+    tick();
+  }
+  function renderCalc(){
+    var m=calc.m, L=m.places.length, q=function(id){ return zbox.querySelector(id); };
+    var name=function(i){ return m.places[((i%L)+L)%L]; };
+    q('[data-w="from"]').innerHTML=wheelHtml(name,calc.from);
+    q('[data-w="to"]').innerHTML=wheelHtml(name,calc.to);
+    var ms=zbox.querySelectorAll('[data-mu]'), k;
+    for(k=0;k<ms.length;k++) ms[k].className=(parseFloat(ms[k].getAttribute('data-mu'))===calc.mult?'on':'');
+    var baseH=calcBase();
+    if(baseH===null){
+      q('#cbase').innerHTML=calc.from===calc.to?'Same place':'No distance in the table';
+      q('#cbasex').innerHTML=''; q('[data-w="time"]').innerHTML=''; q('#ccells').innerHTML='&ndash;';
+      q('#cbreak').innerHTML=''; q('#cdiff').innerHTML='&ndash;'; q('#cdiffx').innerHTML='';
+      return;
+    }
+    if(baseH+calc.dt<1) calc.dt=Math.ceil(1-baseH);
+    var hours=baseH+calc.dt;
+    q('#cbase').innerHTML=esc(fmtH(baseH));
+    q('#cbasex').innerHTML=baseH>=24?num(baseH)+' hours':'';
+    q('[data-w="time"]').innerHTML=wheelHtml(function(i){ var h=baseH+i; return h<1?null:fmtH(h); }, calc.dt);
+    var per=Math.ceil(hours/HOURS_PER_CELL);
+    q('#ccells').innerHTML=String(1+per);
+    q('#cbreak').innerHTML='1 to enter + '+per+' (1 per '+HOURS_PER_CELL+' h in '+esc(fmtH(hours))+')';
+    var diff=Math.max(1,BASE_DIFF-calc.dt);
+    q('#cdiff').innerHTML=String(diff);
+    q('#cdiffx').innerHTML=calc.dt<0?'Standard 15, +'+(-calc.dt)+' for '+(-calc.dt)+' h saved':calc.dt>0?'Standard 15, &minus;'+calc.dt+' for '+calc.dt+' h extra':'Standard journey';
+  }
+  function wheelStep(w,k){
+    if(!k) return;
+    var L=calc.m.places.length;
+    if(w==='from'){ calc.from=((calc.from+k)%L+L)%L; calc.dt=0; }
+    else if(w==='to'){ calc.to=((calc.to+k)%L+L)%L; calc.dt=0; }
+    else calc.dt+=k;
+    renderCalc();
+  }
+  function calcTap(a){
+    if(a.hasAttribute('data-mu')){ calc.mult=parseFloat(a.getAttribute('data-mu')); st.mult=calc.mult; save(); calc.dt=0; }
+    else if(a.hasAttribute('data-dt')){ var v=parseInt(a.getAttribute('data-dt'),10); calc.dt=v?calc.dt+v:0; }
+    renderCalc();
+  }
+  function distanceCell(t){
+    var td=t && t.closest ? t.closest('td.num') : null;
+    if(!td || !maps.length) return false;
+    var slide=td.closest('.slide');
+    if(!slide || slide.getAttribute('data-l')!=='Distances') return false;
+    var cards=slide.querySelectorAll('.card'), card=td.closest('.card'), k, ti=-1;
+    for(k=0;k<cards.length;k++) if(cards[k]===card) ti=k;
+    if(ti<0 || ti>=DIST.length || !/^\d+$/.test(td.textContent.replace(/\s/g,''))) return false;
+    var tr=td.parentNode, row=Array.prototype.indexOf.call(tr.parentNode.children,tr), col=Array.prototype.indexOf.call(tr.children,td);
+    openCalc(ti, canon(DIST[ti].rows[row]), canon(DIST[ti].cols[col]));
+    return true;
+  }
+
   var st=load();
   var box=document.getElementById('screens'), scrs=box.children, dim=document.getElementById('dim');
   var screen=1;   /* 0 profiles, 1 tables, 2 characters */
@@ -72,14 +269,34 @@
   /* ---- one gesture handler for mouse/pointer and for EdgeTouch */
   var g=null, H=1, W=1;
   function down(x,y,target){
+    if(zoom.className){
+      var wh=calc && target && target.closest ? target.closest('.wheel') : null;
+      g={zoom:true, x:x, y:y, t:target, wheel:wh?wh.getAttribute('data-w'):null, steps:0, hist:[[Date.now(),y]]};
+      if(g.wheel){ clearTimeout(glideTimer); g.rh=rowH(g.wheel); }
+      return;
+    }
     var a=target && target.closest ? target.closest('a') : null, b=books[screen];
     H=window.innerHeight||1;
-    g={x:x, y:y, a:a, dir:null, b:b, inMain:!!(b && target && b.main.contains(target))};
+    g={x:x, y:y, a:a, t:target, dir:null, b:b, inMain:!!(b && target && b.main.contains(target))};
     if(b) W=b.main.getBoundingClientRect().width||1;
     if(a) a.className+=' down';
   }
   function move(x,y){
     if(!g) return;
+    if(g.zoom && g.wheel){
+      /* finger up = next place / more time; the strip follows the finger between steps */
+      var wdy=y-g.y, k=-Math.round(wdy/g.rh);
+      if(k!==g.steps){ wheelStep(g.wheel,k-g.steps); g.steps=k; }
+      wheelOffset(g.wheel, wdy+k*g.rh, false);
+      if(Math.abs(wdy)>8) g.moved=true;
+      g.hist.push([Date.now(),y]); if(g.hist.length>8) g.hist.shift();
+      return;
+    }
+    if(g.zoom){
+      var zx=x-g.x, zy=y-g.y;
+      if(g.moved || Math.abs(zx)>12 || Math.abs(zy)>12){ g.moved=true; dragZoom(zx,zy); }
+      return;
+    }
     var dx=x-g.x, dy=y-g.y;
     if(!g.dir && (Math.abs(dx)>14 || Math.abs(dy)>14)) g.dir=Math.abs(dy)>Math.abs(dx)?'v':'h';
     if(g.dir==='v'){
@@ -95,6 +312,30 @@
     if(!g) return;
     var dx=x-g.x, dy=y-g.y, gg=g;
     g=null;
+    if(gg.zoom && gg.wheel){
+      if(!gg.moved){
+        var it=gg.t && gg.t.closest ? gg.t.closest('[data-o]') : null;
+        if(it) wheelStep(gg.wheel,parseInt(it.getAttribute('data-o'),10));
+        return;
+      }
+      /* snap to the nearest row, then glide on if it was a flick */
+      var now=Date.now(), h0=gg.hist[0], hk;
+      for(hk=gg.hist.length-1;hk>=0;hk--){ if(now-gg.hist[hk][0]>=70){ h0=gg.hist[hk]; break; } }
+      var v=(y-h0[1])/Math.max(16,now-h0[0]);           /* px per ms */
+      wheelOffset(gg.wheel, 0, true);
+      if(Math.abs(v)>0.6){
+        var extra=Math.round(-v*220/gg.rh), cap=gg.wheel==='time'?72:12;
+        glide(gg.wheel, Math.max(-cap,Math.min(cap,extra)));
+      }
+      return;
+    }
+    if(gg.zoom){
+      var za=calc && !gg.moved && gg.t && gg.t.closest ? gg.t.closest('.zbox a') : null;
+      if(za){ calcTap(za); return; }
+      if(gg.moved) releaseZoom(dx,dy);
+      else if(!(gg.t && zbox.contains(gg.t))) closeZoom();
+      return;
+    }
     if(gg.a) gg.a.className=gg.a.className.replace(/\s*\bdown\b/,'');
     if(gg.dir==='v'){
       box.className='';
@@ -103,7 +344,9 @@
       gg.b.track.className='track';
       page(gg.b, Math.abs(dx)>Math.min(90,W*0.04) ? gg.b.cur+(dx<0?1:-1) : gg.b.cur, true);
     } else if(!gg.dir){
-      tap(gg.a);
+      if(!gg.a && distanceCell(gg.t)) return;
+      var card=!gg.a && gg.t && gg.t.closest ? gg.t.closest('.main .hero, .main .ship') : null;
+      if(card) openZoom(card); else tap(gg.a);
     }
   }
 
@@ -119,6 +362,7 @@
   document.addEventListener('pointercancel',function(){ if(g) up(g.x,g.y); },false);
   document.addEventListener('click',function(e){ e.preventDefault(); },true);
   document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ closeZoom(); return; }
     var b=books[screen];
     if(e.key==='ArrowRight' && b) page(b,b.cur+1,true);
     else if(e.key==='ArrowLeft' && b) page(b,b.cur-1,true);

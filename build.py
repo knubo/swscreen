@@ -54,7 +54,7 @@ mods = card("Skill & Attribute modifiers", table([
     ["Running", "-1D"], ["Crawling", "-1D"], ["Wounded", "-1D"],
     ["Multiple declared actions", "-1D *"], ["Using a Reaction skill", "-1D **"],
     ["Setting blaster on Stun", "-1D"], ["Drawing a weapon", "-1D"],
-]), note="* per handling etter den første &nbsp; ** ekstra for hver gang. Påvirker ikke Strength-kast for skade.")
+]), note="* per action after the first &nbsp; ** extra each time. Does not affect Strength rolls for damage.")
 
 firemod = card("Fire modifiers (optional)", table([
     ["Target Prone", "+5"], ["Target Protected", "+5"],
@@ -97,7 +97,7 @@ weap = card("Weapon chart", table([
     ["submachinegun", "4D", "3-10", "11-50", "51-100"],
     ["Wookiee bowcaster", "4D", "3-10", "11-30", "31-50"],
 ], head=["Weapon", "Damage", "Short", "Medium", "Long"]),
-    note="Range i meter. Under 3 m = point-blank.", cls="wide")
+    note="Range in metres. Under 3 m = point-blank.", cls="wide")
 
 gren = card("Grenades", table([
     ["grenade", "", "3-7", "8-20", "21-40"],
@@ -112,7 +112,7 @@ melee = card("Melee weapons", table([
     ["hands", "STR", 5], ["club", "STR+1D", 5], ["gaderffii", "STR+1D", 5],
     ["spear", "STR+1D+1", 10], ["vibroaxe", "STR+2D", 15],
     ["vibroblade", "STR+1D+2", 15], ["lightsaber", "5D *", 20],
-], head=["Weapon", "Damage", "Difficulty"]), note="* Characters med control-skill legger til skill code i skade.")
+], head=["Weapon", "Damage", "Difficulty"]), note="* Characters with the control skill add their skill code to the damage.")
 
 dmg = card("Damage summary", table([
     ["DR < SR", "stun", "lightly damaged (-1D shields / ionized)"],
@@ -124,15 +124,15 @@ dmg = card("Damage summary", table([
 armor = card("Armor", table([
     ["Stormtrooper armor", "1D"], ["Protective helmet", "+1"],
     ["Protective vest", "+1"], ["Bounty Hunter armor", "1D"],
-], head=["Type", "Code"]), note="Legges til STR for skade, trekkes fra DEX og alle DEX-skills.")
+], head=["Type", "Code"]), note="Added to STR against damage, subtracted from DEX and all DEX skills.")
 
 scatter = card("Grenade scatter", """
 <table class="scatter"><tbody>
 <tr><td>6 ↖</td><td>1 ↑</td><td>2 ↗</td></tr>
-<tr><td>5 ←</td><td class="tgt">MÅL</td><td>3 →</td></tr>
+<tr><td>5 ←</td><td class="tgt">TARGET</td><td>3 →</td></tr>
 <tr><td></td><td>4 ↓</td><td></td></tr>
 </tbody></table>
-<p class="note">Terningtall = retning (1 = i kastretning, forbi målet). Rull avstand i meter etter kastlengde: Short 1D, Medium 2D, Long 3D.</p>""")
+<p class="note">Die roll = direction (1 = in the throwing direction, past the target). Roll the distance in metres by range: Short 1D, Medium 2D, Long 3D.</p>""")
 
 gmod = card("Grenade modifiers (optional)", table([
     "Apertures",
@@ -157,7 +157,7 @@ fall = card("Falling & collisions", table([
     ["Fall (m)", "3-6", "7-12", "13-18", "19-30", "31-50", "51+"],
     ["Collision (km/h)", "5-10", "11-20", "21-50", "51-100", "101-200", "201+"],
     ["Damage", "3D", "4D", "5D", "6D", "8D", "10D"],
-]), note="Rull også offerets Strength.", cls="wide small")
+]), note="Also roll the victim's Strength.", cls="wide small")
 
 # ------------------------------------------------------------------ HELSE & FORCE
 heal = card("Healing", table([
@@ -179,7 +179,7 @@ fprox = card("Force: Proximity", table([
     ["Not in sight, 1-100 m", "+5"], ["101 m - 10 km", "+7"], ["11 - 1000 km", "+10"],
     ["Same planet, > 1000 km", "+15"], ["Same system, other planet", "+20 *"],
     ["Other star system", "+30 *"],
-]), note="* Gjelder kun Farseeing.")
+]), note="* Farseeing only.")
 
 frel = card("Force: Relationship", table([
     ["Close relatives", "–"], ["Close friends", "+2"], ["Friends", "+5"],
@@ -194,12 +194,12 @@ astro = card("Astrogation chart", table([
     ["Major trade route", 3], ["Commonly travelled", 7], ["Lightly travelled", 14],
     ["Infrequently travelled", 21], ["Last travelled > 3 yrs ago", 30], ["Never travelled", "30+"],
     "Modifiers",
-    ["Gas cloud", "+1-14 dager"], ["Star cluster / asteroid field", "+1-14 dager"],
+    ["Gas cloud", "+1-14 days"], ["Star cluster / asteroid field", "+1-14 days"],
     ["Hyperdrive ×½ / ×2", "time ×½ / ×2"],
     "Difficulty",
     ["Standard journey", 15], ["No nav computer", 30], ["Hasty entry", "× 2"],
     ["Light damage", "+5"], ["Heavy damage", "+10"],
-    ["Each extra day taken", "-1"], ["Each day saved", "+1"],
+    ["Each extra hour taken", "-1"], ["Each hour saved", "+1"],
 ]), cls="tall")
 
 mish = card("Astrogation mishap (2D)", table([
@@ -209,22 +209,22 @@ mish = card("Astrogation mishap (2D)", table([
 ]), cls="left")
 
 sysdmg = card("Starship system damage (1D)", table([
-    ["1", "Ion Drives – kan ikke bevege seg"],
-    ["2", "Nav Computer – astrogation 30 (ikke 15)"],
-    ["3", "Hyperdrives – ingen hyperspace"],
-    ["4", "Weapon system – ett våpen (GM velger) ute"],
-    ["5", "Shields – ingen shield-kast"],
+    ["1", "Ion Drives – cannot move"],
+    ["2", "Nav Computer – astrogation 30 (not 15)"],
+    ["3", "Hyperdrives – no hyperspace"],
+    ["4", "Weapon system – one weapon (GM's choice) out"],
+    ["5", "Shields – no shield rolls"],
     ["6", "Lateral Thrusters – maneuverability = 0"],
-]), cls="left", note="Severely damaged ship som får heavy damage igjen: random system ute til reparert.")
+]), cls="left", note="A severely damaged ship that takes heavy damage again: a random system is out until repaired.")
 
 fuel = card("Fuel consumption (1 Mark IV cell)", table([
-    ["Entering hyperspace", "1 cell"], ["6 timer i hyperspace", "1 cell"],
-    ["Måned realspace ops", "1 cell"], ["Time combat maneuvers", "1 cell"],
-    ["Time atmospheric flight", "1 cell"],
-]), note="Stock light freighter har 50 celler.")
+    ["Entering hyperspace", "1 cell"], ["Every 4 hours in hyperspace", "1 cell"],
+    ["Month of realspace ops", "1 cell"], ["Hour of combat maneuvers", "1 cell"],
+    ["Hour of atmospheric flight", "1 cell"],
+]), note="Leaving hyperspace is free. A stock light freighter carries 50 cells.")
 
 gaz_h = ["", "Yavin", "Tatooine", "Endor", "Dantooine", "Dagobah", "Corellia", "Bespin"]
-gaz = card("Astrogation gazetteer (days, standard journey)", table([
+gaz_rows = [
     ["Alderaan", 12, 7, 18, 13, 30, 6, 8],
     ["Bespin", 22, 16, 32, 22, 27, 6, ""],
     ["Corellian*", 14, 4, 17, 12, 31, "", ""],
@@ -232,7 +232,8 @@ gaz = card("Astrogation gazetteer (days, standard journey)", table([
     ["Dantooine", 10, 20, 21, "", "", "", ""],
     ["Endor", 31, 24, "", "", "", "", ""],
     ["Tatooine", 22, "", "", "", "", "", ""],
-], head=gaz_h), note="*Corellian system.", cls="wide small")
+]
+gaz = card("Astrogation gazetteer (days, standard journey)", table(gaz_rows, head=gaz_h), note="*Corellian system.", cls="wide small")
 
 minos_names = ["Adarlon", "Karideph", "Mestra", "Yelsain", "Pergitor", "Gesaril", "Travnin", "Quockra", "Eliad", "Shesharile"]
 minos_d = [
@@ -282,7 +283,7 @@ def barg_expand():
         out.append([r[0]] + cells)
     return out
 bargain = card("Bargain table (buyer's roll ↓ / seller's roll →)", table(
-    barg_expand(), head=["Buyer"] + barg_cols), note="Prosentjustering av grunnpris.", cls="wide small bargain")
+    barg_expand(), head=["Buyer"] + barg_cols), note="Percentage adjustment of the base price.", cls="wide small bargain")
 
 sd_rows = [
     "Low Tech",
@@ -312,7 +313,7 @@ sd_rows = [
 ]
 supdem = card("Supply & demand (level / price per ton)", table(
     sd_rows, head=["", "Stone", "Feudal", "Industr.", "Atomic", "Info.", "Space"]),
-    note="VL/L/M/H/VH = very low … very high. Tall = base credits per tonn for den tech-nivået.", cls="wide small")
+    note="VL/L/M/H/VH = very low … very high. Number = base credits per ton for that tech level.", cls="wide small")
 
 bs = card("Buying/selling difficulty & price", table([
     "Supply (finding cargo)",
@@ -361,7 +362,7 @@ cost2 = card("Cost – Droids & Gear", table([
     ["R2 unit", "1000"], ["3PO unit", "2000"],
     "Miscellaneous",
     ["Comlink", "100"], ["Macrobinoculars", "100"], ["Pocket Computer", "100"],
-    ["Rations, 1 uke", "200"], ["Portable Fusion Gen.", "500"], ["Autochef", "500"],
+    ["Rations, 1 week", "200"], ["Portable Fusion Gen.", "500"], ["Autochef", "500"],
     ["Medpac", "100"],
 ], head=["Item", "Credits"]))
 
@@ -391,17 +392,17 @@ def npc(name, sub, attrs, extra=None, flag=None):
     return s + '</div>'
 
 npcs = [
-    npc("Standard Human", "Bystander (s. 85)", [
-        ("Alle attributter", "2D"), ("Alle skills", "2D"),
+    npc("Standard Human", "Bystander (p. 85)", [
+        ("All attributes", "2D"), ("All skills", "2D"),
     ]),
-    npc("Standard Specialist", "Fagperson (s. 85)", [
-        ("Alle attributter", "2D"), ("Tre skills", "4D (fagfelt + Bargain)"),
-    ], extra="Bounty hunter: mal + 7D. Forslag: Blaster, Dodge, Hide/Sneak, Search, Streetwise."),
-    npc("Imperial Officer", "Forslag – ikke fra bok", [
-        ("Alle attributter", "2D"),
+    npc("Standard Specialist", "Specialist (p. 85)", [
+        ("All attributes", "2D"), ("Three skills", "4D (field + Bargain)"),
+    ], extra="Bounty hunter: template + 7D. Suggested: Blaster, Dodge, Hide/Sneak, Search, Streetwise."),
+    npc("Imperial Officer", "Suggestion, not from the books", [
+        ("All attributes", "2D"),
         ("Command", "4D"), ("Blaster", "4D"), ("Bureaucracy", "4D"),
-        ("Våpen", "Blaster pistol 4D"),
-    ], flag="Bygget på Standard Specialist-regelen. Juster fritt."),
+        ("Weapon", "Blaster pistol 4D"),
+    ], flag="Built on the Standard Specialist rule. Adjust freely."),
 ]
 
 def ship(name, sub, spd, man, hull, shd, rows, wpn):
@@ -415,23 +416,23 @@ def ship(name, sub, spd, man, hull, shd, rows, wpn):
 
 ships = [
     ship("TIE Fighter", "TIE/In · Empire", "5D", "2D", "2D", "–",
-         [("Crew", "1 · cons. 1 dag · ingen hyperdrive")],
+         [("Crew", "1 · cons. 1 day · no hyperdrive")],
          [("2 laser cannons (fire as one)", "FC 2D · Dmg 5D")]),
     ship("X-Wing", "T-65 · Rebels", "4D", "3D", "4D", "1D",
-         [("Crew", "1 (+R2) · cons. 1 uke · hyperdrive ×1, ingen nav")],
+         [("Crew", "1 (+R2) · cons. 1 week · hyperdrive ×1, no nav computer")],
          [("4 laser cannons (as one)", "FC 3D · Dmg 6D"), ("Proton torpedoes", "FC 2D · Dmg 9D")]),
     ship("Y-Wing", "Rebels", "3D+2", "2D", "4D+1", "1D",
-         [("Crew", "2 (+R2) · cons. 1 uke · hyperdrive ×1, ingen nav")],
+         [("Crew", "2 (+R2) · cons. 1 week · hyperdrive ×1, no nav computer")],
          [("Double laser cannon", "FC 2D · Dmg 5D"), ("Double ion cannon (pivot)", "FC 1D · Dmg 3D"),
           ("Proton torpedoes", "FC 2D · Dmg 9D")]),
-    ship("Millennium Falcon", "Modifisert light freighter", "4D", "1D", "6D", "3D",
-         [("Crew", "2 · pass. 6 · cargo 100 t · cons. 2 mnd"), ("Hyperdrive", "×½ · nav computer · backup")],
+    ship("Millennium Falcon", "Modified light freighter", "4D", "1D", "6D", "3D",
+         [("Crew", "2 · pass. 6 · cargo 100 t · cons. 2 months"), ("Hyperdrive", "×½ · nav computer · backup")],
          [("2 quad laser cannons", "FC 3D · Dmg 6D"), ("Concussion missiles", "FC 3D · Dmg 10D")]),
-    ship("Stock Light Freighter", "Standard handelsskip", "2D", "0", "4D", "–",
-         [("Crew", "2 · pass. 6 · cargo 100 t · cons. 2 mnd"), ("Hyperdrive", "×2 · nav computer · backup")],
+    ship("Stock Light Freighter", "Standard trader", "2D", "0", "4D", "–",
+         [("Crew", "2 · pass. 6 · cargo 100 t · cons. 2 months"), ("Hyperdrive", "×2 · nav computer · backup")],
          [("Laser cannon", "FC 2D · Dmg 4D")]),
-    ship("Imperial Customs Frigate", "Toll / patrulje", "4D", "1D", "5D", "3D",
-         [("Crew", "16 · brig 6 · cargo 200 t · cons. 6 mnd"), ("Hyperdrive", "×1 · nav computer · backup")],
+    ship("Imperial Customs Frigate", "Customs / patrol", "4D", "1D", "5D", "3D",
+         [("Crew", "16 · brig 6 · cargo 200 t · cons. 6 months"), ("Hyperdrive", "×1 · nav computer · backup")],
          [("4 laser cannons", "FC 2D · Dmg 5D"), ("Proton torpedoes", "FC 2D · Dmg 9D")]),
 ]
 
@@ -487,7 +488,7 @@ css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css')
 js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'app.js'), encoding='utf-8').read()
 
 doc = u'''<!DOCTYPE html>
-<html lang="no">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Star Wars D6 – GM Screen</title>
@@ -544,8 +545,14 @@ for n, (g, l) in enumerate(labels):
 emenu_t += '<a href="#" class="go" data-go="2">&#9662; Characters</a>'
 emenu_c = '<a href="#" class="go" data-go="1">&#9652; Tables</a>' + ''.join('<a href="#" data-i="%d">%s</a>' % (i, E(n)) for i, (n, _) in enumerate(chars))
 ecards = ''.join('<div class="cd">%s</div>' % ('<div class="cols">' + ''.join('<div class="col" style="flex:%s 1 0px">%s</div>' % (f, ''.join(cs)) for f, cs in cols) + '</div>') for n, cols in chars)
+# distance tables for the travel calculator (same order as the cards on the Distances slide)
+import json
+dist_json = json.dumps([
+    {"unit": "d", "rows": [r[0] for r in gaz_rows], "cols": gaz_h, "cells": [[""] + r[1:] for r in gaz_rows]},
+    {"unit": "h", "rows": minos_names, "cols": [""] + minos_names, "cells": [[""] + r for r in minos_d]},
+], ensure_ascii=False)
 edoc = u'''<!DOCTYPE html>
-<html lang="no" data-theme="%s" data-bright="%d">
+<html lang="en" data-theme="%s" data-bright="%d">
 <head>
 <meta charset="utf-8">
 <title>Star Wars D6 – GM Screen (Xeneon Edge)</title>
@@ -562,6 +569,7 @@ edoc = u'''<!DOCTYPE html>
 %s
 %s
 </div>
+<div id="zoom"><div class="zbox"></div></div>
 <div id="dim"></div>
 <script>
 %s
@@ -571,6 +579,6 @@ edoc = u'''<!DOCTYPE html>
 ''' % (TH.DEFAULT_THEME, TH.DEFAULT_BRIGHTNESS, TH.theme_css(), TH.css_vars(css),
        TH.css_vars(open(os.path.join(here, 'edge', 'edge.css'), encoding='utf-8').read()),
        TH.settings_html(E), edge_screen(emenu_t, body), edge_screen(emenu_c, ecards),
-       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read())
+       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read().replace('/*DIST*/null', dist_json))
 open(os.path.join(here, 'edge.html'), 'w', encoding='utf-8').write(edoc)
 print("wrote", os.path.join(here, 'edge.html'))
