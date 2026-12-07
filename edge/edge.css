@@ -47,7 +47,7 @@ html,body{width:100%;height:100%;touch-action:none;overscroll-behavior:none;curs
 .li i{flex:1 1 0;min-width:.6em;border-bottom:1px dotted var(--dots);margin:0 .3em .25em}
 .li b{white-space:nowrap;font-weight:800;color:var(--hi)}
 .hero td,.ship td{font-weight:500}
-.main .hero,.main .ship{cursor:pointer}
+.main .hero:not(.nt),.main .ship{cursor:pointer}
 
 /* big view of one card: tap outside to close */
 #zoom{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:50;display:none}
@@ -99,3 +99,88 @@ html,body{width:100%;height:100%;touch-action:none;overscroll-behavior:none;curs
 .barg .bgc{align-items:stretch;text-align:center}
 .cb .huge2{font-size:2.4em;font-weight:900;color:var(--hi);line-height:1.1;margin:.3em 0 .1em}
 .barg .bgc .tbtns{margin-top:auto}
+
+/* NPC damage screen */
+.side a.sq{flex-direction:column;align-items:flex-start;justify-content:center}
+.side a.sq small{font-size:11px;font-weight:600;text-transform:none;letter-spacing:0;opacity:.75;margin-top:3px}
+.dmg{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px 22px 16px}
+.dtop{display:flex;align-items:center;gap:28px;height:56px;flex:0 0 auto}
+.tally{display:flex;gap:40px;font-size:20px;color:var(--dim);font-weight:700;align-items:baseline}
+.tally span{display:flex;gap:10px;align-items:baseline}
+.tally b{font-size:32px;font-weight:900}
+.tally .tH b{color:var(--txt)} .tally .tW b{color:var(--acc)} .tally .tM b{color:var(--warn)} .tally .tD b{color:var(--faint)}
+.tally .up{margin-left:20px} .tally .up b{color:var(--hi)}
+.rst{margin-left:auto;padding:12px 20px;border:1px solid var(--line);border-radius:8px;color:var(--dim);text-decoration:none;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.rst.arm{color:var(--ink);background:var(--warn);border-color:var(--warn)}
+.grid{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.nrow{flex:1 1 0;min-height:0;display:flex;gap:10px}
+.nt{flex:1 1 0;min-width:0;position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border-radius:8px;border:2px solid var(--line);overflow:hidden}
+.nt i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:30px;font-weight:900;pointer-events:none;z-index:1}
+.nt .q{display:flex;padding:5px 9px;color:inherit;text-decoration:none;font-size:15px;font-weight:800;opacity:.35}
+.nt .q:nth-child(3),.nt .q:nth-child(5){justify-content:flex-end}
+.nt .q:nth-child(4),.nt .q:nth-child(5){align-items:flex-end}
+.nt .q.on{opacity:1;font-size:19px}
+.nt .q+.q{border-left:1px dotted var(--line)}
+.nt .q:nth-child(4){border-left:0}
+.nt .q:nth-child(4),.nt .q:nth-child(5){border-top:1px dotted var(--line)}
+/* state colours */
+.nt.sH{background:var(--card);color:var(--txt2)}
+.nt.sW{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.nt.sM{background:var(--warn);color:var(--ink);border-color:var(--warn)}
+.nt.sD{background:var(--ink);color:var(--faint);border-color:var(--line2)}
+.nt.sW .q,.nt.sM .q{border-color:rgba(0,0,0,.25) !important}
+
+/* hero and boss pages */
+.grid .empty{margin:auto;color:var(--dim);font-size:20px}
+.nt.hero{background-color:var(--card)}
+.nt.hero i{inset:0;transform:none;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 20px}
+.nt .pf{flex:1 1 0;min-height:0;width:100%;background-size:contain;background-position:center;background-repeat:no-repeat;border-radius:6px}
+.nt.sD .pf{filter:grayscale(1) brightness(.35)}
+.nt.sM .pf{filter:grayscale(.6) brightness(.7)}
+.nt i em{font-style:normal;font-size:24px;font-weight:900;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.g-heroes .nt .q,.nt.boss .q{font-size:26px;padding:10px 16px}
+.g-heroes .nt .q.on,.nt.boss .q.on{font-size:34px}
+.bossw{flex:1 1 0;min-height:0;display:flex;gap:16px}
+.nt.boss{flex:0 0 34%}
+.nt.boss i em{font-size:64px}
+.mins{flex:1 1 0;display:flex;flex-direction:column;gap:10px}
+/* hero tiles keep the portrait readable: the state shows in a thick frame and the name colour */
+.nt.hero{color:var(--txt2) !important;border-width:4px}
+.nt.hero.sW{border-color:var(--acc)} .nt.hero.sW i em{color:var(--acc)}
+.nt.hero.sM{border-color:var(--warn)} .nt.hero.sM i em{color:var(--warn)}
+.nt.hero.sD i em{color:var(--faint);text-decoration:line-through}
+.nt.hero .q{border-color:transparent !important}
+.nt.hero .q.on{color:var(--hi)}
+.nt.hero.sW .q.on{color:var(--acc)} .nt.hero.sM .q.on{color:var(--warn)}
+/* dead: a red cross over the whole tile */
+.nt.sD::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(to top right,transparent calc(50% - 3px),#c0392b calc(50% - 3px),#c0392b calc(50% + 3px),transparent calc(50% + 3px)),
+             linear-gradient(to bottom right,transparent calc(50% - 3px),#c0392b calc(50% - 3px),#c0392b calc(50% + 3px),transparent calc(50% + 3px));opacity:.85}
+.nt.hero.sD::after{background:linear-gradient(to top right,transparent calc(50% - 5px),#c0392b calc(50% - 5px),#c0392b calc(50% + 5px),transparent calc(50% + 5px)),
+             linear-gradient(to bottom right,transparent calc(50% - 5px),#c0392b calc(50% - 5px),#c0392b calc(50% + 5px),transparent calc(50% + 5px))}
+/* heroes: two rows, full-bleed portraits, name on a shade at the bottom */
+.g-heroes .nrow{justify-content:flex-start;gap:16px}
+.g-heroes .nt.hero{flex:0 0 auto;height:100%;aspect-ratio:1/1}
+.g-heroes .nt.hero i{padding:0}
+.g-heroes .nt .pf{position:absolute;inset:0;width:auto;background-size:cover;background-position:center 25%;border-radius:4px}
+.g-heroes .nt.hero i em{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 12px 12px;text-align:center;font-size:22px;color:#e8e6df;background:linear-gradient(to top,rgba(0,0,0,.85),transparent)}
+.g-heroes .nt.hero .q{position:relative;z-index:3;color:#e8e6df;text-shadow:0 1px 4px #000,0 0 8px #000;opacity:.55;font-size:24px}
+.g-heroes .nt.hero .q.on{opacity:1;font-size:34px}
+.g-heroes .nt.hero.sW i em{color:#ffd54a} .g-heroes .nt.hero.sM i em{color:#ff8a65}
+.g-heroes .nt.hero.sW .q.on{color:#ffd54a} .g-heroes .nt.hero.sM .q.on{color:#ff8a65}
+.g-heroes .nt.hero.sW,.g-heroes .nt.hero.sM{border-width:6px}
+.g-heroes .nt.hero i em{padding:40px 58px 16px;font-size:20px;white-space:normal;line-height:1.15}
+
+/* skills screen */
+.sklscr .side a.on{flex:1 1 0}
+.skl{position:absolute;inset:0;display:flex;gap:14px;padding:16px 20px}
+.skc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.skc:nth-child(3),.skc:nth-child(6){flex:1.25 1 0}
+.skc:nth-child(5),.skc:nth-child(7){flex:.75 1 0}
+.skc h3{margin:0;padding:10px 14px;background:var(--acc);color:var(--ink);font-size:20px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:baseline}
+.skc h3 span{font-size:14px;opacity:.6}
+.skc ul{list-style:none;margin:0;padding:6px 0;flex:1 1 0;display:flex;flex-direction:column}
+.skc li{flex:0 1 32px;max-height:32px;display:flex;align-items:center;padding:0 14px;font-size:19px;color:var(--txt);border-bottom:1px solid var(--rowline);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skc li:nth-child(even){background:var(--row)}
+.skl{transition:transform .18s ease-out}
+.skl.zoomed{transform:scale(1.6)}

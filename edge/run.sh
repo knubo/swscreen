@@ -6,4 +6,5 @@ cd "$(dirname "$0")"
 if [ ! -x EdgeTouch ] || [ EdgeTouch.swift -nt EdgeTouch ]; then
   swiftc -O -swift-version 5 -o EdgeTouch EdgeTouch.swift
 fi
+export OS_ACTIVITY_MODE=disable
 exec ./EdgeTouch --show "$(cd .. && pwd)/edge.html" "$@"

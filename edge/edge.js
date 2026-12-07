@@ -272,7 +272,7 @@
 
   var st=load();
   var box=document.getElementById('screens'), scrs=box.children, dim=document.getElementById('dim');
-  var screen=1;   /* 0 profiles, 1 tables, 2 characters */
+  var screen=2;   /* 0 profiles, 1 skills, 2 tables, 3 NPC damage, 4 characters */
 
   /* ---- pages within the tables and characters screens */
   var books=[];
@@ -314,8 +314,75 @@
   function setTheme(t){ document.documentElement.setAttribute('data-theme',t); st.theme=t; mark(themes,'data-t',t); save(); }
   function setBright(b){ b=parseInt(b,10)||100; dim.style.opacity=String((100-b)/100); st.bright=b; mark(levels,'data-b',b); save(); }
 
+  /* ---- damage tracker: each figure is H(ealthy) W(ounded) M(ortally wounded) D(ead).
+     Pages: heroes (from the portrait folder), squads of 50, a boss with 10 minions, misc counters of 50. */
+  var DMG=/*DMG*/null || {pages:['sq1'],heroes:[]};
+  var ROW=10, rstTimer=null, QUAD='HWMD';
+  var SIZE={heroes:Math.max(1,DMG.heroes.length), boss:11};
+  var nscr=document.querySelector('.npcscr'), grid=nscr.querySelector('.grid'), tally=nscr.querySelector('.tally');
+  var sqLinks=nscr.querySelectorAll('[data-sq]'), rst=nscr.querySelector('[data-rs]');
+  function pkey(i){ return DMG.pages[i]; }
+  function psize(i){ return SIZE[pkey(i)]||50; }
+  function blank(n){ return new Array(n+1).join('H'); }
+  if(!st.dmg) st.dmg={};
+  if(st.sqs){ if(st.sqs[0]) st.dmg.sq1=st.sqs[0]; if(st.sqs[1]) st.dmg.sq2=st.sqs[1]; delete st.sqs; delete st.sq; }
+  for(var z=0;z<DMG.pages.length;z++){ var zk=pkey(z), zn=psize(z), zs=st.dmg[zk]||''; st.dmg[zk]=(zs+blank(zn)).slice(0,zn); }
+  var sq=Math.min(st.dpage||0,DMG.pages.length-1);
+  function counts(str){ var c={H:0,W:0,M:0,D:0}, i; for(i=0;i<str.length;i++) c[str.charAt(i)]++; return c; }
+  function tile(i,c,label,cls){
+    var h='<div class="nt s'+c+(cls?' '+cls:'')+'"><i>'+label+'</i>', qn, L;
+    for(qn=0;qn<4;qn++){ L=QUAD.charAt(qn); h+='<a href="#" class="q'+(L===c?' on':'')+'" data-n="'+i+'" data-s="'+L+'">'+L+'</a>'; }
+    return h+'</div>';
+  }
+  function renderNpc(){
+    var k=pkey(sq), str=st.dmg[k], n=str.length, h='', r, i, c;
+    grid.className='grid g-'+k.replace(/\d+$/,'');
+    if(k==='heroes'){
+      /* two rows of portraits; tiles keep the picture's shape and leave the rest of the row free */
+      var per=Math.ceil(DMG.heroes.length/2);
+      if(!DMG.heroes.length) h+='<p class="empty">No portraits found in ~/Documents/StarWars/chars</p>';
+      for(r=0;r<2 && r*per<DMG.heroes.length;r++){
+        h+='<div class="nrow">';
+        for(i=r*per;i<Math.min(DMG.heroes.length,r*per+per);i++) h+=tile(i,str.charAt(i),'<span class="pf pf'+i+'"></span><em>'+esc(DMG.heroes[i])+'</em>','hero');
+        h+='</div>';
+      }
+    } else if(k==='boss'){
+      h='<div class="bossw">'+tile(0,str.charAt(0),'<em>Boss</em>','boss')+'<div class="mins">';
+      for(r=0;r<2;r++){ h+='<div class="nrow">'; for(i=1+r*5;i<6+r*5;i++) h+=tile(i,str.charAt(i),String(i)); h+='</div>'; }
+      h+='</div></div>';
+    } else {
+      for(r=0;r<n/ROW;r++){ h+='<div class="nrow">'; for(i=r*ROW;i<r*ROW+ROW;i++) h+=tile(i,str.charAt(i),String(i+1)); h+='</div>'; }
+    }
+    grid.innerHTML=h;
+    c=counts(str);
+    tally.innerHTML='<span class="tH">Healthy <b>'+c.H+'</b></span><span class="tW">Wounded <b>'+c.W+'</b></span><span class="tM">Mortally wounded <b>'+c.M+'</b></span><span class="tD">Dead <b>'+c.D+'</b></span>'+
+      '<span class="up">Standing <b>'+(c.H+c.W)+'</b> / '+n+'</span>';
+    for(i=0;i<sqLinks.length;i++){
+      var ci=counts(st.dmg[pkey(i)]), touched=ci.H<psize(i);
+      sqLinks[i].className='sq'+(i===sq?' on':'');
+      sqLinks[i].querySelector('small').innerHTML=touched?(ci.H+ci.W)+' standing':'';
+    }
+    rst.className='rst'; rst.innerHTML='Reset page';
+  }
+  function setNpc(i,v){ var k=pkey(sq), str=st.dmg[k]; st.dmg[k]=str.slice(0,i)+v+str.slice(i+1); }
+  function npcTap(a){
+    if(a.hasAttribute('data-n')) setNpc(+a.getAttribute('data-n'), a.getAttribute('data-s'));
+    else if(a.hasAttribute('data-sq')){ sq=+a.getAttribute('data-sq'); st.dpage=sq; }
+    else if(a.hasAttribute('data-rs')){
+      if(rst.className.indexOf('arm')<0){
+        rst.className='rst arm'; rst.innerHTML='Tap again to reset';
+        clearTimeout(rstTimer); rstTimer=setTimeout(function(){ rst.className='rst'; rst.innerHTML='Reset page'; },3000);
+        return true;
+      }
+      clearTimeout(rstTimer); st.dmg[pkey(sq)]=blank(psize(sq));
+    } else return false;
+    save(); renderNpc(); return true;
+  }
+  renderNpc();
+
   function tap(a){
     if(!a) return;
+    if(nscr.contains(a) && npcTap(a)) return;
     if(a.hasAttribute('data-go')) go(parseInt(a.getAttribute('data-go'),10),true);
     else if(a.hasAttribute('data-t')) setTheme(a.getAttribute('data-t'));
     else if(a.hasAttribute('data-b')) setBright(a.getAttribute('data-b'));
@@ -336,9 +403,23 @@
     g={x:x, y:y, a:a, t:target, dir:null, b:b, inMain:!!(b && target && b.main.contains(target))};
     if(b) W=b.main.getBoundingClientRect().width||1;
     if(a) a.className+=' down';
+    /* skills screen: press and hold to magnify where the finger is; slide to pan, let go to return */
+    if(skl && skl.parentNode.contains(target)){
+      var hg=g;
+      hg.holdT=setTimeout(function(){ if(g!==hg) return; hg.hold=true; loupe(hg.x,hg.y); skl.className='skl zoomed'; },280);
+    }
+  }
+  var skl=document.querySelector('.sklscr .skl');
+  function loupe(x,y){
+    /* measure the unscaled parent: the zoomed element's own box is already enlarged */
+    var r=skl.parentNode.getBoundingClientRect();
+    var ox=Math.max(0,Math.min(r.width,x-r.left)), oy=Math.max(0,Math.min(r.height,y-r.top));
+    skl.style.transformOrigin=ox+'px '+oy+'px';
   }
   function move(x,y){
     if(!g) return;
+    if(g.hold){ loupe(x,y); return; }
+    if(g.holdT && (Math.abs(x-g.x)>12 || Math.abs(y-g.y)>12)){ clearTimeout(g.holdT); g.holdT=null; }
     if(g.zoom && g.wheel){
       /* finger up = next place / more time; the strip follows the finger between steps */
       var wdy=y-g.y, k=-Math.round(wdy/g.rh);
@@ -366,6 +447,8 @@
   }
   function up(x,y){
     if(!g) return;
+    if(g.holdT) clearTimeout(g.holdT);
+    if(g.hold){ skl.className='skl'; if(g.a) g.a.className=g.a.className.replace(/\s*\bdown\b/,''); g=null; return; }
     var dx=x-g.x, dy=y-g.y, gg=g;
     g=null;
     if(gg.zoom && gg.wheel){
@@ -401,7 +484,7 @@
       page(gg.b, Math.abs(dx)>Math.min(90,W*0.04) ? gg.b.cur+(dx<0?1:-1) : gg.b.cur, true);
     } else if(!gg.dir){
       if(!gg.a && (distanceCell(gg.t) || bargainCell(gg.t))) return;
-      var card=!gg.a && gg.t && gg.t.closest ? gg.t.closest('.main .hero, .main .ship') : null;
+      var card=!gg.a && gg.t && gg.t.closest ? gg.t.closest('.main .hero:not(.nt), .main .ship') : null;
       if(card) openZoom(card); else tap(gg.a);
     }
   }
@@ -436,7 +519,7 @@
   setBright(st.bright||document.documentElement.getAttribute('data-bright'));
   for(s=0;s<books.length;s++) if(books[s]) books[s].cur=parseInt(st[books[s].key],10)||0;
   var hm=/^#(\d)(?:-(\d+))?$/.exec(location.hash||'');  /* for testing: edge.html#1-5 = tables page 5 */
-  var start=hm ? parseInt(hm[1],10) : (st.screen===undefined ? 1 : st.screen);
+  var start=hm ? parseInt(hm[1],10) : (st.screen===undefined ? 2 : st.screen);
   if(hm && hm[2] && books[start]) books[start].cur=parseInt(hm[2],10);
   go(start,false);
 })();

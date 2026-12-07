@@ -17,7 +17,7 @@ Edge brukes som utvidet skjerm. macOS støtter ikke berøringsskjermer, og legge
 
 - `edge/run.sh` – bygger `EdgeTouch` ved behov og viser `edge.html` i fullskjerm på Edge. Trykk går rett inn i siden (musepekeren flytter seg ikke).
 - `edge/EdgeTouch` uten `--show` – gjør trykk om til museklikk/-dra på Edge-skjermen, og musepekeren hopper tilbake etterpå.
-- Valg: `--debug` (vis rådata fra berøringsskjermen), `--swap-xy --invert-x --invert-y` (rotert/speilet), `--keep-cursor`, `--no-seize`.
+- Valg: `--debug` (vis hvert trykk), `--debug-raw` (også rådata fra berøringsskjermen), `--swap-xy --invert-x --invert-y` (rotert/speilet), `--keep-cursor`, `--no-seize`.
 - `edge.html` – GM-skjermen for 2560×720: meny til venstre, sveip til venstre/høyre, piltaster fungerer også. Test-lenker: `edge.html#t5`, `#c3`.
 - Første gang: gi Terminal (eller appen som kjører det) **Input Monitoring** (og **Accessibility** hvis du bruker den uten `--show`) under Systeminnstillinger → Personvern og sikkerhet.
 - Sett Edge til 2560×720 i Systeminnstillinger → Skjermer (den står nå på 1920×1080).

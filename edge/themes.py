@@ -70,4 +70,4 @@ def settings_html(esc):
     levels = ''.join('<a href="#" class="br" data-b="%d">%d %%</a>' % (b, b) for b in BRIGHTNESS)
     return ('<div class="set"><h2>Colour profile</h2><div class="ths">%s</div>'
             '<h2>Brightness</h2><div class="brs">%s</div>'
-            '<p class="hint">Swipe up for tables &#9662;</p></div>' % (tiles, levels))
+            '<p class="hint">Swipe up for skills &#9662;</p></div>' % (tiles, levels))

@@ -23,6 +23,7 @@ struct Options {
     var screenName = "XENEON"
     var show: String? = nil
     var debug = false
+    var raw = false
     var seize = true
     var keepCursor = false
     var digitizer = false                 // read the digitizer interface instead of the mouse one
@@ -39,7 +40,8 @@ func usage() -> Never {
       --digitizer       use the digitizer interface instead of the mouse interface
       --swap-xy --invert-x --invert-y   fix rotated or mirrored touch
       --vid HEX --pid HEX  other touch controller (default 27C0 / 0859)
-      --debug           print every value from the touch controller
+      --debug           print each touch (down / move / up) and system messages
+      --debug-raw       as --debug, plus every raw value from the touch controller
     """)
     exit(2)
 }
@@ -61,10 +63,16 @@ do {
         case "--vid": opts.vid = Int(next(), radix: 16) ?? opts.vid
         case "--pid": opts.pid = Int(next(), radix: 16) ?? opts.pid
         case "--debug": opts.debug = true
+        case "--debug-raw": opts.debug = true; opts.raw = true
         default: usage()
         }
     }
 }
+
+// Without --debug, hide the system frameworks' own chatter (WebKit, AppKit and
+// HID messages written to stderr). Our messages go to stdout and are kept.
+if !opts.debug, let null = fopen("/dev/null", "w") { dup2(fileno(null), STDERR_FILENO) }
+setenv("OS_ACTIVITY_MODE", "disable", 0)
 
 func log(_ s: String) {
     let f = DateFormatter(); f.dateFormat = "HH:mm:ss"
@@ -117,7 +125,7 @@ func flush() {
         if phase == "move" && p == lastPoint { return }
         lastPoint = p
         wv.evaluateJavaScript("window.edgeTouch && window.edgeTouch('\(phase)', \(p.x), \(p.y))", completionHandler: nil)
-        if opts.debug { log("page \(phase) \(p)") }
+        if opts.debug && (phase != "move" || opts.raw) { log("page \(phase) \(p)") }
         return
     }
 
@@ -142,7 +150,7 @@ func flush() {
         }
     }
     lastPoint = p
-    if opts.debug { log("mouse \(phase) \(p)") }
+    if opts.debug && (phase != "move" || opts.raw) { log("mouse \(phase) \(p)") }
 }
 
 // All values of one HID report arrive in one go; handle them together afterwards.
@@ -162,7 +170,7 @@ let valueCallback: IOHIDValueCallback = { _, _, _, value in
     let v = IOHIDValueGetIntegerValue(value)
     let dev = IOHIDElementGetDevice(el)
     let devPage = intProp(dev, kIOHIDPrimaryUsagePageKey)
-    if opts.debug {
+    if opts.raw {
         log(String(format: "dev %02X:%02X  page %02X usage %02X  value %d", devPage, intProp(dev, kIOHIDPrimaryUsageKey), page, use, v))
     }
     // The controller reports each touch on two interfaces; use only one of them.

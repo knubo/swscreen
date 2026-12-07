@@ -537,13 +537,75 @@ import themes as TH
 def edge_screen(menu, track):
     return '<section class="scr"><div class="side">%s</div><div class="main"><div class="track">%s</div></div><div class="dots"></div></section>' % (menu, track)
 
-emenu_t = '<a href="#" class="go" data-go="0">&#9652; Profiler</a>'
+emenu_t = '<a href="#" class="go" data-go="1">&#9652; Skills</a>'
 prev = None
 for n, (g, l) in enumerate(labels):
     emenu_t += '<a href="#" data-i="%d" class="%s">%s</a>' % (n, 'gs' if (g != prev and n) else '', E(l))
     prev = g
-emenu_t += '<a href="#" class="go" data-go="2">&#9662; Characters</a>'
-emenu_c = '<a href="#" class="go" data-go="1">&#9652; Tables</a>' + ''.join('<a href="#" data-i="%d">%s</a>' % (i, E(n)) for i, (n, _) in enumerate(chars))
+emenu_t += '<a href="#" class="go" data-go="3">&#9662; NPC damage</a>'
+emenu_c = '<a href="#" class="go" data-go="3">&#9652; NPC damage</a>' + ''.join('<a href="#" data-i="%d">%s</a>' % (i, E(n)) for i, (n, _) in enumerate(chars))
+# Skills screen: every skill in Star Wars D6 2nd edition (R&E), by attribute.
+# (A) = advanced skill. Disguise is included because the campaign's sheets use it.
+SKILLS = [
+    ("Dexterity", ["Archaic guns", "Blaster", "Blaster artillery", "Bowcaster", "Brawling parry", "Dodge", "Firearms",
+                   "Grenade", "Lightsaber", "Melee combat", "Melee parry", "Missile weapons", "Pick pocket", "Running",
+                   "Thrown weapons", "Vehicle blasters"]),
+    ("Knowledge", ["Alien species", "Bureaucracy", "Business", "Cultures", "Intimidation", "Languages", "Law enforcement",
+                   "Planetary systems", "Scholar", "Streetwise", "Survival", "Tactics", "Value", "Willpower"]),
+    ("Mechanical", ["Archaic starship piloting", "Astrogation", "Beast riding", "Capital ship gunnery", "Capital ship piloting",
+                    "Capital ship shields", "Communications", "Ground vehicle operation", "Hover vehicle operation",
+                    "Jet pack operation", "Powersuit operation", "Repulsorlift operation", "Sensors", "Space transports",
+                    "Starfighter piloting", "Starship gunnery", "Starship shields", "Swoop operation", "Walker operation"]),
+    ("Perception", ["Bargain", "Command", "Con", "Disguise", "Forgery", "Gambling", "Hide", "Investigation", "Persuasion",
+                    "Search", "Sneak"]),
+    ("Strength", ["Brawling", "Climbing/jumping", "Lifting", "Stamina", "Swimming"]),
+    ("Technical", ["Armor repair", "Blaster repair", "Capital starship repair", "Capital starship weapon repair",
+                   "Computer programming/repair", "Demolitions", "Droid programming", "Droid repair", "First aid",
+                   "Ground vehicle repair", "Hover vehicle repair", "Medicine (A)", "Repulsorlift repair", "Security",
+                   "Space transports repair", "Starfighter repair", "Starship weapon repair", "Walker repair"]),
+    ("Force", ["Control", "Sense", "Alter"]),
+]
+skills_main = '<div class="skl">' + ''.join(
+    '<div class="skc"><h3>%s <span>%d</span></h3><ul>%s</ul></div>' % (E(a), len(l), ''.join('<li>%s</li>' % E(x) for x in l))
+    for a, l in SKILLS) + '</div>'
+emenu_s = ('<a href="#" class="go" data-go="0">&#9652; Profiles</a><a href="#" class="on">Skills</a>'
+           '<a href="#" class="go" data-go="2">&#9662; Tables</a>')
+
+# Damage tracker screen. Heroes come from the adventure's portrait folder
+# (one per picture; "Name_variant" files are skipped when "Name" exists).
+import base64, json, re, subprocess, tempfile
+HERO_DIR = os.path.expanduser('~/Documents/StarWars/chars')
+def hero_list():
+    if not os.path.isdir(HERO_DIR):
+        return []
+    files = {}
+    for f in sorted(os.listdir(HERO_DIR)):
+        stem, ext = os.path.splitext(f)
+        if ext.lower() in ('.png', '.jpg', '.jpeg') and stem.lower() != 'solid_white':
+            files.setdefault(stem, f)
+    out = []
+    for stem, f in files.items():
+        if any(stem.startswith(o + '_') for o in files if o != stem):
+            continue
+        name = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', stem.replace('_', ' '))
+        img = ''
+        with tempfile.TemporaryDirectory() as td:
+            t = os.path.join(td, 't.jpg')
+            r = subprocess.run(['sips', '-Z', '420', '-s', 'format', 'jpeg', '-s', 'formatOptions', '70',
+                                os.path.join(HERO_DIR, f), '--out', t], capture_output=True)
+            if r.returncode == 0 and os.path.exists(t):
+                img = 'data:image/jpeg;base64,' + base64.b64encode(open(t, 'rb').read()).decode()
+        out.append((name, img))
+    return out
+dmg_heroes = hero_list()
+dmg_pages = [('heroes', 'Heroes'), ('sq1', 'Squad 1'), ('sq2', 'Squad 2'), ('boss', 'Boss + 10'), ('m1', 'Misc 1'), ('m2', 'Misc 2')]
+emenu_n = ('<a href="#" class="go" data-go="2">&#9652; Tables</a>' +
+           ''.join('<a href="#" class="sq" data-sq="%d"><span>%s</span><small></small></a>' % (i, E(l)) for i, (k, l) in enumerate(dmg_pages)) +
+           '<a href="#" class="go" data-go="4">&#9662; Characters</a>')
+hero_css = ''.join('.pf%d{background-image:url(%s)}' % (i, img) for i, (n, img) in enumerate(dmg_heroes) if img)
+dmg_json = json.dumps({"pages": [k for k, l in dmg_pages], "heroes": [n for n, img in dmg_heroes]}, ensure_ascii=False)
+npc_main = ('<div class="dmg"><div class="dtop"><div class="tally"></div>'
+            '<a href="#" class="rst" data-rs="1">Reset page</a></div><div class="grid"></div></div>')
 ecards = ''.join('<div class="cd">%s</div>' % ('<div class="cols">' + ''.join('<div class="col" style="flex:%s 1 0px">%s</div>' % (f, ''.join(cs)) for f, cs in cols) + '</div>') for n, cols in chars)
 # distance tables for the travel calculator (same order as the cards on the Distances slide)
 import json
@@ -561,12 +623,15 @@ edoc = u'''<!DOCTYPE html>
 %s
 %s
 %s
+%s
 </style>
 </head>
 <body>
 <div id="screens">
 <section class="scr">%s</section>
+<section class="scr sklscr"><div class="side">%s</div><div class="main">%s</div></section>
 %s
+<section class="scr npcscr"><div class="side">%s</div><div class="main">%s</div></section>
 %s
 </div>
 <div id="zoom"><div class="zbox"></div></div>
@@ -577,8 +642,8 @@ edoc = u'''<!DOCTYPE html>
 </body>
 </html>
 ''' % (TH.DEFAULT_THEME, TH.DEFAULT_BRIGHTNESS, TH.theme_css(), TH.css_vars(css),
-       TH.css_vars(open(os.path.join(here, 'edge', 'edge.css'), encoding='utf-8').read()),
-       TH.settings_html(E), edge_screen(emenu_t, body), edge_screen(emenu_c, ecards),
-       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read().replace('/*DIST*/null', dist_json))
+       TH.css_vars(open(os.path.join(here, 'edge', 'edge.css'), encoding='utf-8').read()), hero_css,
+       TH.settings_html(E), emenu_s, skills_main, edge_screen(emenu_t, body), emenu_n, npc_main, edge_screen(emenu_c, ecards),
+       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read().replace('/*DIST*/null', dist_json).replace('/*DMG*/null', dmg_json))
 open(os.path.join(here, 'edge.html'), 'w', encoding='utf-8').write(edoc)
 print("wrote", os.path.join(here, 'edge.html'))
