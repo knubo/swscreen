@@ -537,13 +537,19 @@ import themes as TH
 def edge_screen(menu, track):
     return '<section class="scr"><div class="side">%s</div><div class="main"><div class="track">%s</div></div><div class="dots"></div></section>' % (menu, track)
 
-emenu_t = '<a href="#" class="go" data-go="1">&#9652; Skills</a>'
+emenu_t = '<a href="#" class="go" data-go="2">&#9652; Skills</a>'
 prev = None
 for n, (g, l) in enumerate(labels):
     emenu_t += '<a href="#" data-i="%d" class="%s">%s</a>' % (n, 'gs' if (g != prev and n) else '', E(l))
     prev = g
-emenu_t += '<a href="#" class="go" data-go="3">&#9662; NPC damage</a>'
-emenu_c = '<a href="#" class="go" data-go="3">&#9652; NPC damage</a>' + ''.join('<a href="#" data-i="%d">%s</a>' % (i, E(n)) for i, (n, _) in enumerate(chars))
+emenu_t += '<a href="#" class="go" data-go="4">&#9662; NPC damage</a>'
+emenu_c = '<a href="#" class="go" data-go="4">&#9652; NPC damage</a>' + ''.join('<a href="#" data-i="%d">%s</a>' % (i, E(n)) for i, (n, _) in enumerate(chars))
+# Force powers screen (texts from Force_Powers.pdf, extracted to edge/force_powers.json)
+emenu_f = ('<a href="#" class="go" data-go="0">&#9652; Profiles</a><a href="#" class="on">Force powers</a>'
+           '<a href="#" class="go" data-go="2">&#9662; Skills</a>')
+fp_main = '<div class="fpw"><div class="fpk"></div><div class="fpl"></div></div>'
+fp_json = open(os.path.join(here, 'edge', 'force_powers.json'), encoding='utf-8').read()
+
 # Skills screen: every skill in Star Wars D6 2nd edition (R&E), by attribute.
 # (A) = advanced skill. Disguise is included because the campaign's sheets use it.
 SKILLS = [
@@ -568,8 +574,8 @@ SKILLS = [
 skills_main = '<div class="skl">' + ''.join(
     '<div class="skc"><h3>%s <span>%d</span></h3><ul>%s</ul></div>' % (E(a), len(l), ''.join('<li>%s</li>' % E(x) for x in l))
     for a, l in SKILLS) + '</div>'
-emenu_s = ('<a href="#" class="go" data-go="0">&#9652; Profiles</a><a href="#" class="on">Skills</a>'
-           '<a href="#" class="go" data-go="2">&#9662; Tables</a>')
+emenu_s = ('<a href="#" class="go" data-go="1">&#9652; Force powers</a><a href="#" class="on">Skills</a>'
+           '<a href="#" class="go" data-go="3">&#9662; Tables</a>')
 
 # Damage tracker screen. Heroes come from the adventure's portrait folder
 # (one per picture; "Name_variant" files are skipped when "Name" exists).
@@ -599,9 +605,9 @@ def hero_list():
     return out
 dmg_heroes = hero_list()
 dmg_pages = [('heroes', 'Heroes'), ('sq1', 'Squad 1'), ('sq2', 'Squad 2'), ('boss', 'Boss + 10'), ('m1', 'Misc 1'), ('m2', 'Misc 2')]
-emenu_n = ('<a href="#" class="go" data-go="2">&#9652; Tables</a>' +
+emenu_n = ('<a href="#" class="go" data-go="3">&#9652; Tables</a>' +
            ''.join('<a href="#" class="sq" data-sq="%d"><span>%s</span><small></small></a>' % (i, E(l)) for i, (k, l) in enumerate(dmg_pages)) +
-           '<a href="#" class="go" data-go="4">&#9662; Characters</a>')
+           '<a href="#" class="go" data-go="5">&#9662; Characters</a>')
 hero_css = ''.join('.pf%d{background-image:url(%s)}' % (i, img) for i, (n, img) in enumerate(dmg_heroes) if img)
 dmg_json = json.dumps({"pages": [k for k, l in dmg_pages], "heroes": [n for n, img in dmg_heroes]}, ensure_ascii=False)
 npc_main = ('<div class="dmg"><div class="dtop"><div class="tally"></div>'
@@ -629,6 +635,7 @@ edoc = u'''<!DOCTYPE html>
 <body>
 <div id="screens">
 <section class="scr">%s</section>
+<section class="scr fpscr"><div class="side">%s</div><div class="main">%s</div></section>
 <section class="scr sklscr"><div class="side">%s</div><div class="main">%s</div></section>
 %s
 <section class="scr npcscr"><div class="side">%s</div><div class="main">%s</div></section>
@@ -643,7 +650,7 @@ edoc = u'''<!DOCTYPE html>
 </html>
 ''' % (TH.DEFAULT_THEME, TH.DEFAULT_BRIGHTNESS, TH.theme_css(), TH.css_vars(css),
        TH.css_vars(open(os.path.join(here, 'edge', 'edge.css'), encoding='utf-8').read()), hero_css,
-       TH.settings_html(E), emenu_s, skills_main, edge_screen(emenu_t, body), emenu_n, npc_main, edge_screen(emenu_c, ecards),
-       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read().replace('/*DIST*/null', dist_json).replace('/*DMG*/null', dmg_json))
+       TH.settings_html(E), emenu_f, fp_main, emenu_s, skills_main, edge_screen(emenu_t, body), emenu_n, npc_main, edge_screen(emenu_c, ecards),
+       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read().replace('/*DIST*/null', dist_json).replace('/*DMG*/null', dmg_json).replace('/*FP*/null', fp_json))
 open(os.path.join(here, 'edge.html'), 'w', encoding='utf-8').write(edoc)
 print("wrote", os.path.join(here, 'edge.html'))

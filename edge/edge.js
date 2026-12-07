@@ -61,7 +61,7 @@
     zoom.className='on'+(card.className.indexOf('hero')>=0?' npc':' ship');
     fit(c,44);
   }
-  function closeZoom(){ clearTimeout(glideTimer); calc=null; zoom.className=''; zbox.innerHTML=''; zbox.style.transition=''; zbox.style.transform=''; zbox.style.opacity=''; }
+  function closeZoom(){ clearTimeout(glideTimer); calc=null; fpOpen=null; zoom.className=''; zbox.innerHTML=''; zbox.style.transition=''; zbox.style.transform=''; zbox.style.opacity=''; }
   /* drag the popup with the finger; let go far enough and it flies off in that direction */
   function base(){ return zoom.className.indexOf('ship')>=0 ? 'translateX(-50%) ' : ''; }
   function dragZoom(dx,dy){
@@ -272,7 +272,7 @@
 
   var st=load();
   var box=document.getElementById('screens'), scrs=box.children, dim=document.getElementById('dim');
-  var screen=2;   /* 0 profiles, 1 skills, 2 tables, 3 NPC damage, 4 characters */
+  var screen=3;   /* 0 profiles, 1 Force powers, 2 skills, 3 tables, 4 NPC damage, 5 characters */
 
   /* ---- pages within the tables and characters screens */
   var books=[];
@@ -380,8 +380,68 @@
   }
   renderNpc();
 
+  /* ---- Force powers: the character's known powers on top, every power below.
+     Tap a name for the full text, tap the box to mark it known. Remembered between starts. */
+  var FP=/*FP*/null || [], fpOpen=null;
+  var FP_DEFAULT=['Concentration','Life Detection','Receptive Telepathy','Affect Mind','Telekinesis','Life Sense','Enhance Attribute'];
+  var fscr=document.querySelector('.fpscr'), fpk=fscr.querySelector('.fpk'), fpl=fscr.querySelector('.fpl');
+  if(!st.fp) st.fp=FP_DEFAULT.slice();
+  function fpKnown(n){ return st.fp.indexOf(n)>=0; }
+  function fpIdx(n){ for(var i=0;i<FP.length;i++) if(FP[i].name===n) return i; return -1; }
+  function fpShort(e){ return e.fields.Control?'C':''; }
+  function renderFp(){
+    var h='<h2>Known powers <span>tap a power for its text</span></h2><div class="fkt">', i, k=0;
+    for(i=0;i<FP.length;i++) if(fpKnown(FP[i].name)){ k++;
+      h+='<a href="#" class="fk" data-fo="'+i+'"><b>'+esc(FP[i].name)+'</b><small>'+esc(FP[i].group)+'</small></a>'; }
+    if(!k) h+='<p class="empty">No powers marked. Tick the boxes below.</p>';
+    fpk.innerHTML=h+'</div>';
+    var cols=[['Control'],['Sense'],['Alter','Control + Sense','Sense + Alter'],['Control + Alter','Control + Sense + Alter'],['Dark side']], c, g;
+    h='';
+    for(c=0;c<cols.length;c++){
+      h+='<div class="fc">';
+      for(g=0;g<cols[c].length;g++){
+        h+='<h3>'+esc(cols[c][g])+'</h3>';
+        for(i=0;i<FP.length;i++) if(FP[i].group===cols[c][g]){
+          var on=fpKnown(FP[i].name);
+          h+='<div class="fr'+(on?' on':'')+'"><a href="#" class="fx" data-ft="'+i+'">'+(on?'&#10003;':'')+'</a><a href="#" class="fn" data-fo="'+i+'">'+esc(FP[i].name)+'</a></div>';
+        }
+      }
+      h+='</div>';
+    }
+    fpl.innerHTML=h;
+  }
+  function fpToggle(i){
+    var n=FP[i].name, j=st.fp.indexOf(n);
+    if(j>=0) st.fp.splice(j,1); else st.fp.push(n);
+    save(); renderFp();
+  }
+  function openFp(i){
+    var e=FP[i], f=e.fields, h='', k, keys=['Control','Sense','Alter','Required','Time to use'];
+    fpOpen=i;
+    for(k=0;k<keys.length;k++) if(f[keys[k]]) h+='<tr><th>'+(keys[k]==='Required'?'Required powers':keys[k]==='Time to use'?'Time to use':keys[k]+' difficulty')+'</th><td>'+esc(f[keys[k]])+'</td></tr>';
+    var body='';
+    for(k=0;k<e.text.length;k++){
+      var t=esc(e.text[k]).replace(/^(Example|Note|Warning):/,'<b>$1:</b>');
+      body+='<p'+(/^<b>Example/.test(t)?' class="ex"':'')+'>'+t+'</p>';
+    }
+    zbox.innerHTML='<div class="card fpc"><h3>'+esc(e.name)+' <span>'+esc(e.group)+'</span>'+
+      '<a href="#" class="fpt'+(fpKnown(e.name)?' on':'')+'" data-fk="'+i+'">'+(fpKnown(e.name)?'&#10003; Known':'+ Mark as known')+'</a></h3>'+
+      '<div class="fpb"><table class="fpf">'+h+'</table><div class="fpx">'+body+'</div></div></div>';
+    zoom.className='on fp';
+    /* shrink until the two text columns and the difficulty table fit */
+    var c=zbox.querySelector('.fpc'), x=c.querySelector('.fpx'), t=c.querySelector('.fpf'), b=c.querySelector('.fpb'), size=46;
+    c.style.fontSize=size+'px';
+    while(size>12 && (x.scrollWidth>x.clientWidth+1 || t.offsetHeight>b.clientHeight)){ size-=0.5; c.style.fontSize=size+'px'; }
+  }
+  function fpTap(a){
+    if(a.hasAttribute('data-fk')){ fpToggle(+a.getAttribute('data-fk')); var on=fpKnown(FP[fpOpen].name); a.className='fpt'+(on?' on':''); a.innerHTML=on?'&#10003; Known':'+ Mark as known'; }
+  }
+  renderFp();
+
   function tap(a){
     if(!a) return;
+    if(a.hasAttribute('data-fo')){ openFp(+a.getAttribute('data-fo')); return; }
+    if(a.hasAttribute('data-ft')){ fpToggle(+a.getAttribute('data-ft')); return; }
     if(nscr.contains(a) && npcTap(a)) return;
     if(a.hasAttribute('data-go')) go(parseInt(a.getAttribute('data-go'),10),true);
     else if(a.hasAttribute('data-t')) setTheme(a.getAttribute('data-t'));
@@ -396,6 +456,9 @@
       var wh=calc && target && target.closest ? target.closest('.wheel') : null;
       g={zoom:true, x:x, y:y, t:target, wheel:wh?wh.getAttribute('data-w'):null, steps:0, hist:[[Date.now(),y]]};
       if(g.wheel){ clearTimeout(glideTimer); g.rh=rowH(g.wheel); }
+      /* Force power text: press and hold to magnify, like the skills screen */
+      var fb=fpOpen!==null ? zbox.querySelector('.fpb') : (!calc ? zbox.querySelector('.card') : null);
+      if(fb && fb.contains(target)) holdLens(g, fb);
       return;
     }
     var a=target && target.closest ? target.closest('a') : null, b=books[screen];
@@ -404,17 +467,23 @@
     if(b) W=b.main.getBoundingClientRect().width||1;
     if(a) a.className+=' down';
     /* skills screen: press and hold to magnify where the finger is; slide to pan, let go to return */
-    if(skl && skl.parentNode.contains(target)){
-      var hg=g;
-      hg.holdT=setTimeout(function(){ if(g!==hg) return; hg.hold=true; loupe(hg.x,hg.y); skl.className='skl zoomed'; },280);
-    }
+    if(skl && skl.parentNode.contains(target)) holdLens(g, skl);
+    /* character sheets: the same press-and-hold magnifier */
+    var cd=target && target.closest ? target.closest('.cd') : null;
+    if(cd) holdLens(g, cd);
   }
   var skl=document.querySelector('.sklscr .skl');
+  /* press and hold to magnify an element around the finger; slide to pan, let go to return */
+  function holdLens(hg, el){
+    hg.lens=el;
+    hg.holdT=setTimeout(function(){ if(g!==hg) return; hg.hold=true; hg.box=el.getBoundingClientRect(); loupe(hg.x,hg.y); el.className+=' zoomed'; },280);
+  }
   function loupe(x,y){
-    /* measure the unscaled parent: the zoomed element's own box is already enlarged */
-    var r=skl.parentNode.getBoundingClientRect();
+    var el=g.lens;
+    /* use the box measured before zooming: the zoomed element's own box is already enlarged */
+    var r=g.box;
     var ox=Math.max(0,Math.min(r.width,x-r.left)), oy=Math.max(0,Math.min(r.height,y-r.top));
-    skl.style.transformOrigin=ox+'px '+oy+'px';
+    el.style.transformOrigin=ox+'px '+oy+'px';
   }
   function move(x,y){
     if(!g) return;
@@ -448,7 +517,7 @@
   function up(x,y){
     if(!g) return;
     if(g.holdT) clearTimeout(g.holdT);
-    if(g.hold){ skl.className='skl'; if(g.a) g.a.className=g.a.className.replace(/\s*\bdown\b/,''); g=null; return; }
+    if(g.hold){ g.lens.className=g.lens.className.replace(/\s*\bzoomed\b/,''); if(g.a) g.a.className=g.a.className.replace(/\s*\bdown\b/,''); g=null; return; }
     var dx=x-g.x, dy=y-g.y, gg=g;
     g=null;
     if(gg.zoom && gg.wheel){
@@ -469,8 +538,8 @@
       return;
     }
     if(gg.zoom){
-      var za=calc && !gg.moved && gg.t && gg.t.closest ? gg.t.closest('.zbox a') : null;
-      if(za){ calcTap(za); return; }
+      var za=(calc||fpOpen) && !gg.moved && gg.t && gg.t.closest ? gg.t.closest('.zbox a') : null;
+      if(za){ if(calc) calcTap(za); else fpTap(za); return; }
       if(gg.moved) releaseZoom(dx,dy);
       else if(!(gg.t && zbox.contains(gg.t))) closeZoom();
       return;
@@ -519,7 +588,7 @@
   setBright(st.bright||document.documentElement.getAttribute('data-bright'));
   for(s=0;s<books.length;s++) if(books[s]) books[s].cur=parseInt(st[books[s].key],10)||0;
   var hm=/^#(\d)(?:-(\d+))?$/.exec(location.hash||'');  /* for testing: edge.html#1-5 = tables page 5 */
-  var start=hm ? parseInt(hm[1],10) : (st.screen===undefined ? 2 : st.screen);
+  var start=hm ? parseInt(hm[1],10) : (st.screen===undefined ? 3 : st.screen);
   if(hm && hm[2] && books[start]) books[start].cur=parseInt(hm[2],10);
   go(start,false);
 })();
