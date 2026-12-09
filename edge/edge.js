@@ -164,6 +164,7 @@
   }
   function renderCalc(){
     if(calc.kind==='barg') return renderBarg();
+    if(calc.kind==='cargo') return renderCargo();
     var m=calc.m, L=m.places.length, q=function(id){ return zbox.querySelector(id); };
     var name=function(i){ return m.places[((i%L)+L)%L]; };
     q('[data-w="from"]').innerHTML=wheelHtml(name,calc.from);
@@ -200,6 +201,7 @@
   }
   function calcTap(a){
     if(calc.kind==='barg') return bargTap(a);
+    if(calc.kind==='cargo') return cargoTap(a);
     if(a.hasAttribute('data-mu')){ calc.mult=parseFloat(a.getAttribute('data-mu')); st.mult=calc.mult; save(); calc.dt=0; }
     else if(a.hasAttribute('data-dt')){ var v=parseInt(a.getAttribute('data-dt'),10); calc.dt=v?calc.dt+v:0; }
     renderCalc();
@@ -248,6 +250,106 @@
     else if(fv!==null) calc.fi=+fv;
     else if(gv!==null) calc.bg=gv==='R'?calc.rolled:Math.max(-10,Math.min(10,calc.bg+parseInt(gv,10)));
     renderBarg();
+  }
+  /* cargo calculator (tap a level/price cell in the Supply & demand table):
+     type tons to get the price, or a budget to get how many tons it buys */
+  var LUX=/*LUX*/null || [], LEVEL={VH:'Very high',H:'High',M:'Moderate',L:'Low',VL:'Very low'};
+  var FINDING={VH:'Very Easy',H:'Easy',M:'Moderate',L:'Difficult',VL:'Very Difficult'};
+  function cargoCell(t){
+    var td=t && t.closest ? t.closest('td.num') : null, card=td && td.closest('.card'), h=card && card.querySelector('h3');
+    if(!h || h.textContent.indexOf('Supply & demand')!==0) return false;
+    var m=/^(VL|L|M|H|VH)\/(\d+)(%?)$/.exec(td.textContent.replace(/\s/g,''));
+    if(!m) return false;
+    var tr=td.parentNode, col=Array.prototype.indexOf.call(tr.children,td), g=tr.previousElementSibling;
+    while(g && !/\bgrp\b/.test(g.className)) g=g.previousElementSibling;
+    var th=card.querySelectorAll('thead th')[col];
+    calc={kind:'cargo', good:g?g.textContent:'', side:tr.children[0].textContent, world:th?th.textContent:'', lvl:m[1],
+          price:m[3]?0:+m[2], pct:m[3]?+m[2]:0, lux:0, mode:'t', val:'', barg:0, pick:false, br:'', sr:''};
+    var keys=['7','8','9','4','5','6','1','2','3','.','0','&#9003;'], kh='', k, lx='';
+    for(k=0;k<keys.length;k++) kh+='<a href="#" data-k="'+(keys[k]==='&#9003;'?'B':keys[k])+'">'+keys[k]+'</a>';
+    if(calc.pct) for(k=0;k<LUX.length;k++) lx+='<a href="#" data-lx="'+k+'">'+esc(LUX[k][0])+'</a>';
+    var buy=calc.side==='Supply', bp='', bt=document.querySelector('.bargain table');
+    if(bt){
+      bt=bt.cloneNode(true);
+      var cells=bt.querySelectorAll('tbody td'), hs=bt.querySelectorAll('thead th'), cc, tr2, v, mm, ci;
+      for(k=0;k<cells.length;k++){
+        cc=cells[k]; v=cc.textContent.replace(/\s/g,''); mm=/^([+\-\u2212])(\d+)%$/.exec(v);
+        if(v!=='Even' && !mm) continue;
+        tr2=cc.parentNode; ci=Array.prototype.indexOf.call(tr2.children,cc);
+        cc.innerHTML='<a href="#" data-bv="'+(v==='Even'?0:(mm[1]==='+'?1:-1)*parseInt(mm[2],10))+'" data-br="'+esc(tr2.children[0].textContent)+'" data-sr="'+esc(hs[ci]?hs[ci].textContent:'')+'">'+esc(cc.textContent)+'</a>';
+      }
+      bp=bt.outerHTML;
+    }
+    zbox.innerHTML='<div class="card calcc barg cargo"><h3>'+(buy?'Buy cargo':'Sell cargo')+' <span>'+esc(calc.good)+' &middot; '+esc(calc.side)+' &middot; '+esc(calc.world)+' world</span></h3>'+
+      '<div class="cb">'+
+      '<div class="ccol"><div class="lbl">'+(buy?'Supply':'Demand')+' level</div><div class="big">'+LEVEL[calc.lvl]+'</div>'+
+        '<div class="small">'+(buy?'Finding cargo':'Finding a buyer')+': '+FINDING[calc.lvl]+'</div>'+
+        (calc.pct?'<div class="lbl">Good ('+calc.pct+' % of base price)</div><div class="tbtns lxs">'+lx+'</div>':'')+
+        '<div class="lbl">Price per ton</div><div class="huge2" id="gppt"></div><div class="small" id="gorig"></div>'+
+        '<div class="tbtns bgb"><a href="#" data-bp="1" id="gbb"></a></div></div>'+
+      '<div class="ccol keyc"><div class="tbtns modes"><a href="#" data-md="t">Tons</a><a href="#" data-md="c">Credits</a><a href="#" class="clr" data-k="C">Clear</a></div>'+
+        '<div class="disp" id="gdisp"></div><div class="keys">'+kh+'</div></div>'+
+      '<div class="ccol res"><div class="lbl" id="glbl"></div><div class="huge" id="gres"></div><div class="small" id="gbreak"></div>'+
+        '<div class="lbl" id="glbl2"></div><div class="big" id="gres2"></div></div>'+
+      '</div><div class="gpick" id="gpick"><div class="lbl">Tap the result: buyer\'s roll &darr; against seller\'s roll &rarr;</div><div class="pk">'+bp+'</div></div></div>';
+    zoom.className='on calc';
+    renderCargo();
+    return true;
+  }
+  function bargLabel(b){ return b===0?'Even':(b>0?'+':'\u2212')+Math.abs(b)+' %'; }
+  /* supply/demand level as % of base price (supply: plenty = cheap; demand: eager buyers = dear) */
+  var SUPPCT={VH:90,H:95,M:100,L:105,VL:110}, DEMPCT={VH:110,H:105,M:100,L:95,VL:90};
+  function cargoPct(){ return calc.pct || (calc.side==='Supply'?SUPPCT:DEMPCT)[calc.lvl]; }
+  function cargoBase(){ return calc.pct ? (LUX[calc.lux]?LUX[calc.lux][1]:0) : Math.round(calc.price*100/cargoPct()); }
+  function cargoPrice(){ return Math.round(cargoBase()*cargoPct()/100*(100+calc.barg)/100); }
+  /* numbers with up to d decimals and thousands separators: 12,345.5 */
+  function dec(x,d){
+    var p=Math.pow(10,d), r=Math.round(x*p)/p, i=Math.floor(r), f=String(Math.round((r-i)*p));
+    while(f.length<d) f='0'+f; f=f.replace(/0+$/,'');
+    return money(i)+(f?'.'+f:'');
+  }
+  function renderCargo(){
+    var q=function(id){ return zbox.querySelector(id); }, ppt=cargoPrice(), v=parseFloat(calc.val||'0')||0, buy=calc.side==='Supply', k;
+    var ls=zbox.querySelectorAll('[data-lx]'), ms=zbox.querySelectorAll('[data-md]');
+    for(k=0;k<ls.length;k++) ls[k].className=(+ls[k].getAttribute('data-lx')===calc.lux?'on':'');
+    for(k=0;k<ms.length;k++) ms[k].className=(ms[k].getAttribute('data-md')===calc.mode?'on':'');
+    q('#gppt').innerHTML=money(ppt)+' <small>cr</small>';
+    q('#gorig').innerHTML='Base '+money(cargoBase())+' cr &times; '+cargoPct()+' % ('+LEVEL[calc.lvl].toLowerCase()+' '+calc.side.toLowerCase()+')'+
+      (calc.br?' &times; '+(100+calc.barg)+' % (bargain: buyer '+esc(calc.br)+', seller '+esc(calc.sr)+')':'');
+    q('#gbb').innerHTML=calc.br?'Bargain: '+bargLabel(calc.barg)+' &middot; change':'Bargain roll\u2026';
+    q('#gbb').className=calc.br?'on':'';
+    q('#gpick').className='gpick'+(calc.pick?' on':'');
+    var bv=zbox.querySelectorAll('[data-bv]');
+    for(k=0;k<bv.length;k++) bv[k].className=(bv[k].getAttribute('data-br')===calc.br && bv[k].getAttribute('data-sr')===calc.sr?'on':'');
+    var shown=calc.val?(calc.mode==='t'?dec(Math.floor(v),0)+(calc.val.indexOf('.')>=0?'.'+calc.val.split('.')[1]:''):money(v)):'';
+    q('#glbl2').innerHTML=''; q('#gres2').innerHTML='';
+    if(calc.mode==='t'){
+      q('#gdisp').innerHTML=calc.val?shown+' <small>tons</small>':'<span class="ph">type the number of tons</span>';
+      q('#glbl').innerHTML=buy?'Total to pay':'Total you get';
+      q('#gres').innerHTML=calc.val?money(v*ppt):'&ndash;';
+      q('#gbreak').innerHTML=calc.val?dec(v,2)+' t &times; '+money(ppt)+' cr':'';
+    } else {
+      var tons=ppt?v/ppt:0;
+      q('#gdisp').innerHTML=calc.val?shown+' <small>cr</small>':'<span class="ph">type the credits '+(buy?'to spend':'wanted')+'</span>';
+      q('#glbl').innerHTML=buy?'Tons you can buy':'Tons to sell';
+      q('#gres').innerHTML=calc.val?dec(tons,2)+' <small>t</small>':'&ndash;';
+      q('#gbreak').innerHTML=calc.val?money(v)+' cr &divide; '+money(ppt)+' cr per ton':'';
+    }
+  }
+  function cargoTap(a){
+    var k=a.getAttribute('data-k'), md=a.getAttribute('data-md'), lx=a.getAttribute('data-lx'), bv=a.getAttribute('data-bv');
+    if(a.getAttribute('data-bp')){ calc.pick=true; renderCargo(); return; }
+    if(bv!==null){ calc.barg=+bv; calc.br=a.getAttribute('data-br'); calc.sr=a.getAttribute('data-sr'); calc.pick=false; renderCargo(); return; }
+    if(k==='C') calc.val='';
+    else if(k==='B') calc.val=calc.val.slice(0,-1);
+    else if(k==='.'){ if(calc.mode==='t' && calc.val.indexOf('.')<0) calc.val=(calc.val||'0')+'.'; }
+    else if(k!==null){
+      var fr=calc.val.split('.')[1];
+      if(calc.val.length<10 && !(calc.val===''&&k==='0') && !(fr!==undefined && fr.length>=2)) calc.val+=k;
+    }
+    else if(md!==null){ if(md!==calc.mode){ calc.mode=md; calc.val=''; } }
+    else if(lx!==null) calc.lux=+lx;
+    renderCargo();
   }
   function bargainCell(t){
     var td=t && t.closest ? t.closest('td.num') : null;
@@ -330,7 +432,7 @@
   var sq=Math.min(st.dpage||0,DMG.pages.length-1);
   function counts(str){ var c={H:0,W:0,M:0,D:0}, i; for(i=0;i<str.length;i++) c[str.charAt(i)]++; return c; }
   function tile(i,c,label,cls){
-    var h='<div class="nt s'+c+(cls?' '+cls:'')+'"><i>'+label+'</i>', qn, L;
+    var h='<div class="ntile s'+c+(cls?' '+cls:'')+'"><i>'+label+'</i>', qn, L;
     for(qn=0;qn<4;qn++){ L=QUAD.charAt(qn); h+='<a href="#" class="q'+(L===c?' on':'')+'" data-n="'+i+'" data-s="'+L+'">'+L+'</a>'; }
     return h+'</div>';
   }
@@ -552,8 +654,8 @@
       gg.b.track.className='track';
       page(gg.b, Math.abs(dx)>Math.min(90,W*0.04) ? gg.b.cur+(dx<0?1:-1) : gg.b.cur, true);
     } else if(!gg.dir){
-      if(!gg.a && (distanceCell(gg.t) || bargainCell(gg.t))) return;
-      var card=!gg.a && gg.t && gg.t.closest ? gg.t.closest('.main .hero:not(.nt), .main .ship') : null;
+      if(!gg.a && (distanceCell(gg.t) || bargainCell(gg.t) || cargoCell(gg.t))) return;
+      var card=!gg.a && gg.t && gg.t.closest ? gg.t.closest('.main .hero:not(.ntile), .main .ship') : null;
       if(card) openZoom(card); else tap(gg.a);
     }
   }

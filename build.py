@@ -78,26 +78,29 @@ move = card("Movement (optional)", table([
 
 # ------------------------------------------------------------------ KAMP
 weap = card("Weapon chart", table([
-    ["hold-out blaster", "3D+1", "3-4", "5-8", "9-12"],
-    ["sporting blaster", "3D+1", "3-10", "11-30", "31-120"],
-    ["blaster pistol", "4D", "3-10", "11-30", "31-120"],
-    ["heavy blaster pistol", "5D", "3-7", "8-25", "26-50"],
-    ["hunting blaster", "4D", "3-30", "31-100", "101-300"],
-    ["blaster rifle", "5D", "3-30", "31-100", "101-300"],
-    ["blaster carbine", "5D", "3-25", "26-60", "61-250"],
-    ["repeating blaster", "6D", "3-50", "51-120", "121-300"],
-    ["medium repeat blaster", "7D", "3-60", "61-150", "151-400"],
-    ["heavy repeat blaster", "8D", "3-75", "76-200", "201-500"],
+    ["hold-out blaster", "3D+1", "3-4", "5-8", "9-12", "300"],
+    ["sporting blaster", "3D+1", "3-10", "11-30", "31-120", "300"],
+    ["blaster pistol", "4D", "3-10", "11-30", "31-120", "500"],
+    ["heavy blaster pistol", "5D", "3-7", "8-25", "26-50", "750"],
+    ["hunting blaster", "4D", "3-30", "31-100", "101-300", "500"],
+    ["blaster rifle", "5D", "3-30", "31-100", "101-300", "1000"],
+    ["blaster carbine", "5D", "3-25", "26-60", "61-250", "900"],
+    ["repeating blaster", "6D", "3-50", "51-120", "121-300", "2000"],
+    ["medium repeat blaster", "7D", "3-60", "61-150", "151-400", "3000"],
+    ["heavy repeat blaster", "8D", "3-75", "76-200", "201-500", "5000"],
+    ["stun pistol", "3D stun", "\u2013", "\u2013", "\u2013", "200"],
+    ["riot gun", "8D stun", "\u2013", "\u2013", "\u2013", "750"],
     "Archaic",
-    ["crossbow", "2D+2", "3-10", "11-30", "31-50"],
-    ["longbow", "2D+2", "3-10", "11-30", "31-100"],
-    ["black-powder pistol", "2D+2", "3-4", "5-8", "9-12"],
-    ["musket", "3D", "3-10", "11-30", "31-100"],
-    ["rifle", "3D+1", "3-30", "31-100", "101-300"],
-    ["submachinegun", "4D", "3-10", "11-50", "51-100"],
-    ["Wookiee bowcaster", "4D", "3-10", "11-30", "31-50"],
-], head=["Weapon", "Damage", "Short", "Medium", "Long"]),
-    note="Range in metres. Under 3 m = point-blank.", cls="wide")
+    ["crossbow", "2D+2", "3-10", "11-30", "31-50", "200"],
+    ["longbow", "2D+2", "3-10", "11-30", "31-100", "200"],
+    ["black-powder pistol", "2D+2", "3-4", "5-8", "9-12", "200"],
+    ["musket", "3D", "3-10", "11-30", "31-100", "250"],
+    ["rifle", "3D+1", "3-30", "31-100", "101-300", "300"],
+    ["slugthrower", "3D", "\u2013", "\u2013", "\u2013", "275"],
+    ["submachinegun", "4D", "3-10", "11-50", "51-100", "600"],
+    ["Wookiee bowcaster", "4D", "3-10", "11-30", "31-50", "900"],
+], head=["Weapon", "Damage", "Short", "Medium", "Long", "Cost"]),
+    note="Range in metres. Under 3 m = point-blank. Cost in credits.", cls="wide")
 
 gren = card("Grenades", table([
     ["grenade", "", "3-7", "8-20", "21-40"],
@@ -106,13 +109,14 @@ gren = card("Grenades", table([
     ["thermal detonator", "", "3-4", "5-7", "8-12"],
     ["  hitting (diff.)", "", "3-8", "9-12", "13-20"],
     ["  damage", "10D *", "8D", "5D", "2D"],
-], head=["", "Damage", "Short", "Medium", "Long"]), note="* Damage ved point-blank.")
+], head=["", "Damage", "Short", "Medium", "Long"]), note="* Damage at point-blank range.")
 
 melee = card("Melee weapons", table([
-    ["hands", "STR", 5], ["club", "STR+1D", 5], ["gaderffii", "STR+1D", 5],
-    ["spear", "STR+1D+1", 10], ["vibroaxe", "STR+2D", 15],
-    ["vibroblade", "STR+1D+2", 15], ["lightsaber", "5D *", 20],
-], head=["Weapon", "Damage", "Difficulty"]), note="* Characters with the control skill add their skill code to the damage.")
+    ["hands", "STR", 5, "\u2013"], ["staff / club", "STR+1D", 5, "15"], ["gaderffii", "STR+1D", 5, "50"],
+    ["knife \u2020", "STR+1", 5, "25"], ["hatchet \u2020", "STR+2", 10, "35"], ["bayonet \u2020", "STR+1D", 10, "75"],
+    ["spear", "STR+1D+1", 10, "60"], ["vibroaxe", "STR+2D", 15, "500"], ["vibroblade", "STR+1D+2", 15, "250"],
+    ["vibrobayonet", "STR+1D+2", 10, "300"], ["force pike", "STR+2D", 15, "500"], ["lightsaber", "5D *", 20, "\u2013"],
+], head=["Weapon", "Damage", "Difficulty", "Cost"]), note="* Characters with the control skill add their skill code to the damage. \u2020 With self-sharpening sheath.")
 
 dmg = card("Damage summary", table([
     ["DR < SR", "stun", "lightly damaged (-1D shields / ionized)"],
@@ -122,9 +126,9 @@ dmg = card("Damage summary", table([
 ], head=["", "Personal", "Ship"]), note="DR = damage roll, SR = target's strength (ship: hull) roll.", cls="left")
 
 armor = card("Armor", table([
-    ["Stormtrooper armor", "1D"], ["Protective helmet", "+1"],
-    ["Protective vest", "+1"], ["Bounty Hunter armor", "1D"],
-], head=["Type", "Code"]), note="Added to STR against damage, subtracted from DEX and all DEX skills.")
+    ["Stormtrooper armor / armored spacesuit", "1D", "2500"], ["Bounty hunter armor", "1D", "2500"],
+    ["Protective helmet", "+1", "300"], ["Protective vest", "+1", "300"],
+], head=["Type", "Code", "Cost"]), note="Added to STR against damage, subtracted from DEX and all DEX skills.")
 
 scatter = card("Grenade scatter", """
 <table class="scatter"><tbody>
@@ -348,29 +352,57 @@ bmp = card("Black market prices", table([
 ], head=["Status", "Marketeer sells at", "Marketeer buys at"]))
 
 # ------------------------------------------------------------------ PRISER
-cost = card("Cost – Weapons & Armor", table([
-    ["Hold-out Blaster", "300"], ["Sporting Blaster", "300"], ["Blaster Pistol", "500"],
-    ["Heavy Blaster Pistol", "750"], ["Hunting Blaster", "500"], ["Blaster Rifle", "1000"],
-    ["Blaster Carbine", "900"], ["Repeating Blaster", "2000"], ["Medium Repeat Blaster", "3000"],
-    ["Heavy Repeat Blaster", "5000"], ["Vibroblade", "250"], ["Vibroaxe", "500"],
-    ["Flak Vest", "300"], ["Protective Helmet", "300"], ["Bounty Hunter Armor", "2500"],
-    ["Thermal Detonator", "2000"], ["Grenade", "200"],
-], head=["Item", "Credits"]))
 
-cost2 = card("Cost – Droids & Gear", table([
+
+
+# Equipment Cost Chart ("Player Information", Campaign Pack charts 40004-60). Costs in credits.
+eq_heavy = card("Heavy weapons & explosives", table([
+    "Heavy weapons (vehicle damage)",
+    ["Light laser cannon", "5000", "4D"], ["Medium laser cannon", "7500", "5D"], ["Heavy laser cannon", "10000", "6D"],
+    ["Light ion cannon", "14000", "7D"], ["Proton torpedo system", "2000", "–"], ["Proton torpedoes", "500", "9D"],
+    ["Concussion missile system", "1500", "–"], ["Concussion missiles", "750", "8D"],
+    "Explosives",
+    ["Grenades", "200", "5D"], ["Grenade launcher", "500", "–"], ["Personnel mine", "500", "5D"],
+    ["Vehicle mine", "750", "8D (vehicle)"], ["Explosive charge", "100", "1D"], ["Standard detonator", "50", "–"],
+    ["Timer fuse", "50", "–"], ["Remote fuse", "100", "–"], ["Thermal detonator", "2000", "10D"],
+], head=["Item", "Cost", "Damage"]))
+eq_cloth = card("Clothing & suits", table([
+    ["Work clothes", "100"], ["Casual clothes", "75"], ["Business clothes", "75"], ["Formal clothes", "100"],
+    ["Local uniform", "150"], ["Flame-proof suit", "200"], ["Exposure suit (general)", "300"], ["Exposure suit (arid)", "400"],
+    ["Thermal suit (cold weather)", "400"], ["Sub-zero parka", "250"], ["High-G suit", "400"], ["Wet suit", "400"],
+    ["Air tanks", "100"], ["Oxygen reprocessor (or other gas)", "300"], ["Miniature life-support system", "1000"],
+    ["Space suit (emergency)", "1000"], ["Space suit (utility)", "1500"], ["Space suit (high quality)", "2000"],
+], head=["Item", "Cost"]))
+eq_tools = card("Tools & survival", table([
+    "Tools",
+    ["Power scanner", "150"], ["Hydrospanner", "50"], ["Beam drill", "50"], ["Fusion cutter", "75"], ["Worklight", "25"],
+    ["Plasma welder", "50"], ["Vibropick", "50"], ["Vibrosaw", "75"], ["Power prybar", "30"], ["Tool harness", "10"],
+    ["Computer / droid / vehicle / security tool kit", "200"],
+    "Survival tents",
+    ["Single-person", "200"], ["Two-person", "400"], ["Four-person", "600"], ["Six-person", "800"],
+], head=["Item", "Cost"]))
+eq_droid = card("Medical, droids & comms", table([
+    "Medical",
+    ["Medpac", "100"], ["Bacta tank", "3000"], ["Medicines", "100"],
     "Droids",
-    ["R2 unit", "1000"], ["3PO unit", "2000"],
-    "Miscellaneous",
-    ["Comlink", "100"], ["Macrobinoculars", "100"], ["Pocket Computer", "100"],
-    ["Rations, 1 week", "200"], ["Portable Fusion Gen.", "500"], ["Autochef", "500"],
-    ["Medpac", "100"],
-], head=["Item", "Credits"]))
-
-veh = card("Vehicles", table([
-    ["Stock Light Freighter", "100,000"], ["  used", "25,000"],
-    ["Landspeeder", "10,000"], ["  used", "2,000"],
-    ["Speeder Bike", "5,000"], ["  used", "1,000"],
-], head=["Item", "Credits"]))
+    ["First-degree droid", "5000"], ["Second-degree droid", "4000"], ["Third-degree droid", "3000"],
+    ["Fourth-degree droid", "2000"], ["Fifth-degree droid", "1000"], ["R2 unit (astromech)", "1000"], ["3PO unit (protocol)", "2000"],
+    "Droid equipment",
+    ["Restraining bolt", "25"], ["Control device", "100"], ["Repair / overhaul / memory wipe", "50-500"],
+    "Communication",
+    ["Standard comlink", "200"], ["Subspace radio (small)", "500"], ["Subspace radio (large)", "1000"],
+], head=["Item", "Cost"]))
+eq_misc = card("Miscellaneous", table([
+    ["Syntherope", "2"], ["Sleeping bag", "15"], ["Glow rod (flashlight)", "10"], ["Rations", "200"],
+    ["Ammo bandolier", "100"], ["Chronometer", "25"], ["Flares", "5"], ["Macrobinoculars", "100"],
+    ["Pocket computer", "100"], ["Breath mask", "50"], ["Recording rod", "30"],
+    ["Portable fusion generator", "500"], ["Autochef", "500"],
+], head=["Item", "Cost"]))
+eq_veh = card("Vehicles", table([
+    ["Ground car", "50", "6000", "1500"], ["Landspeeder", "75", "10000", "2000"], ["Swoop", "30", "5000", "1000"],
+    ["Speeder bike", "30", "5000", "1000"], ["Skyhopper", "400", "30000", "7000"], ["Planetary shuttle", "1000", "\u2013", "\u2013"],
+    ["Hyperdrive shuttle", "1200+", "\u2013", "\u2013"], ["Stock light freighter", "1200+", "100000", "25000"],
+], head=["Vehicle", "Rent/day", "New", "Used"]))
 
 pas = card("Passage", table([
     "Base price",
@@ -454,7 +486,7 @@ def add(group, label, cols):
 
 add("vanskelighet", "Difficulty", [(1, [diff, mods]), (1, [know]), (1, [firemod]), (1, [move])])
 add("kamp", "Weapons", [(2, [weap]), (1, [melee, armor])])
-add("kamp", "Grenades", [(1, [gren, scatter]), (1, [gmod])])
+add("kamp", "Grenades & Explosives", [(1, [gren, scatter]), (1, [gmod]), (1, [eq_heavy])])
 add("kamp", "Damage & Falls", [(1, [dmg]), (1, [stun]), (1, [fall])])
 add("helse", "Health & Force", [(1, [heal, nat]), (1, [fprox]), (1, [frel])])
 add("romfart", "Astrogation", [(1, [astro]), (1, [mish, sysdmg, fuel])])
@@ -462,7 +494,8 @@ add("romfart", "Distances", [(1, [gaz, minos])])
 add("handel", "Bargain", [(3, [bargain]), (2, [bs, lux])])
 add("handel", "Supply & Demand", [(3, [supdem]), (2, [base])])
 add("handel", "Black Market", [(1, [bm]), (1, [bmp])])
-add("priser", "Costs", [(1, [cost]), (1, [cost2, veh]), (1, [pas])])
+add("priser", "Gear prices", [(1, [eq_cloth]), (1, [eq_tools]), (1, [eq_droid]), (1, [eq_misc])])
+add("priser", "Travel prices", [(1, [eq_veh]), (1, [pas])])
 add("npc", "Troopers", [(1, [H.trooper]), (1, [H.snow]), (1, [H.space]), (1, [H.scout])])
 add("npc", "Droids", [(1, [H.astro]), (1, [H.proto, H.medic]), (1, [H.probe, H.assassin])])
 add("npc", "Other NPCs", [(1, [H.human]), (1, [H.specialist]), (1, [H.officer])])
@@ -548,6 +581,8 @@ emenu_c = '<a href="#" class="go" data-go="4">&#9652; NPC damage</a>' + ''.join(
 emenu_f = ('<a href="#" class="go" data-go="0">&#9652; Profiles</a><a href="#" class="on">Force powers</a>'
            '<a href="#" class="go" data-go="2">&#9662; Skills</a>')
 fp_main = '<div class="fpw"><div class="fpk"></div><div class="fpl"></div></div>'
+import json
+lux_json = json.dumps([["Gold", 140000], ["Silver", 20000], ["Spice", 2700], ["Ryll", 35000]])  # same as the Luxury goods card
 fp_json = open(os.path.join(here, 'edge', 'force_powers.json'), encoding='utf-8').read()
 
 # Skills screen: every skill in Star Wars D6 2nd edition (R&E), by attribute.
@@ -651,6 +686,6 @@ edoc = u'''<!DOCTYPE html>
 ''' % (TH.DEFAULT_THEME, TH.DEFAULT_BRIGHTNESS, TH.theme_css(), TH.css_vars(css),
        TH.css_vars(open(os.path.join(here, 'edge', 'edge.css'), encoding='utf-8').read()), hero_css,
        TH.settings_html(E), emenu_f, fp_main, emenu_s, skills_main, edge_screen(emenu_t, body), emenu_n, npc_main, edge_screen(emenu_c, ecards),
-       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read().replace('/*DIST*/null', dist_json).replace('/*DMG*/null', dmg_json).replace('/*FP*/null', fp_json))
+       open(os.path.join(here, 'edge', 'edge.js'), encoding='utf-8').read().replace('/*DIST*/null', dist_json).replace('/*DMG*/null', dmg_json).replace('/*FP*/null', fp_json).replace('/*LUX*/null', lux_json))
 open(os.path.join(here, 'edge.html'), 'w', encoding='utf-8').write(edoc)
 print("wrote", os.path.join(here, 'edge.html'))

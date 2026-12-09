@@ -107,7 +107,7 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 <body>
 <div id="root">
 <div class="screen" id="s1">
-<nav id="nav"><a href="#vanskelighet" data-i="0" class="gs">Difficulty</a><a href="#kamp" data-i="1" class="gs">Weapons</a><a href="#kamp" data-i="2" class="">Grenades</a><a href="#kamp" data-i="3" class="">Damage &amp; Falls</a><a href="#helse" data-i="4" class="gs">Health &amp; Force</a><a href="#romfart" data-i="5" class="gs">Astrogation</a><a href="#romfart" data-i="6" class="">Distances</a><a href="#handel" data-i="7" class="gs">Bargain</a><a href="#handel" data-i="8" class="">Supply &amp; Demand</a><a href="#handel" data-i="9" class="">Black Market</a><a href="#priser" data-i="10" class="gs">Costs</a><a href="#npc" data-i="11" class="gs">Troopers</a><a href="#npc" data-i="12" class="">Droids</a><a href="#npc" data-i="13" class="">Other NPCs</a><a href="#skip" data-i="14" class="gs">Ships</a></nav>
+<nav id="nav"><a href="#vanskelighet" data-i="0" class="gs">Difficulty</a><a href="#kamp" data-i="1" class="gs">Weapons</a><a href="#kamp" data-i="2" class="">Grenades &amp; Explosives</a><a href="#kamp" data-i="3" class="">Damage &amp; Falls</a><a href="#helse" data-i="4" class="gs">Health &amp; Force</a><a href="#romfart" data-i="5" class="gs">Astrogation</a><a href="#romfart" data-i="6" class="">Distances</a><a href="#handel" data-i="7" class="gs">Bargain</a><a href="#handel" data-i="8" class="">Supply &amp; Demand</a><a href="#handel" data-i="9" class="">Black Market</a><a href="#priser" data-i="10" class="gs">Gear prices</a><a href="#priser" data-i="11" class="">Travel prices</a><a href="#npc" data-i="12" class="gs">Troopers</a><a href="#npc" data-i="13" class="">Droids</a><a href="#npc" data-i="14" class="">Other NPCs</a><a href="#skip" data-i="15" class="gs">Ships</a></nav>
 <div id="deck">
 <section class="slide" data-g="vanskelighet" data-l="Difficulty"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Difficulty Number</h3><table class="">
 <tbody>
@@ -183,45 +183,53 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 <tr><td>Variable field</td><td class="num">x1½</td></tr>
 </tbody></table></div></div></div></section>
 <section class="slide" data-g="kamp" data-l="Weapons"><div class="cols"><div class="col" style="-webkit-flex:2 1 0px;flex:2 1 0px"><div class="card wide"><h3>Weapon chart</h3><table class="">
-<thead><tr><th>Weapon</th><th>Damage</th><th>Short</th><th>Medium</th><th>Long</th></tr></thead>
+<thead><tr><th>Weapon</th><th>Damage</th><th>Short</th><th>Medium</th><th>Long</th><th>Cost</th></tr></thead>
 <tbody>
-<tr><td>hold-out blaster</td><td class="num">3D+1</td><td class="num">3-4</td><td class="num">5-8</td><td class="num">9-12</td></tr>
-<tr><td>sporting blaster</td><td class="num">3D+1</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-120</td></tr>
-<tr><td>blaster pistol</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-120</td></tr>
-<tr><td>heavy blaster pistol</td><td class="num">5D</td><td class="num">3-7</td><td class="num">8-25</td><td class="num">26-50</td></tr>
-<tr><td>hunting blaster</td><td class="num">4D</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
-<tr><td>blaster rifle</td><td class="num">5D</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
-<tr><td>blaster carbine</td><td class="num">5D</td><td class="num">3-25</td><td class="num">26-60</td><td class="num">61-250</td></tr>
-<tr><td>repeating blaster</td><td class="num">6D</td><td class="num">3-50</td><td class="num">51-120</td><td class="num">121-300</td></tr>
-<tr><td>medium repeat blaster</td><td class="num">7D</td><td class="num">3-60</td><td class="num">61-150</td><td class="num">151-400</td></tr>
-<tr><td>heavy repeat blaster</td><td class="num">8D</td><td class="num">3-75</td><td class="num">76-200</td><td class="num">201-500</td></tr>
-<tr class="grp"><td colspan="5">Archaic</td></tr>
-<tr><td>crossbow</td><td class="num">2D+2</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-50</td></tr>
-<tr><td>longbow</td><td class="num">2D+2</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-100</td></tr>
-<tr><td>black-powder pistol</td><td class="num">2D+2</td><td class="num">3-4</td><td class="num">5-8</td><td class="num">9-12</td></tr>
-<tr><td>musket</td><td class="num">3D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-100</td></tr>
-<tr><td>rifle</td><td class="num">3D+1</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td></tr>
-<tr><td>submachinegun</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-50</td><td class="num">51-100</td></tr>
-<tr><td>Wookiee bowcaster</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-50</td></tr>
-</tbody></table><p class="note">Range in metres. Under 3 m = point-blank.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Melee weapons</h3><table class="">
-<thead><tr><th>Weapon</th><th>Damage</th><th>Difficulty</th></tr></thead>
+<tr><td>hold-out blaster</td><td class="num">3D+1</td><td class="num">3-4</td><td class="num">5-8</td><td class="num">9-12</td><td class="num">300</td></tr>
+<tr><td>sporting blaster</td><td class="num">3D+1</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-120</td><td class="num">300</td></tr>
+<tr><td>blaster pistol</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-120</td><td class="num">500</td></tr>
+<tr><td>heavy blaster pistol</td><td class="num">5D</td><td class="num">3-7</td><td class="num">8-25</td><td class="num">26-50</td><td class="num">750</td></tr>
+<tr><td>hunting blaster</td><td class="num">4D</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td><td class="num">500</td></tr>
+<tr><td>blaster rifle</td><td class="num">5D</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td><td class="num">1000</td></tr>
+<tr><td>blaster carbine</td><td class="num">5D</td><td class="num">3-25</td><td class="num">26-60</td><td class="num">61-250</td><td class="num">900</td></tr>
+<tr><td>repeating blaster</td><td class="num">6D</td><td class="num">3-50</td><td class="num">51-120</td><td class="num">121-300</td><td class="num">2000</td></tr>
+<tr><td>medium repeat blaster</td><td class="num">7D</td><td class="num">3-60</td><td class="num">61-150</td><td class="num">151-400</td><td class="num">3000</td></tr>
+<tr><td>heavy repeat blaster</td><td class="num">8D</td><td class="num">3-75</td><td class="num">76-200</td><td class="num">201-500</td><td class="num">5000</td></tr>
+<tr><td>stun pistol</td><td class="num">3D stun</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">200</td></tr>
+<tr><td>riot gun</td><td class="num">8D stun</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">750</td></tr>
+<tr class="grp"><td colspan="6">Archaic</td></tr>
+<tr><td>crossbow</td><td class="num">2D+2</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-50</td><td class="num">200</td></tr>
+<tr><td>longbow</td><td class="num">2D+2</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-100</td><td class="num">200</td></tr>
+<tr><td>black-powder pistol</td><td class="num">2D+2</td><td class="num">3-4</td><td class="num">5-8</td><td class="num">9-12</td><td class="num">200</td></tr>
+<tr><td>musket</td><td class="num">3D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-100</td><td class="num">250</td></tr>
+<tr><td>rifle</td><td class="num">3D+1</td><td class="num">3-30</td><td class="num">31-100</td><td class="num">101-300</td><td class="num">300</td></tr>
+<tr><td>slugthrower</td><td class="num">3D</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">275</td></tr>
+<tr><td>submachinegun</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-50</td><td class="num">51-100</td><td class="num">600</td></tr>
+<tr><td>Wookiee bowcaster</td><td class="num">4D</td><td class="num">3-10</td><td class="num">11-30</td><td class="num">31-50</td><td class="num">900</td></tr>
+</tbody></table><p class="note">Range in metres. Under 3 m = point-blank. Cost in credits.</p></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Melee weapons</h3><table class="">
+<thead><tr><th>Weapon</th><th>Damage</th><th>Difficulty</th><th>Cost</th></tr></thead>
 <tbody>
-<tr><td>hands</td><td class="num">STR</td><td class="num">5</td></tr>
-<tr><td>club</td><td class="num">STR+1D</td><td class="num">5</td></tr>
-<tr><td>gaderffii</td><td class="num">STR+1D</td><td class="num">5</td></tr>
-<tr><td>spear</td><td class="num">STR+1D+1</td><td class="num">10</td></tr>
-<tr><td>vibroaxe</td><td class="num">STR+2D</td><td class="num">15</td></tr>
-<tr><td>vibroblade</td><td class="num">STR+1D+2</td><td class="num">15</td></tr>
-<tr><td>lightsaber</td><td class="num">5D *</td><td class="num">20</td></tr>
-</tbody></table><p class="note">* Characters with the control skill add their skill code to the damage.</p></div><div class="card "><h3>Armor</h3><table class="">
-<thead><tr><th>Type</th><th>Code</th></tr></thead>
+<tr><td>hands</td><td class="num">STR</td><td class="num">5</td><td class="num">–</td></tr>
+<tr><td>staff / club</td><td class="num">STR+1D</td><td class="num">5</td><td class="num">15</td></tr>
+<tr><td>gaderffii</td><td class="num">STR+1D</td><td class="num">5</td><td class="num">50</td></tr>
+<tr><td>knife †</td><td class="num">STR+1</td><td class="num">5</td><td class="num">25</td></tr>
+<tr><td>hatchet †</td><td class="num">STR+2</td><td class="num">10</td><td class="num">35</td></tr>
+<tr><td>bayonet †</td><td class="num">STR+1D</td><td class="num">10</td><td class="num">75</td></tr>
+<tr><td>spear</td><td class="num">STR+1D+1</td><td class="num">10</td><td class="num">60</td></tr>
+<tr><td>vibroaxe</td><td class="num">STR+2D</td><td class="num">15</td><td class="num">500</td></tr>
+<tr><td>vibroblade</td><td class="num">STR+1D+2</td><td class="num">15</td><td class="num">250</td></tr>
+<tr><td>vibrobayonet</td><td class="num">STR+1D+2</td><td class="num">10</td><td class="num">300</td></tr>
+<tr><td>force pike</td><td class="num">STR+2D</td><td class="num">15</td><td class="num">500</td></tr>
+<tr><td>lightsaber</td><td class="num">5D *</td><td class="num">20</td><td class="num">–</td></tr>
+</tbody></table><p class="note">* Characters with the control skill add their skill code to the damage. † With self-sharpening sheath.</p></div><div class="card "><h3>Armor</h3><table class="">
+<thead><tr><th>Type</th><th>Code</th><th>Cost</th></tr></thead>
 <tbody>
-<tr><td>Stormtrooper armor</td><td class="num">1D</td></tr>
-<tr><td>Protective helmet</td><td class="num">+1</td></tr>
-<tr><td>Protective vest</td><td class="num">+1</td></tr>
-<tr><td>Bounty Hunter armor</td><td class="num">1D</td></tr>
+<tr><td>Stormtrooper armor / armored spacesuit</td><td class="num">1D</td><td class="num">2500</td></tr>
+<tr><td>Bounty hunter armor</td><td class="num">1D</td><td class="num">2500</td></tr>
+<tr><td>Protective helmet</td><td class="num">+1</td><td class="num">300</td></tr>
+<tr><td>Protective vest</td><td class="num">+1</td><td class="num">300</td></tr>
 </tbody></table><p class="note">Added to STR against damage, subtracted from DEX and all DEX skills.</p></div></div></div></section>
-<section class="slide" data-g="kamp" data-l="Grenades"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Grenades</h3><table class="">
+<section class="slide" data-g="kamp" data-l="Grenades &amp; Explosives"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Grenades</h3><table class="">
 <thead><tr><th></th><th>Damage</th><th>Short</th><th>Medium</th><th>Long</th></tr></thead>
 <tbody>
 <tr><td>grenade</td><td class="num"></td><td class="num">3-7</td><td class="num">8-20</td><td class="num">21-40</td></tr>
@@ -230,7 +238,7 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 <tr><td>thermal detonator</td><td class="num"></td><td class="num">3-4</td><td class="num">5-7</td><td class="num">8-12</td></tr>
 <tr><td>  hitting (diff.)</td><td class="num"></td><td class="num">3-8</td><td class="num">9-12</td><td class="num">13-20</td></tr>
 <tr><td>  damage</td><td class="num">10D *</td><td class="num">8D</td><td class="num">5D</td><td class="num">2D</td></tr>
-</tbody></table><p class="note">* Damage ved point-blank.</p></div><div class="card "><h3>Grenade scatter</h3>
+</tbody></table><p class="note">* Damage at point-blank range.</p></div><div class="card "><h3>Grenade scatter</h3>
 <table class="scatter"><tbody>
 <tr><td>6 ↖</td><td>1 ↑</td><td>2 ↗</td></tr>
 <tr><td>5 ←</td><td class="tgt">TARGET</td><td>3 →</td></tr>
@@ -255,6 +263,28 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 <tr><td>Other side of slit</td><td class="num">-2D</td></tr>
 <tr><td>Area enclosed</td><td class="num">+1D</td></tr>
 <tr><td>Area in vacuum</td><td class="num">-1D</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Heavy weapons &amp; explosives</h3><table class="">
+<thead><tr><th>Item</th><th>Cost</th><th>Damage</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Heavy weapons (vehicle damage)</td></tr>
+<tr><td>Light laser cannon</td><td class="num">5000</td><td class="num">4D</td></tr>
+<tr><td>Medium laser cannon</td><td class="num">7500</td><td class="num">5D</td></tr>
+<tr><td>Heavy laser cannon</td><td class="num">10000</td><td class="num">6D</td></tr>
+<tr><td>Light ion cannon</td><td class="num">14000</td><td class="num">7D</td></tr>
+<tr><td>Proton torpedo system</td><td class="num">2000</td><td class="num">–</td></tr>
+<tr><td>Proton torpedoes</td><td class="num">500</td><td class="num">9D</td></tr>
+<tr><td>Concussion missile system</td><td class="num">1500</td><td class="num">–</td></tr>
+<tr><td>Concussion missiles</td><td class="num">750</td><td class="num">8D</td></tr>
+<tr class="grp"><td colspan="3">Explosives</td></tr>
+<tr><td>Grenades</td><td class="num">200</td><td class="num">5D</td></tr>
+<tr><td>Grenade launcher</td><td class="num">500</td><td class="num">–</td></tr>
+<tr><td>Personnel mine</td><td class="num">500</td><td class="num">5D</td></tr>
+<tr><td>Vehicle mine</td><td class="num">750</td><td class="num">8D (vehicle)</td></tr>
+<tr><td>Explosive charge</td><td class="num">100</td><td class="num">1D</td></tr>
+<tr><td>Standard detonator</td><td class="num">50</td><td class="num">–</td></tr>
+<tr><td>Timer fuse</td><td class="num">50</td><td class="num">–</td></tr>
+<tr><td>Remote fuse</td><td class="num">100</td><td class="num">–</td></tr>
+<tr><td>Thermal detonator</td><td class="num">2000</td><td class="num">10D</td></tr>
 </tbody></table></div></div></div></section>
 <section class="slide" data-g="kamp" data-l="Damage &amp; Falls"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card left"><h3>Damage summary</h3><table class="">
 <thead><tr><th></th><th>Personal</th><th>Ship</th></tr></thead>
@@ -486,49 +516,98 @@ table.scatter td.tgt{background:#ffd54a;color:#000;font-size:.7em}
 <tr><td>Restricted</td><td class="num">x4</td><td class="num">x2</td></tr>
 <tr><td>Illegal</td><td class="num">x5</td><td class="num">x2.5</td></tr>
 </tbody></table></div></div></div></section>
-<section class="slide" data-g="priser" data-l="Costs"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Cost – Weapons &amp; Armor</h3><table class="">
-<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<section class="slide" data-g="priser" data-l="Gear prices"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Clothing &amp; suits</h3><table class="">
+<thead><tr><th>Item</th><th>Cost</th></tr></thead>
 <tbody>
-<tr><td>Hold-out Blaster</td><td class="num">300</td></tr>
-<tr><td>Sporting Blaster</td><td class="num">300</td></tr>
-<tr><td>Blaster Pistol</td><td class="num">500</td></tr>
-<tr><td>Heavy Blaster Pistol</td><td class="num">750</td></tr>
-<tr><td>Hunting Blaster</td><td class="num">500</td></tr>
-<tr><td>Blaster Rifle</td><td class="num">1000</td></tr>
-<tr><td>Blaster Carbine</td><td class="num">900</td></tr>
-<tr><td>Repeating Blaster</td><td class="num">2000</td></tr>
-<tr><td>Medium Repeat Blaster</td><td class="num">3000</td></tr>
-<tr><td>Heavy Repeat Blaster</td><td class="num">5000</td></tr>
-<tr><td>Vibroblade</td><td class="num">250</td></tr>
-<tr><td>Vibroaxe</td><td class="num">500</td></tr>
-<tr><td>Flak Vest</td><td class="num">300</td></tr>
-<tr><td>Protective Helmet</td><td class="num">300</td></tr>
-<tr><td>Bounty Hunter Armor</td><td class="num">2500</td></tr>
-<tr><td>Thermal Detonator</td><td class="num">2000</td></tr>
-<tr><td>Grenade</td><td class="num">200</td></tr>
-</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Cost – Droids &amp; Gear</h3><table class="">
-<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<tr><td>Work clothes</td><td class="num">100</td></tr>
+<tr><td>Casual clothes</td><td class="num">75</td></tr>
+<tr><td>Business clothes</td><td class="num">75</td></tr>
+<tr><td>Formal clothes</td><td class="num">100</td></tr>
+<tr><td>Local uniform</td><td class="num">150</td></tr>
+<tr><td>Flame-proof suit</td><td class="num">200</td></tr>
+<tr><td>Exposure suit (general)</td><td class="num">300</td></tr>
+<tr><td>Exposure suit (arid)</td><td class="num">400</td></tr>
+<tr><td>Thermal suit (cold weather)</td><td class="num">400</td></tr>
+<tr><td>Sub-zero parka</td><td class="num">250</td></tr>
+<tr><td>High-G suit</td><td class="num">400</td></tr>
+<tr><td>Wet suit</td><td class="num">400</td></tr>
+<tr><td>Air tanks</td><td class="num">100</td></tr>
+<tr><td>Oxygen reprocessor (or other gas)</td><td class="num">300</td></tr>
+<tr><td>Miniature life-support system</td><td class="num">1000</td></tr>
+<tr><td>Space suit (emergency)</td><td class="num">1000</td></tr>
+<tr><td>Space suit (utility)</td><td class="num">1500</td></tr>
+<tr><td>Space suit (high quality)</td><td class="num">2000</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Tools &amp; survival</h3><table class="">
+<thead><tr><th>Item</th><th>Cost</th></tr></thead>
 <tbody>
-<tr class="grp"><td colspan="2">Droids</td></tr>
-<tr><td>R2 unit</td><td class="num">1000</td></tr>
-<tr><td>3PO unit</td><td class="num">2000</td></tr>
-<tr class="grp"><td colspan="2">Miscellaneous</td></tr>
-<tr><td>Comlink</td><td class="num">100</td></tr>
-<tr><td>Macrobinoculars</td><td class="num">100</td></tr>
-<tr><td>Pocket Computer</td><td class="num">100</td></tr>
-<tr><td>Rations, 1 week</td><td class="num">200</td></tr>
-<tr><td>Portable Fusion Gen.</td><td class="num">500</td></tr>
-<tr><td>Autochef</td><td class="num">500</td></tr>
+<tr class="grp"><td colspan="2">Tools</td></tr>
+<tr><td>Power scanner</td><td class="num">150</td></tr>
+<tr><td>Hydrospanner</td><td class="num">50</td></tr>
+<tr><td>Beam drill</td><td class="num">50</td></tr>
+<tr><td>Fusion cutter</td><td class="num">75</td></tr>
+<tr><td>Worklight</td><td class="num">25</td></tr>
+<tr><td>Plasma welder</td><td class="num">50</td></tr>
+<tr><td>Vibropick</td><td class="num">50</td></tr>
+<tr><td>Vibrosaw</td><td class="num">75</td></tr>
+<tr><td>Power prybar</td><td class="num">30</td></tr>
+<tr><td>Tool harness</td><td class="num">10</td></tr>
+<tr><td>Computer / droid / vehicle / security tool kit</td><td class="num">200</td></tr>
+<tr class="grp"><td colspan="2">Survival tents</td></tr>
+<tr><td>Single-person</td><td class="num">200</td></tr>
+<tr><td>Two-person</td><td class="num">400</td></tr>
+<tr><td>Four-person</td><td class="num">600</td></tr>
+<tr><td>Six-person</td><td class="num">800</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Medical, droids &amp; comms</h3><table class="">
+<thead><tr><th>Item</th><th>Cost</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Medical</td></tr>
 <tr><td>Medpac</td><td class="num">100</td></tr>
-</tbody></table></div><div class="card "><h3>Vehicles</h3><table class="">
-<thead><tr><th>Item</th><th>Credits</th></tr></thead>
+<tr><td>Bacta tank</td><td class="num">3000</td></tr>
+<tr><td>Medicines</td><td class="num">100</td></tr>
+<tr class="grp"><td colspan="2">Droids</td></tr>
+<tr><td>First-degree droid</td><td class="num">5000</td></tr>
+<tr><td>Second-degree droid</td><td class="num">4000</td></tr>
+<tr><td>Third-degree droid</td><td class="num">3000</td></tr>
+<tr><td>Fourth-degree droid</td><td class="num">2000</td></tr>
+<tr><td>Fifth-degree droid</td><td class="num">1000</td></tr>
+<tr><td>R2 unit (astromech)</td><td class="num">1000</td></tr>
+<tr><td>3PO unit (protocol)</td><td class="num">2000</td></tr>
+<tr class="grp"><td colspan="2">Droid equipment</td></tr>
+<tr><td>Restraining bolt</td><td class="num">25</td></tr>
+<tr><td>Control device</td><td class="num">100</td></tr>
+<tr><td>Repair / overhaul / memory wipe</td><td class="num">50-500</td></tr>
+<tr class="grp"><td colspan="2">Communication</td></tr>
+<tr><td>Standard comlink</td><td class="num">200</td></tr>
+<tr><td>Subspace radio (small)</td><td class="num">500</td></tr>
+<tr><td>Subspace radio (large)</td><td class="num">1000</td></tr>
+</tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Miscellaneous</h3><table class="">
+<thead><tr><th>Item</th><th>Cost</th></tr></thead>
 <tbody>
-<tr><td>Stock Light Freighter</td><td class="num">100,000</td></tr>
-<tr><td>  used</td><td class="num">25,000</td></tr>
-<tr><td>Landspeeder</td><td class="num">10,000</td></tr>
-<tr><td>  used</td><td class="num">2,000</td></tr>
-<tr><td>Speeder Bike</td><td class="num">5,000</td></tr>
-<tr><td>  used</td><td class="num">1,000</td></tr>
+<tr><td>Syntherope</td><td class="num">2</td></tr>
+<tr><td>Sleeping bag</td><td class="num">15</td></tr>
+<tr><td>Glow rod (flashlight)</td><td class="num">10</td></tr>
+<tr><td>Rations</td><td class="num">200</td></tr>
+<tr><td>Ammo bandolier</td><td class="num">100</td></tr>
+<tr><td>Chronometer</td><td class="num">25</td></tr>
+<tr><td>Flares</td><td class="num">5</td></tr>
+<tr><td>Macrobinoculars</td><td class="num">100</td></tr>
+<tr><td>Pocket computer</td><td class="num">100</td></tr>
+<tr><td>Breath mask</td><td class="num">50</td></tr>
+<tr><td>Recording rod</td><td class="num">30</td></tr>
+<tr><td>Portable fusion generator</td><td class="num">500</td></tr>
+<tr><td>Autochef</td><td class="num">500</td></tr>
+</tbody></table></div></div></div></section>
+<section class="slide" data-g="priser" data-l="Travel prices"><div class="cols"><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Vehicles</h3><table class="">
+<thead><tr><th>Vehicle</th><th>Rent/day</th><th>New</th><th>Used</th></tr></thead>
+<tbody>
+<tr><td>Ground car</td><td class="num">50</td><td class="num">6000</td><td class="num">1500</td></tr>
+<tr><td>Landspeeder</td><td class="num">75</td><td class="num">10000</td><td class="num">2000</td></tr>
+<tr><td>Swoop</td><td class="num">30</td><td class="num">5000</td><td class="num">1000</td></tr>
+<tr><td>Speeder bike</td><td class="num">30</td><td class="num">5000</td><td class="num">1000</td></tr>
+<tr><td>Skyhopper</td><td class="num">400</td><td class="num">30000</td><td class="num">7000</td></tr>
+<tr><td>Planetary shuttle</td><td class="num">1000</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>Hyperdrive shuttle</td><td class="num">1200+</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>Stock light freighter</td><td class="num">1200+</td><td class="num">100000</td><td class="num">25000</td></tr>
 </tbody></table></div></div><div class="col" style="-webkit-flex:1 1 0px;flex:1 1 0px"><div class="card "><h3>Passage</h3><table class="">
 <thead><tr><th></th><th>Credits</th></tr></thead>
 <tbody>
